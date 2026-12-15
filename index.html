@@ -40,11 +40,22 @@ dd{margin:0;color:#33465b}
 .thing[title="Tape Loop · 사운드"]{top:77%}
 .screen .tabs button{padding:4px}
 }
+
+#snack img{width:18px;height:20px;object-fit:cover;mix-blend-mode:multiply;transform:scale(1.28)}
+dialog:has(.snacks){width:min(890px,94vw);max-height:92svh}
+.snacks{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:8px;background:white;padding:22px 12px}
+.snacks figure{margin:0;text-align:center;min-width:0}
+.snacks img{display:block;aspect-ratio:1;object-fit:contain}
+.snacks figcaption{font:bold 14px/1.4 'Courier New','Malgun Gothic',monospace}
+.snacks small{display:block;margin:4px 0;color:#536477;font:11px/1.4 'Courier New',monospace;letter-spacing:1px}
+.snacks svg{width:32px;margin-bottom:44px}
+@media(max-width:760px){.thing[title="빨간 자동차"]{top:72%;left:29%}#etc{width:46%}}
+@media(max-width:600px){.snacks{grid-template-columns:1fr;justify-items:center;gap:10px;padding:12px 0}.snacks figure{width:min(56vw,208px)}.snacks svg{transform:rotate(90deg);margin:4px;width:24px}.snacks figcaption{font-size:13px}}
 </style>
 <main><section id="motion"><h2>VFX Projects <span>(4)</span></h2></section>
 <aside><h1>드림플래닛<br>Dream Planet</h1>KEEMAKOEN / VFX ARTIST<br>Compositing · 3D Motion<br>Seoul, Korea<br><br>목록에서 제목을 고르거나 화면에 흩어진 물건을 눌러 보세요.</aside>
 
-<section id="etc"><h2>Collection <span>(4)</span></h2></section>
+<section id="etc"><h2>Collection <span>(5)</span></h2></section>
 <footer id="info"><h2>Information <span>✳</span></h2></footer><button id="random">surprise me</button></main>
 <template id="dream-journal">
   <section class="journal" aria-labelledby="dream-3d">
@@ -364,6 +375,18 @@ if(id===5||id===8){let play=document.createElement('button');play.textContent='�
 };main.append(b);objects.push(b);
 if(group){let link=document.createElement('button');link.append(icon(n),b.title);if(group==="motion")link.dataset.work=[0,8,9,2].indexOf(n);link.onclick=b.onclick;link.onmouseenter=()=>b.classList.add('active');link.onmouseleave=()=>b.classList.remove('active');document.getElementById(group).append(link)}
 });
+
+const snackImages=["snack-01-sour.jpg","snack-02-happy-grapes.jpg","snack-03-sound-cubes.jpg"]
+const snack=document.createElement('button')
+snack.id='snack'
+snack.innerHTML='<img alt="" src="'+snackImages[0]+'">Snack'
+document.querySelector('#etc').append(snack)
+snack.onclick=()=>{
+ document.querySelector('#heading').textContent='Snack · 젤리 변천사'
+ const arrow='<svg aria-hidden="true" viewBox="0 0 36 20"><path d="M1 10H34M25 1L34 10L25 19" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+ body.innerHTML='<div class="snacks">'+['짱셔요 트리플믹스','Happy Grapes','Sound Cubes'].map((title,i)=>'<figure><img alt="'+title+'" src="'+snackImages[i]+'"><figcaption><small>0'+(i+1)+' / '+(i?'HARIBO':'LOTTE')+'</small>'+title+'</figcaption></figure>').join(arrow)+'</div>'
+ box.showModal();box.scrollTop=0
+}
 const menu=document.querySelector('#motion')
 for(const k of order)menu.append(menu.querySelector('[data-work="'+k+'"]'))
 document.querySelector('#random').onclick=()=>objects[Math.floor(Math.random()*objects.length)].click();
