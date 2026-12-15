@@ -26,10 +26,24 @@ summary{cursor:pointer;font-weight:bold}
 dd{margin:0;color:#33465b}
 .project small{font:12px monospace}
 @media(max-width:760px){aside{width:51%;top:15%}#lab{top:37%}#etc{top:56%}#random{left:53%}section button{line-height:1.15}section i{flex:none}}
+
+#motion button{min-height:29px}
+.process{background:#dfedfc;padding:12px 14px;margin:18px 0}
+.screen .tabs{align-items:center;justify-content:space-between;font-size:12px}
+.project .next{margin-top:12px}
+@media(max-width:760px){
+#motion{top:3%;width:54%}aside{top:19%;width:50%}
+.thing[title="Acro"],.thing[title="Dream House"]{top:39%;left:35%}
+.thing[title="Energy Flower"]{top:42%;left:65%}
+.thing[title="조개껍데기"]{left:60%;top:28%}
+.thing[title="Chrome Butterfly"]{top:49%}
+.thing[title="Tape Loop · 사운드"]{top:77%}
+.screen .tabs button{padding:4px}
+}
 </style>
-<main><section id="motion"><h2>VFX Projects <span>(2)</span></h2></section>
+<main><section id="motion"><h2>VFX Projects <span>(4)</span></h2></section>
 <aside><h1>드림플래닛<br>Dream Planet</h1>KEEMAKOEN / VFX ARTIST<br>Compositing · 3D Motion<br>Seoul, Korea<br><br>목록에서 제목을 고르거나 화면에 흩어진 물건을 눌러 보세요.</aside>
-<section id="lab"><h2>3D &amp; Compositing <span>(2)</span></h2></section>
+
 <section id="etc"><h2>Collection <span>(4)</span></h2></section>
 <footer id="info"><h2>Information <span>✳</span></h2></footer><button id="random">surprise me</button></main>
 <template id="dream-journal">
@@ -331,25 +345,28 @@ const box=document.querySelector('dialog'),body=document.querySelector('#content
 
 const main=document.querySelector('main'),objects=[];
 function icon(n){let i=document.createElement('i');i.style.setProperty('--pos',(n%4*100/3)+'% '+Math.floor(n/4)*50+'%');return i}
-const items=[
-[0,0,60,59,21,-8,52,80,43,'Dream Planet','motion'],
+const order=[1,0,3,2];const items=[
+[0,0,60,59,21,-8,52,80,43,'Dream Station','motion'],
 [1,5,28,6,12,0,61,3,30,'MP3 Player','etc'],
-[2,6,47,23,4,15,10,40,12,'Energy Flower','lab'],
+[2,6,47,23,4,15,10,40,12,'Energy Flower','motion'],
 [3,7,88,6,6,9,75,22,16,'Black Cat','etc'],
 [4,8,89,63,6,14,8,76,14,'Tape Loop · 사운드','etc'],
 [5,9,29,83,8,-16,32,50,16,'Chrome Butterfly','etc'],
 [6,10,47,39,4,-16,56,25,10,'조개껍데기'],
 [7,11,12,62,7,-10,25,70,18,'빨간 자동차'],
-[8,1,46,6,5,-10,29,36,12,'Acro','motion'],
-[9,12,47,56,4,8,58,58,12,'Star Tree','lab'],
+[8,1,46,6,5,-10,29,36,12,'Dream House','motion'],
+[9,12,47,56,4,8,58,58,12,'Star Tree','motion'],
 [10,3,4,52,5,20,5,50,12,'방명록','info'],
 [11,2,59,38,7,6,80,56,16,'드림플래닛 소개','info']];
 items.forEach(([n,id,x,y,w,r,mx,my,mw,label,group])=>{
 let b=document.createElement('button');b.className='thing';b.style.cssText='--x:'+x+'%;--y:'+y+'%;--w:'+w+'%;--r:'+r+'deg;--mx:'+mx+'%;--my:'+my+'%;--mw:'+mw+'%';b.title=b.ariaLabel=label;b.append(icon(n));b.onclick=()=>{if([0,8,9,2].includes(n))return showWork([0,8,9,2].indexOf(n));if(id<4)return openBox(id);cancelAnimationFrame(frame);if(!box.open)box.showModal();document.querySelector('#heading').textContent=label;body.replaceChildren();let i=icon(n);i.style.cssText+=';margin:24px auto;width:52%';body.append(i);let p=document.createElement('p');p.textContent=['재생 버튼을 누르면 짧은 멜로디가 흐릅니다.','눌러 말린 꽃잎과 노란 꽃술','노란 눈을 가진 검은 고양이','오렌지색 테이프에 담은 8음 루프','빛을 비추는 나비 모양 금속 장식','나선형을 따라 자란 조개껍데기','둥근 지붕의 빨간 미니카','짙은 코발트색 유약과 흰 반사광'][id-5];body.append(p);
 if(id===5||id===8){let play=document.createElement('button');play.textContent='▶ 재생';play.onclick=()=>{let ctx=new AudioContext();play.disabled=true;play.textContent='♪ 재생 중';[0,4,7,11,9,7,4,2].forEach((v,k)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+k*.28;o.frequency.value=(id===5?330:220)*2**(v/12);g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.52)});setTimeout(()=>{ctx.close();play.disabled=false;play.textContent='▶ 재생'},2550)};body.append(play)}
 };main.append(b);objects.push(b);
-if(group){let link=document.createElement('button');link.append(icon(n),b.title);link.onclick=b.onclick;link.onmouseenter=()=>b.classList.add('active');link.onmouseleave=()=>b.classList.remove('active');document.getElementById(group).append(link)}
-});document.querySelector('#random').onclick=()=>objects[Math.floor(Math.random()*objects.length)].click();
+if(group){let link=document.createElement('button');link.append(icon(n),b.title);if(group==="motion")link.dataset.work=[0,8,9,2].indexOf(n);link.onclick=b.onclick;link.onmouseenter=()=>b.classList.add('active');link.onmouseleave=()=>b.classList.remove('active');document.getElementById(group).append(link)}
+});
+const menu=document.querySelector('#motion')
+for(const k of order)menu.append(menu.querySelector('[data-work="'+k+'"]'))
+document.querySelector('#random').onclick=()=>objects[Math.floor(Math.random()*objects.length)].click();
 let frame;box.onclose=()=>{cancelAnimationFrame(frame);body.replaceChildren()};
 function openBox(i){
 cancelAnimationFrame(frame);document.querySelector('#heading').textContent=names[i];if(!box.open)box.showModal();
@@ -357,13 +374,13 @@ if(i===2){body.innerHTML='<small>KEEMAKOEN / VFX ARTIST</small><p>드림플래�
 if(i===3){body.innerHTML='<form><input required maxlength="24" placeholder="이름" aria-label="이름"><textarea required maxlength="240" placeholder="한마디 남겨 주세요" aria-label="메시지"></textarea><button>기록하기</button> <small>이 브라우저에만 저장됩니다.</small></form><p></p>';let data=JSON.parse(localStorage.studioBook||'[]');function save(){try{localStorage.studioBook=JSON.stringify(data);openBox(3)}catch{alert('저장 공간을 확인해 주세요.')}}body.querySelector('form').onsubmit=e=>{e.preventDefault();let [a,b]=e.target.elements;if(a.value.trim()&&b.value.trim()){data.unshift([a.value,b.value]);save()}};data.forEach(([a,b],j)=>{let el=document.createElement('article'),del=document.createElement('button');del.textContent='삭제';del.onclick=()=>{data.splice(j,1);save()};el.append(del,a,document.createElement('br'),b);body.append(el)});return}
 }
 const PROJECTS = [
-  { id:"dream-planet", art:"planet", title:"Dream Planet", ko:"드림플래닛 · 우주정거장", role:"VFX · 3D Motion", year:"2026",
+  { id:"dream-planet", art:"planet", title:"Dream Station", ko:"드림 스테이션 · 서울 야경과 워프 터널", role:"VFX · 3D Motion", year:"2026",
     aspect:"16/9", video:"dream-planet-final.mp4", poster:"dream-planet-thumb.jpg", breakdown:"dream-planet-breakdown.mp4", bdAspect:"16/9",
     desc:["서울의 랜드마크와 빌딩이 이어지는 야경 위로 Dream Planet 로고가 떠오릅니다. 카메라가 로고 안으로 들어가며 도시 장면은 워프 터널로 전환됩니다.","Cinema 4D에서 야경의 도시와 로고를 만들고, After Effects에서 멀티패스를 합성해 빛과 안개, 별을 더했습니다. 워프 터널은 1920 × 9000 텍스처를 CC Cylinder로 말아 만들었습니다."],
     specs:[["FORMAT","1920 × 1080 · Cinema 1080 × 610 · Reels 1080 × 1920"],["DURATION","Final Comp 22.7s"],["PASSES","Main · DeMain · Refr · Ref · Emit · Z · cm"],["TOOLS","Cinema 4D · After Effects"]] },
-  { id:"acro", art:"acro", title:"Acro", ko:"아크로 · 창문 너머의 꿈", role:"VFX · 3D Comp", year:"2026",
+  { id:"acro", art:"acro", title:"Dream House", ko:"드림 하우스 · 창문 너머의 꿈", role:"VFX · 3D Comp", year:"2026",
     aspect:"4/5", video:"acro-final.mp4", poster:"acro-thumb.jpg", breakdown:"acro-breakdown.mp4", bdAspect:"16/9",
-    desc:["ChatGPT로 생성한 거실 플레이트에 한강 푸티지를 합성해 창밖 풍경을 만들었습니다. 창문 너머로 곰돌이와 홀로그램 UI가 나타나고, 포털을 거쳐 워프 장면으로 이어집니다."],
+    desc:["ChatGPT로 생성한 거실 이미지에서 창틀과 유리 영역을 분리하고, 창마다 한강 영상을 맞춰 넣었습니다. 창밖의 빛이 노을빛으로 바뀌면 거실을 감싸는 파란 포털 안에 Dream Planet 로고가 나타납니다."],
     specs:[["FORMAT","1080 × 1350 · Plate 1920 × 1080"],["DURATION","Final 33.5s"],["PASSES","Main · DeMain · Refr · Ref · LPid · cm"],["YEAR","2026"]] },
   { id:"star-tree", art:"tree", title:"Star Tree", ko:"별빛나무", role:"VFX · Tracking", year:"2026",
     aspect:"4/5", video:null, poster:"star-tree-thumb.jpg", breakdown:"star-tree-breakdown.mp4",
@@ -375,18 +392,26 @@ const PROJECTS = [
     specs:[["FORMAT","2160 × 3840 → 4:5 Feed (2160 × 2700)"],["DURATION","Final loop 3s · Breakdown 12.2s"],["TOOLS","Cinema 4D · After Effects"],["YEAR","2026"]] }
 ];
 function showWork(k){
- const p=PROJECTS[k],folder=p.poster.slice(0,-9),count=[7,10,0,7][k]
+ const p=PROJECTS[k],folder=p.poster.slice(0,-9),count=[7,10,5,7][k]
+ const position=order.indexOf(k), next=order[(position+1)%4]
  const modes=[]
- if(p.video)modes.push(['Final',p.video])
+ if(p.video)modes.push([k===1?'Showcase':'Final',p.video])
  modes.push(['Breakdown',p.breakdown])
  if(k===3)modes.push(['Reels 9:16',folder+'Final%20(2).mp4'])
- if(count)modes.push(['Stills ('+count+')',null])
- document.querySelector('#heading').textContent='0'+(k+1)+' / '+p.title
- body.innerHTML='<div class="project"><small>'+p.role+' / '+p.year+'</small><div class="tabs"></div><div class="screen"></div><h2>'+p.ko+'</h2>'+p.desc.map(t=>'<p>'+t+'</p>').join('')+'<details><summary>제작 기록</summary></details><button class="next">다음 작품 → '+PROJECTS[(k+1)%4].title+'</button></div>'
+ if(count)modes.push([(k===2?'합성 단계':'Stills')+' ('+count+')',null])
+ document.querySelector('#heading').textContent='0'+(position+1)+' / '+p.title
+ body.innerHTML='<div class="project"><small>'+p.role+' / '+p.year+'</small><div class="tabs"></div><div class="screen"></div><h2>'+p.ko+'</h2>'+p.desc.map(t=>'<p>'+t+'</p>').join('')+'<details><summary>제작 기록</summary></details><button class="next">다음 작품 → '+PROJECTS[next].title+'</button></div>'
  const tabs=body.querySelector('.tabs'),screen=body.querySelector('.screen')
  const journal=document.getElementById(['dream','acro','star-tree','energy-flower'][k]+'-journal')
+ const note=document.createElement('div');note.className='process'
+ note.innerHTML='<strong>작업 과정</strong><br>'+[
+ '도시와 로고 모델링 → 렌더 패스 합성 → 로고 줌인과 터널 전환',
+ '거실 창문 마스킹 → 한강 영상 합성 → 포털과 로고 연출',
+ '서울숲 촬영 → 카메라 트래킹 → 나무와 뿌리 합성 → 조명 보정',
+ '수면 촬영 → 꽃 모델링 → 발광 패스 합성 → 수면 반사와 빛줄기 조정'
+ ][k];body.querySelector('details').before(note)
  body.querySelector('details').append(journal.content.cloneNode(true))
- body.querySelector('.next').onclick=()=>showWork((k+1)%4)
+ body.querySelector('.next').onclick=()=>showWork(next)
  modes.forEach(([name,url])=>{
  const b=document.createElement('button');b.textContent=name;tabs.append(b)
  b.onclick=()=>{
@@ -396,7 +421,7 @@ function showWork(k){
  }else{
  screen.innerHTML='<img><div class="tabs"><button>← 이전</button><span></span><button>다음 →</button></div>'
  let j=0
- function slide(d){j=(j+d+count)%count;screen.firstChild.src=folder+String(j+1).padStart(2,'0')+'.jpg';screen.firstChild.alt=p.title+' '+(j+1);screen.querySelector('span').textContent=(j+1)+' / '+count}
+ function slide(d){j=(j+d+count)%count;screen.firstChild.src=folder+String(j+1).padStart(2,'0')+'.jpg';screen.firstChild.alt=p.title+' '+(j+1);screen.querySelector('span').textContent=(j+1)+' / '+count+(k===2?' · '+['촬영 원본','나무와 뿌리','배경 합성','빛과 색 조정','합성 결과'][j]:'')}
  const buttons=screen.querySelectorAll('button');buttons[0].onclick=()=>slide(-1);buttons[1].onclick=()=>slide(1);slide(0)
  }
  }
