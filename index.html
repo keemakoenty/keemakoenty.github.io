@@ -136,8 +136,8 @@ dialog:has(.foodstrip) nav{border:none;position:static;float:right;padding:0;mar
 .foodstrip button img{object-fit:contain;transition:transform .2s}
 .foodstrip button:hover img{transform:scale(1.04)}
 .foodstrip img[src^="snack-"]{mix-blend-mode:multiply}
-.foodstrip button.wide{width:clamp(208px,24vw,286px);aspect-ratio:1.35}
-.foodstrip .arrow{flex:none;font-size:19px}
+.foodstrip button.food-thumb{display:grid;place-items:center}
+.foodstrip button.food-thumb img{width:76%;height:76%;min-width:0;min-height:0;object-fit:contain}
 </style>
 <main><section id="motion"><h2>VFX CLOUD <span>(5)</span></h2></section>
 <aside>This site is a personal archive of VFX work, references, and the things I keep coming back to, a cloud for what I make and a shelf for what I love. It's meant for wandering, not scrolling past. No ads, no pop-ups, no newsletter asks. There's no order and no theme, just a space to drift through and find something by accident.</aside>
@@ -524,7 +524,7 @@ async function photos(action,key,value){
  tx.oncomplete=()=>ok(r.result);tx.onabort=no
  })
 }
-const galleryFiles={"cat":["cat-01.jpg","cat-02.jpg","cat-03.jpg","cat-04.jpg","cat-05.jpg","cat-06.jpg","cat-07.jpg"],"sig":["food-noodles.png","food-mattang.png","food-campagne.png"],"snack":["snack-01-sour.jpg","snack-02-happy-grapes.jpg","snack-03-sound-cubes.jpg","food-berry.png"]}
+const galleryFiles={"cat":["cat-01.jpg","cat-02.jpg","cat-03.jpg","cat-04.jpg","cat-05.jpg","cat-06.jpg","cat-07.jpg"],"sig":["food-noodles.png","food-mattang.png","food-campagne.png","food-berry.png"],"snack":["snack-01-sour.jpg","snack-02-happy-grapes.jpg","snack-03-sound-cubes.jpg"]}
 async function album(id){
  openPage('','<div class="photos"><button class="upload" aria-label="Add photos">＋</button><input hidden multiple type="file" accept="image/*"></div>')
  const grid=$('.photos'),input=grid.lastChild
@@ -552,7 +552,7 @@ if(foods){
  }
 
  function tile(r,i){
- const im=new Image();im.src=r.src;im.alt=r.key?'Photo':id==='cat'?'Cat '+(i+1):id==='sig'?['쌀국수','고구마맛탕','깜빠뉴'][i]:['짱셔요 트리플믹스','Happy Grapes','Sound Cubes','후레쉬베리'][i]
+ const im=new Image();im.src=r.src;im.alt=r.key?'Photo':id==='cat'?'Cat '+(i+1):id==='sig'?['쌀국수','고구마맛탕','깜빠뉴','후레쉬베리'][i]:['짱셔요 트리플믹스','Happy Grapes','Sound Cubes'][i]
  const b=btn('',()=>{
  const pos=grid.scrollLeft
  openPage('','')
@@ -564,8 +564,7 @@ if(foods){
  del.ariaLabel='Delete';body.append(del)
  }
  })
- if(id==='snack'&&i>0&&i<3&&!r.key){const arrow=el('span');arrow.className='arrow';arrow.textContent='→';grid.append(arrow)}
- if(/campagne|berry/.test(r.src.slice(0,50)))b.className='wide'
+ if(id==='sig'&&!r.key)b.className='food-thumb'
  b.append(im);grid.append(b)
  }
  ;(galleryFiles[id]||[]).forEach((src,i)=>tile({src},i))
