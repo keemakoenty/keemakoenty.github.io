@@ -124,13 +124,13 @@ aside{top:230px;width:90%;font-size:clamp(11px,2.2vw,14px)}
 .obj[data-item=player]{width:min(28%,118px)}
 .obj[data-item=glasses]{top:151px;width:min(21%,76px)}
 }
-</style>
+.star-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin:20px 0;font:12px/2 Arial,sans-serif}.star-steps section{margin:0;background:#deedff;padding:10px}.star-steps h2{margin:0 0 6px}.star-steps b{font:12px monospace;color:#456184;margin-right:5px}.project:has(.star-steps)>p{line-height:1.9;word-break:keep-all}</style>
 <main><section id="motion"><h2>VFX CLOUD <span>(5)</span></h2></section>
 <aside>This site is a personal archive of VFX work, references, and the things I keep coming back to, a cloud for what I make and a shelf for what I love. It's meant for wandering, not scrolling past. No ads, no pop-ups, no newsletter asks. There's no order and no theme, just a space to drift through and find something by accident.</aside>
 <section id="etc"><h2>Archiving <span>(11)</span></h2></section>
 <footer><h2>Contact <span>✳</span></h2><a href="https://www.instagram.com/keemakoen/" target="_blank" rel="noopener"><span class="mark">◎</span>Insta</a><a href="mailto:keemakoen@gmail.com"><span class="mark">✉</span>Email</a></footer></main>
 
-<template id="shooting-star-journal"><section class="journal"><h2>01 / 하늘 교체</h2><p>Photoshop에서 건물 윤곽을 따라 낮 하늘을 분리하고 오로라로 바꿨다. 카메라가 하늘에서 도시까지 내려올 수 있도록 배경 위쪽을 확장했다.</p><h2>02 / 인물과 난간</h2><p>생성형 채우기로 만든 인물을 난간 왼쪽에 배치했다. 인물의 해상도를 높인 뒤 매트로 윤곽을 분리하고 발밑에 그림자를 더했다.</p><h2>03 / 빛과 움직임</h2><p>After Effects에서 인물 앞뒤로 입자 레이어를 나눴다. 오로라와 맞닿은 실루엣에 빛을 더하고 옅은 안개로 도시와 하늘을 연결했다.</p></section></template>
+<template id="shooting-star-journal"><div class="star-steps"><section><h2>Matte Painting</h2><div><b>01</b> Original Plate / Dystopia</div><div><b>02</b> Sky Replacement / Aurora</div><div><b>03</b> Character / Generative Fill</div><div><b>04</b> Contact Shadow / Paint</div></section><section><h2>5D Camera</h2><div><b>05</b> Sky Extension / Matte Painting</div><div><b>06</b> Camera Move / 2.5D Parallax</div><div><b>07</b> Aurora Motion / Displacement</div><div><b>08</b> Rooftop Layer / Depth Split</div></section><section><h2>2D Comp</h2><div><b>09</b> Character / Upscale & Matte</div><div><b>10</b> Edge Blend / Light Wrap</div><div><b>11</b> Atmosphere / Haze & Glow</div><div><b>12</b> Light Particles / FX</div></section></div></template>
 <template id="dream-journal">
   <section class="journal" aria-labelledby="dream-3d">
     <h2 class="journal-title" id="dream-3d">3D 제작 기록 <span>Cinema 4D</span></h2>
@@ -591,12 +591,12 @@ const PROJECTS = [
     desc:["중랑천 놀빛광장에서 촬영한 수면 위로 에너지 꽃 세 송이가 솟아오릅니다. 하늘에서 내려온 빛줄기는 꽃을 타고 물속으로 빨려 들어가고, 그 자리에서 빛이 은은하게 퍼집니다.","Cinema 4D에서 꽃을 모델링하고 EXR 멀티패스(Main · Ref · DeMain · Cryptomatte)로 렌더했습니다. After Effects에서 꽃과 배경의 색을 맞추고 꽃잎 가장자리의 에너지, 글로우, 수면으로 이어지는 빛줄기를 합성했습니다."],
     specs:[["FORMAT","2160 × 3840 → 4:5 Feed (2160 × 2700)"],["DURATION","Final loop 3s · Breakdown 12.2s"],["TOOLS","Cinema 4D · After Effects"],["YEAR","2026"]] }
 ];
-PROJECTS.push({"id":"shooting-star","title":"Shooting Star","ko":"Shooting Star","role":"VFX · Compositing","year":"2026","video":"shooting-star-final.mp4","poster":"shooting-star-thumb.jpg","breakdown":"shooting-star-breakdown.mp4","desc":["보랏빛 오로라를 따라 시선이 내려오면 난간 위의 인물과 도시가 한 화면에 들어옵니다. 도시와 오로라를 합성한 뒤 하늘을 위로 확장해 4초 동안 카메라가 내려올 공간을 만들었습니다."],"specs":[["FINAL","3840 × 2160 · 24 fps · 4 s"],["BREAKDOWN","1080 × 1920 · 15.5 s"],["TOOLS","Midjourney · Photoshop · After Effects"]]})
+PROJECTS.push({"id":"shooting-star","title":"Shooting Star","ko":"Shooting Star","role":"VFX · Compositing","year":"2026","video":"shooting-star-final-hd.mp4","poster":"shooting-star-thumb.jpg","breakdown":"shooting-star-breakdown.mp4","desc":["먼저 미드저니로 오로라 배경이랑 디스토피아 상단·하단 배경을 각각 뽑아서 포토샵에서 합쳤다. 색보정까지 끝내고 카메라 무빙을 주려고 보니 첫 프레임과 끝 프레임이 한 화면에 다 안 들어와서, 4초 24fps 기준으로 움직임을 예측해 가며 프레임을 하나씩 확장 렌더했다.","그다음엔 건물 모서리 쪽에 인물을 합성해서 매치무브를 걸었는데, 처음부터 인물이 있는 플레이트가 아니라 영상 위에 따로 얹는 방식이다 보니 노이즈가 계속 껴서 애를 좀 먹었다. 테스트를 여러 번 해봤지만 로토는 생각만큼 깔끔하게 따지지 않았다는..","오로라는 처음엔 “봄바람에 커튼이 일렁이듯”이라고만 줬더니 움직임이 너무 약해서 티가 잘 안 났다. 그래서 “역동적으로 휘날리는 커튼처럼 아랫자락은 크게 흔들리다가 지평선 쪽으로 갈수록 잦아들게”로 바꿔서 다시 뽑았다. 마지막에 헤이즈랑 빛 입자, 오로라 림라이트까지 얹어서 마무리 ⋆ ‧"],"specs":[["FINAL","3840 × 2160 · 24 fps · 4 s"],["BREAKDOWN","1080 × 1920 · 15.5 s"],["TOOLS","Midjourney · Photoshop · After Effects"]],"original":"shooting-star-final.mp4"})
 function showWork(k){
  const p=PROJECTS[k],folder=p.poster.slice(0,-9),count=[7,10,5,7,4][k]
  const position=order.indexOf(k), next=order[(position+1)%order.length]
  const modes=[]
- if(p.video)modes.push([k===1?'Showcase':'Final',p.video])
+ if(p.original)modes.push(['Final',p.video],['4K',p.original]);else if(p.video)modes.push([k===1?'Showcase':'Final',p.video])
  modes.push(['Breakdown',p.breakdown])
  if(k===3)modes.push(['Reels 9:16',folder+'Final%20(2).mp4'])
  if(count)modes.push([(k===2?'합성 단계':'Stills')+' ('+count+')',null])
@@ -612,7 +612,7 @@ function showWork(k){
  '수면 촬영 → 꽃 모델링 → 발광 패스 합성 → 수면 반사와 빛줄기 조정',
  '도시 원본 → 오로라 하늘 교체 → 인물 매트 합성 → 카메라 이동과 빛 보정'
  ][k];body.querySelector('details').before(note)
- body.querySelector('details').append(journal.content.cloneNode(true))
+ if(p.original){note.remove();body.querySelector('details').replaceWith(journal.content.cloneNode(true))}else body.querySelector('details').append(journal.content.cloneNode(true))
  body.querySelector('.next').onclick=()=>showWork(next)
  modes.forEach(([name,url])=>{
  const b=document.createElement('button');b.textContent=name;tabs.append(b)
