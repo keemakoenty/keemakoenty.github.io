@@ -591,7 +591,7 @@ const PROJECTS = [
     desc:["중랑천 놀빛광장에서 촬영한 수면 위로 에너지 꽃 세 송이가 솟아오릅니다. 하늘에서 내려온 빛줄기는 꽃을 타고 물속으로 빨려 들어가고, 그 자리에서 빛이 은은하게 퍼집니다.","Cinema 4D에서 꽃을 모델링하고 EXR 멀티패스(Main · Ref · DeMain · Cryptomatte)로 렌더했습니다. After Effects에서 꽃과 배경의 색을 맞추고 꽃잎 가장자리의 에너지, 글로우, 수면으로 이어지는 빛줄기를 합성했습니다."],
     specs:[["FORMAT","2160 × 3840 → 4:5 Feed (2160 × 2700)"],["DURATION","Final loop 3s · Breakdown 12.2s"],["TOOLS","Cinema 4D · After Effects"],["YEAR","2026"]] }
 ];
-PROJECTS.push({"id":"shooting-star","title":"Shooting Star · 별똥별","ko":"별똥별 · 오로라 아래의 도시","role":"VFX · Compositing","year":"2026","video":"shooting-star-final.mp4","poster":"shooting-star-thumb.jpg","breakdown":"shooting-star-breakdown.mp4","desc":["보랏빛 오로라를 따라 시선이 내려오면 난간 위의 인물과 도시가 한 화면에 들어옵니다. 도시와 오로라를 합성한 뒤 하늘을 위로 확장해 4초 동안 카메라가 내려올 공간을 만들었습니다."],"specs":[["FINAL","3840 × 2160 · 24 fps · 4 s"],["BREAKDOWN","1080 × 1920 · 15.5 s"],["TOOLS","Midjourney · Photoshop · After Effects"]]})
+PROJECTS.push({"id":"shooting-star","title":"Shooting Star","ko":"Shooting Star","role":"VFX · Compositing","year":"2026","video":"shooting-star-final.mp4","poster":"shooting-star-thumb.jpg","breakdown":"shooting-star-breakdown.mp4","desc":["보랏빛 오로라를 따라 시선이 내려오면 난간 위의 인물과 도시가 한 화면에 들어옵니다. 도시와 오로라를 합성한 뒤 하늘을 위로 확장해 4초 동안 카메라가 내려올 공간을 만들었습니다."],"specs":[["FINAL","3840 × 2160 · 24 fps · 4 s"],["BREAKDOWN","1080 × 1920 · 15.5 s"],["TOOLS","Midjourney · Photoshop · After Effects"]]})
 function showWork(k){
  const p=PROJECTS[k],folder=p.poster.slice(0,-9),count=[7,10,5,7,4][k]
  const position=order.indexOf(k), next=order[(position+1)%order.length]
