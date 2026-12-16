@@ -51,6 +51,19 @@ dialog:has(.snacks){width:min(890px,94vw);max-height:92svh}
 .snacks svg{width:32px;margin-bottom:44px}
 @media(max-width:760px){.thing[title="빨간 자동차"]{top:72%;left:29%}#etc{width:46%}}
 @media(max-width:600px){.snacks{grid-template-columns:1fr;justify-items:center;gap:10px;padding:12px 0}.snacks figure{width:min(56vw,208px)}.snacks svg{transform:rotate(90deg);margin:4px;width:24px}.snacks figcaption{font-size:13px}}
+
+.playlist-head{display:flex;align-items:center;gap:18px;padding:6px 8px 18px}
+.playlist-head i{width:86px;flex:none;transform:rotate(-8deg)}
+.playlist-head strong{display:block;font:600 16px/1.55 'Malgun Gothic',sans-serif;margin:5px 0;word-break:keep-all}
+.playlist-head small{letter-spacing:1.5px;color:#42577b}
+.playlist{border-collapse:collapse;width:100%;table-layout:fixed;font:14px/1.4 'Malgun Gothic',sans-serif}
+.playlist th,.playlist td{text-align:left;padding:13px 4px;border-bottom:1px solid #b7cce3;overflow-wrap:anywhere}
+.playlist th{border-block:1px solid #566984;padding-block:7px;font:12px 'Courier New','Malgun Gothic',monospace}
+.playlist :is(th,td):first-child{width:10%;font:12px 'Courier New',monospace;color:#42577b}
+.playlist :is(th,td):last-child{width:39%;color:#405577}
+.playlist td:nth-child(2){font-weight:600}
+.playlist tr:hover{background:#deedff}
+@media(max-width:480px){.playlist{font-size:12px}.playlist-head i{width:65px}.playlist-head strong{font-size:14px}.playlist :is(th,td):last-child{width:40%}}
 </style>
 <main><section id="motion"><h2>VFX Projects <span>(4)</span></h2></section>
 <aside><h1>드림플래닛<br>Dream Planet</h1>KEEMAKOEN / VFX ARTIST<br>Compositing · 3D Motion<br>Seoul, Korea<br><br>목록에서 제목을 고르거나 화면에 흩어진 물건을 눌러 보세요.</aside>
@@ -370,12 +383,32 @@ const order=[1,0,3,2];const items=[
 [10,3,4,52,5,20,5,50,12,'방명록','info'],
 [11,2,59,38,7,6,80,56,16,'드림플래닛 소개','info']];
 items.forEach(([n,id,x,y,w,r,mx,my,mw,label,group])=>{
-let b=document.createElement('button');b.className='thing';b.style.cssText='--x:'+x+'%;--y:'+y+'%;--w:'+w+'%;--r:'+r+'deg;--mx:'+mx+'%;--my:'+my+'%;--mw:'+mw+'%';b.title=b.ariaLabel=label;b.append(icon(n));b.onclick=()=>{if([0,8,9,2].includes(n))return showWork([0,8,9,2].indexOf(n));if(id<4)return openBox(id);cancelAnimationFrame(frame);if(!box.open)box.showModal();document.querySelector('#heading').textContent=label;body.replaceChildren();let i=icon(n);i.style.cssText+=';margin:24px auto;width:52%';body.append(i);let p=document.createElement('p');p.textContent=['재생 버튼을 누르면 짧은 멜로디가 흐릅니다.','눌러 말린 꽃잎과 노란 꽃술','노란 눈을 가진 검은 고양이','오렌지색 테이프에 담은 8음 루프','빛을 비추는 나비 모양 금속 장식','나선형을 따라 자란 조개껍데기','둥근 지붕의 빨간 미니카','짙은 코발트색 유약과 흰 반사광'][id-5];body.append(p);
-if(id===5||id===8){let play=document.createElement('button');play.textContent='▶ 재생';play.onclick=()=>{let ctx=new AudioContext();play.disabled=true;play.textContent='♪ 재생 중';[0,4,7,11,9,7,4,2].forEach((v,k)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+k*.28;o.frequency.value=(id===5?330:220)*2**(v/12);g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.52)});setTimeout(()=>{ctx.close();play.disabled=false;play.textContent='▶ 재생'},2550)};body.append(play)}
+let b=document.createElement('button');b.className='thing';b.style.cssText='--x:'+x+'%;--y:'+y+'%;--w:'+w+'%;--r:'+r+'deg;--mx:'+mx+'%;--my:'+my+'%;--mw:'+mw+'%';b.title=b.ariaLabel=label;b.append(icon(n));b.onclick=()=>{if(id===5)return showPlaylist();if([0,8,9,2].includes(n))return showWork([0,8,9,2].indexOf(n));if(id<4)return openBox(id);cancelAnimationFrame(frame);if(!box.open)box.showModal();document.querySelector('#heading').textContent=label;body.replaceChildren();let i=icon(n);i.style.cssText+=';margin:24px auto;width:52%';body.append(i);let p=document.createElement('p');p.textContent=['','눌러 말린 꽃잎과 노란 꽃술','노란 눈을 가진 검은 고양이','오렌지색 테이프에 담은 8음 루프','빛을 비추는 나비 모양 금속 장식','나선형을 따라 자란 조개껍데기','둥근 지붕의 빨간 미니카','짙은 코발트색 유약과 흰 반사광'][id-5];body.append(p);
+if(id===8){let play=document.createElement('button');play.textContent='▶ 재생';play.onclick=()=>{let ctx=new AudioContext();play.disabled=true;play.textContent='♪ 재생 중';[0,4,7,11,9,7,4,2].forEach((v,k)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+k*.28;o.frequency.value=220*2**(v/12);g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.52)});setTimeout(()=>{ctx.close();play.disabled=false;play.textContent='▶ 재생'},2550)};body.append(play)}
 };main.append(b);objects.push(b);
 if(group){let link=document.createElement('button');link.append(icon(n),b.title);if(group==="motion")link.dataset.work=[0,8,9,2].indexOf(n);link.onclick=b.onclick;link.onmouseenter=()=>b.classList.add('active');link.onmouseleave=()=>b.classList.remove('active');document.getElementById(group).append(link)}
 });
 
+
+const playlist=[
+ ['Rains in Heaven','NCT DREAM'],
+ ['바람','윤하'],
+ ['Heal the World','Michael Jackson'],
+ ['Upside Down','A*Teens'],
+ ['Make It Right','BTS, Lauv']
+]
+function showPlaylist(){
+ document.querySelector('#heading').textContent='MP3 Player'
+ body.innerHTML='<div class="playlist-head"><div><small>MY PLAYLIST</small><strong>오래도록 듣는 노래들</strong><small>'+String(playlist.length).padStart(2,'0')+' TRACKS</small></div></div><table class="playlist" aria-label="오래도록 듣는 노래들"><thead><tr><th scope="col">#</th><th scope="col">곡명</th><th scope="col">가수</th></tr></thead><tbody></tbody></table>'
+ body.firstChild.prepend(icon(1))
+ const list=body.querySelector('tbody')
+ playlist.forEach(([title,artist],index)=>{
+ const row=list.insertRow()
+ for(const value of [String(index+1).padStart(2,'0'),title,artist])row.insertCell().textContent=value
+ })
+ if(!box.open)box.showModal()
+ box.scrollTop=0
+}
 const snackImages=["snack-01-sour.jpg","snack-02-happy-grapes.jpg","snack-03-sound-cubes.jpg"]
 const snack=document.createElement('button')
 snack.id='snack'
