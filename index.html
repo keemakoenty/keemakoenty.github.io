@@ -102,6 +102,28 @@ aside{left:5%;top:20%;width:71%;font-size:clamp(11px,2.2vw,14px)}
 footer{bottom:3%;left:4%}
 .obj{left:var(--a);top:var(--b);width:var(--c);max-width:180px}
 }
+
+.obj[data-item="0"]{left:54.5%;top:59%}@media(min-width:761px) and (max-width:1050px){.obj[data-item="0"]{left:54.4%;width:19%}}.center-stack{position:absolute;top:8%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:clamp(15px,1.65vw,29px);--unit:clamp(55px,5.8vw,102px)}
+.center-stack .obj{position:relative;inset:auto;height:var(--unit);width:var(--unit)}
+.center-stack .obj:last-child{width:calc(var(--unit)*1.17);height:calc(var(--unit)*1.17)}
+.center-stack img{filter:saturate(.93)}
+.center-stack [data-item=pineapple] img{filter:saturate(.77) brightness(1.035)}
+.center-stack [data-item=latte] img{filter:brightness(1.06)}
+.center-stack [data-item=yogurt] img{filter:saturate(.88) brightness(1.05)}
+@media(max-width:760px){
+main{height:1410px}
+aside{top:230px;width:90%;font-size:clamp(11px,2.2vw,14px)}
+.center-stack{top:409px;gap:12px;--unit:60px}
+#etc{top:798px;width:60%}
+.obj[data-item=cat]{top:455px;left:10%;width:min(23%,116px)}
+.obj[data-item=bear]{top:605px;left:72%;width:min(17%,90px)}
+.obj[data-item=laptop]{top:815px;left:69%;width:min(26%,135px)}
+.obj[data-item="10"]{top:625px;left:15%;width:min(13%,72px)}
+.obj[data-item="7"]{top:1185px;left:10%;width:min(22%,96px)}
+.obj[data-item="0"]{top:1180px;left:53%;width:min(42%,185px)}
+.obj[data-item=player]{width:min(28%,118px)}
+.obj[data-item=glasses]{top:151px;width:min(21%,76px)}
+}
 </style>
 <main><section id="motion"><h2>VFX CLOUD <span>(4)</span></h2></section>
 <aside>This site is a personal archive of VFX work, references, and the things I keep coming back to, a cloud for what I make and a shelf for what I love. It's meant for wandering, not scrolling past. No ads, no pop-ups, no newsletter asks. There's no order and no theme, just a space to drift through and find something by accident.</aside>
@@ -427,6 +449,7 @@ function initCloud(){
  const k=({1:0,2:2,10:3})[i],b=btn(label,()=>k==null?notes(label):showWork(k)),m=el('span')
  m.className='mark';m.textContent=['🎛️','🪐','🌲','⚖️','👥','🎙️','📷','🦋','💻','🤖','🌼'][i];b.prepend(m);$('#etc').append(b)
  })
+ const stack=el('div');stack.className='center-stack';main.append(stack)
  const items=[
  ['player','MP3 Player',28,6,12,63,2,28,showPlaylist],
  ['cat','Cat',88,6,6,69,45,22,()=>album('cat')],
@@ -444,7 +467,7 @@ function initCloud(){
  for(let [id,title,x,y,w,a,b,c,fn] of items){
  let o=btn('',fn);o.title=o.ariaLabel=title;o.className='obj'
  o.style.cssText=['x','y','w','a','b','c'].map((key,j)=>'--'+key+':'+[x,y,w,a,b,c][j]+'%').join(';')
- o.append(typeof id==='number'?icon(id):photo(id));main.append(o)
+ o.append(typeof id==='number'?icon(id):photo(id));o.dataset.item=id;(['ball','pineapple','latte','avocado','yogurt'].includes(id)?stack:main).append(o)
  }
 }
 function print(i){
