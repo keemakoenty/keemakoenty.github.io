@@ -522,9 +522,20 @@ async function photos(action,key,value){
  tx.oncomplete=()=>ok(r.result);tx.onabort=no
  })
 }
+const galleryFiles={"cat":["cat-01.jpg","cat-02.jpg","cat-03.jpg","cat-04.jpg","cat-05.jpg","cat-06.jpg","cat-07.jpg"]}
 async function album(id){
  openPage('','<div class="photos"><button class="upload" aria-label="Add photos">＋</button><input hidden multiple type="file" accept="image/*"></div>')
  const grid=$('.photos'),input=grid.lastChild
+const foods=id==='sig'||id==='snack'
+if(foods){
+ grid.classList.add('foodstrip')
+ const menu=el('div');menu.className='foodswitch'
+ for(const label of ['Sig','Snack']){
+ const name=label.toLowerCase(),b=btn(label,()=>album(name))
+ b.setAttribute('aria-pressed',name===id);menu.append(b)
+ }
+ body.prepend(menu);box.setAttribute('aria-label',id)
+}
  grid.firstChild.onclick=()=>input.click()
  input.onchange=async()=>{
  try{
@@ -532,22 +543,32 @@ async function album(id){
  const bitmap=await createImageBitmap(file),canvas=el('canvas'),s=Math.min(1,1800/Math.max(bitmap.width,bitmap.height))
  canvas.width=bitmap.width*s;canvas.height=bitmap.height*s;canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close()
  const key=id+'/'+Date.now()+'-'+Math.random()
- await photos('put',key,{key,src:canvas.toDataURL('image/jpeg',.89)})
+ await photos('put',key,{key,src:canvas.toDataURL(file.type==='image/png'?'image/png':'image/jpeg',.89)})
  }
  if(grid.isConnected)album(id)
  }catch{alert('Unable to save photo. Check file format and browser storage.')}
  }
- for(let r of (await photos('get',id)).reverse()){
- let im=new Image();im.src=r.src;im.alt='Photo'
+
+ function tile(r,i){
+ const im=new Image();im.src=r.src;im.alt=r.key?'Photo':id==='cat'?'Cat '+(i+1):id==='sig'?['쌀국수','고구마맛탕','깜빠뉴'][i]:['짱셔요 트리플믹스','Happy Grapes','Sound Cubes','후레쉬베리'][i]
  const b=btn('',()=>{
+ const pos=grid.scrollLeft
  openPage('','')
  im.className='zoom'
- const back=btn('←',()=>album(id)),del=btn('×',async()=>{if(confirm('Delete photo?')){await photos('delete',r.key);album(id)}})
- back.ariaLabel='Back';del.ariaLabel='Delete';body.append(im,back,del)
- });b.append(im);grid.append(b)
+ const back=btn('←',async()=>{await album(id);const row=$('.photos');if(row)row.scrollLeft=pos})
+ back.ariaLabel='Back';body.append(im,back)
+ if(r.key){
+ const del=btn('×',async()=>{if(confirm('Delete photo?')){await photos('delete',r.key);album(id)}})
+ del.ariaLabel='Delete';body.append(del)
  }
+ })
+ if(id==='snack'&&i>0&&i<3&&!r.key){const arrow=el('span');arrow.className='arrow';arrow.textContent='→';grid.append(arrow)}
+ if(/campagne|berry/.test(r.src.slice(0,50)))b.className='wide'
+ b.append(im);grid.append(b)
+ }
+ ;(galleryFiles[id]||[]).forEach((src,i)=>tile({src},i))
+ try{for(const row of (await photos('get',id)).reverse())tile(row)}catch{input.disabled=true;grid.firstChild.hidden=true}
 }
-
 const playlist=[
  ['Rains in Heaven','NCT DREAM'],
  ['바람','윤하'],
