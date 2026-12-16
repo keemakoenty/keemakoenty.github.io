@@ -124,7 +124,21 @@ aside{top:230px;width:90%;font-size:clamp(11px,2.2vw,14px)}
 .obj[data-item=player]{width:min(28%,118px)}
 .obj[data-item=glasses]{top:151px;width:min(21%,76px)}
 }
-.star-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin:20px 0;font:12px/2 Arial,sans-serif}.star-steps section{margin:0;background:#deedff;padding:10px}.star-steps h2{margin:0 0 6px}.star-steps b{font:12px monospace;color:#456184;margin-right:5px}.project:has(.star-steps)>p{line-height:1.9;word-break:keep-all}</style>
+.star-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin:20px 0;font:12px/2 Arial,sans-serif}.star-steps section{margin:0;background:#deedff;padding:10px}.star-steps h2{margin:0 0 6px}.star-steps b{font:12px monospace;color:#456184;margin-right:5px}.project:has(.star-steps)>p{line-height:1.9;word-break:keep-all}
+dialog:has(.foodstrip){width:min(1160px,96vw)}
+dialog:has(.foodstrip) nav{border:none;position:static;float:right;padding:0;margin:0}
+.foodswitch{display:flex;gap:8px;margin-bottom:16px}
+.foodswitch button{min-width:72px;padding:6px 14px}
+.foodswitch [aria-pressed=true]{background:#182b47;color:white}
+.photos.foodstrip{display:flex;align-items:center;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;gap:20px;padding:18px 4px 24px;clear:both}
+.foodstrip button{flex:none;width:clamp(145px,18vw,218px);scroll-snap-align:start}
+.foodstrip button.upload{order:2;width:78px;border-radius:50%;background:transparent;border:1px dashed #7d97b4}
+.foodstrip button img{object-fit:contain;transition:transform .2s}
+.foodstrip button:hover img{transform:scale(1.04)}
+.foodstrip img[src^="snack-"]{mix-blend-mode:multiply}
+.foodstrip button.wide{width:clamp(208px,24vw,286px);aspect-ratio:1.35}
+.foodstrip .arrow{flex:none;font-size:19px}
+</style>
 <main><section id="motion"><h2>VFX CLOUD <span>(5)</span></h2></section>
 <aside>This site is a personal archive of VFX work, references, and the things I keep coming back to, a cloud for what I make and a shelf for what I love. It's meant for wandering, not scrolling past. No ads, no pop-ups, no newsletter asks. There's no order and no theme, just a space to drift through and find something by accident.</aside>
 <section id="etc"><h2>Archiving <span>(11)</span></h2></section>
@@ -461,7 +475,7 @@ function initCloud(){
  ['avocado','Avocado',47,56,4,69,54,13,food],
  ['bear','Silver bear',29,83,8,74,63,14,()=>print(2)],
  ['laptop','Cloud Git',59,38,7,62,73,23,()=>notes('Cloud Git')],
- ['yogurt','Signature Food',89,63,6,76,88,18,food],
+ ['yogurt','Sig / Snack',89,63,6,76,88,18,food],
  [7,'Drive Playlist',12,62,7,9,76,21,drive],
  [0,'Photo log',60,59,21,32,76,33,()=>album('shoot')],
  [10,'Guestbook',4,52,5,54,91,12,()=>notes('Guestbook')]]
@@ -482,19 +496,7 @@ function drive(){
  try{await navigator.clipboard.writeText(msg);p.textContent='복사 완료 · '+msg}catch{p.textContent=msg}
  }
 }
-function foodTabs(snack){
- const tabs=el('div');tabs.className='tabs'
- tabs.append(btn('Signature Food',food),btn('Snack',showSnack));tabs.children[+snack].setAttribute('aria-pressed',true);body.prepend(tabs)
-}
-function food(){
- openPage('Signature Food','<div class="timeline"></div><small>Saved in this browser · Scroll sideways →</small>')
- foodTabs(false)
- for(let y=2019;y<=Math.max(2026,new Date().getFullYear());y++){
- const label=el('label');label.className='year';label.innerHTML='<b>'+y+'</b><textarea rows="6" placeholder="Food / notes"></textarea>'
- const area=label.lastChild;area.value=localStorage['food'+y]||'';area.oninput=()=>{try{localStorage['food'+y]=area.value}catch{body.querySelector('small').textContent='Unable to save'}}
- $('.timeline').append(label)
- }
-}
+function food(){return album('sig')}
 function notes(title){
  const key='cloud:'+title,rows=JSON.parse(localStorage[key]||'[]')
  openPage(title,'<form class="paper" lang="en"><input required type="date" aria-label="Date"><input required type="time" aria-label="Time"><input placeholder="Project" aria-label="Project" maxlength="80"><textarea required rows="5" placeholder="What did you work on?" aria-label="Notes"></textarea><button>Save</button><small>Saved in this browser only</small></form><div class="logs"></div>')
@@ -522,7 +524,7 @@ async function photos(action,key,value){
  tx.oncomplete=()=>ok(r.result);tx.onabort=no
  })
 }
-const galleryFiles={"cat":["cat-01.jpg","cat-02.jpg","cat-03.jpg","cat-04.jpg","cat-05.jpg","cat-06.jpg","cat-07.jpg"]}
+const galleryFiles={"cat":["cat-01.jpg","cat-02.jpg","cat-03.jpg","cat-04.jpg","cat-05.jpg","cat-06.jpg","cat-07.jpg"],"sig":["food-noodles.png","food-mattang.png","food-campagne.png"],"snack":["snack-01-sour.jpg","snack-02-happy-grapes.jpg","snack-03-sound-cubes.jpg","food-berry.png"]}
 async function album(id){
  openPage('','<div class="photos"><button class="upload" aria-label="Add photos">＋</button><input hidden multiple type="file" accept="image/*"></div>')
  const grid=$('.photos'),input=grid.lastChild
@@ -587,12 +589,6 @@ function showPlaylist(){
  })
  if(!box.open)box.showModal()
  box.scrollTop=0
-}
-const snackImages=["snack-01-sour.jpg","snack-02-happy-grapes.jpg","snack-03-sound-cubes.jpg"]
-function showSnack(){
- const arrow='<svg aria-hidden="true" viewBox="0 0 36 20"><path d="M1 10H34M25 1L34 10L25 19" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
- body.innerHTML='<div class="snacks">'+['짱셔요 트리플믹스','Happy Grapes','Sound Cubes'].map((title,i)=>'<figure><img alt="'+title+'" src="'+snackImages[i]+'"><figcaption><small>0'+(i+1)+' / '+(i?'HARIBO':'LOTTE')+'</small>'+title+'</figcaption></figure>').join(arrow)+'</div>'
- foodTabs(true)
 }
 const PROJECTS = [
   { id:"dream-planet", art:"planet", title:"Dream Station", ko:"드림 스테이션 · 서울 야경과 워프 터널", role:"VFX · 3D Motion", year:"2026",
