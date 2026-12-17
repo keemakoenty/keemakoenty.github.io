@@ -154,14 +154,15 @@ dialog:has(.foodstrip) nav{border:none;position:static;float:right;padding:0;mar
 .planet-process strong{display:inline-block;font:bold 15px 'Courier New',monospace;margin-bottom:6px}
 @media(max-width:600px){.planet-process figure{grid-template-columns:1fr;gap:8px}}
 
-dialog:has(.seesaw){width:96vw;max-width:96vw;padding:12px}
-dialog:has(.seesaw) nav{border:none;margin:0}
-.seesaw{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:6px;scrollbar-width:thin}
-.seesaw figure,.seesaw video{flex:none;margin:0;position:relative}
-.seesaw img,.seesaw video{display:block;height:min(62svh,54vw,540px);width:auto;max-width:none}
-.seesaw img{cursor:text}
-.seesaw textarea{position:absolute;bottom:8px;left:5%;width:90%;margin:0;border-radius:4px;background:#f8fbfff2;resize:none;opacity:0;pointer-events:none;transition:opacity .15s;font-size:16px}
-.seesaw figure:is(:hover,:focus-within) textarea{opacity:1;pointer-events:auto}
+dialog:has(.memo-gallery){width:min(1120px,94vw)}
+.memo-gallery{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:8px;scrollbar-width:thin}
+.memo-gallery figure{flex:none;width:clamp(116px,22vw,165px);margin:0}
+.memo-gallery .video-card{width:clamp(164px,36vw,260px)}
+.memo-gallery :is(img,video){display:block;height:clamp(112px,24vw,158px);width:100%;object-fit:contain}
+.memo-gallery video{background:#10141a}
+.memo-gallery textarea{display:block;margin:6px 0 0;min-height:52px;resize:vertical;font-size:16px}
+.star-tree-media{display:grid;gap:12px;margin-top:16px}
+.star-tree-media :is(img,video){display:block;max-height:65svh;object-fit:contain}
 dialog:has(.pdArchive){width:min(640px,94vw)}
 .pdArchive{line-height:1.65;word-break:keep-all}
 .pdArchive a{color:inherit;float:right}
@@ -255,6 +256,10 @@ dialog:has(.pdArchive){width:min(640px,94vw)}
   </section>
 </template>
 <template id="star-tree-journal">
+  <div class="star-tree-media">
+    <video controls playsinline preload="metadata" src="star-tree-behind-1.mp4" aria-label="Star Tree behind-the-scenes video"></video>
+    <img loading="lazy" src="star-tree-behind-2.png" alt="Star Tree 제작 이미지">
+  </div>
   <section class="journal">
     <h2 class="journal-title">3D 제작 기록 <span>Cinema 4D</span></h2>
     <dl class="journal-entries">
@@ -405,29 +410,59 @@ function showPd(){
  </div>`)
 }
 function showSeesaw(){
- openPage('','<div class="seesaw"><video controls playsinline preload="metadata" src="seesaw-0.mp4"></video></div>')
- box.setAttribute('aria-label','시소')
+ const photos=Array.from({length:3},(_,index)=>{
+  const number=index+1
+  return {src:'seesaw-'+number+'.jpg',label:'시소 사진 '+number,key:'seesaw-photo-'+number}
+ })
+ showMemoGallery('시소',[...photos,{src:'seesaw-0.mp4',label:'시소 영상',key:'seesaw-video-0',video:true}])
+}
+function showOneOnOne(){
+ const photos=Array.from({length:7},(_,index)=>{
+  const number=index+1
+  return {src:'one-on-one-'+number+'.jpg',label:'원온원 사진 '+number,key:'one-on-one-photo-'+number}
+ })
+ showMemoGallery('원온원',photos)
+}
+function showMemoGallery(title,items){
+ openPage(title,'<div class="memo-gallery"></div>')
  const row=body.firstElementChild
- for(let i=1;i<=3;i++){
-  const f=el('figure'),img=el('img'),memo=el('textarea'),key='seesaw-photo-'+i
-  img.src='seesaw-'+i+'.jpg';img.alt='시소 '+i
-  memo.rows=2;memo.placeholder='메모';memo.setAttribute('aria-label',img.alt+' 메모')
+ for(const {src,label,key,video} of items){
+  const figure=el('figure')
+  const media=el(video?'video':'img')
+  if(video){
+   figure.className='video-card'
+   media.controls=true
+   media.playsInline=true
+   media.preload='metadata'
+   media.setAttribute('aria-label',label)
+  }else{
+   media.alt=label
+   media.loading='lazy'
+  }
+  media.src=src
+  const memo=el('textarea')
+  memo.rows=2
+  memo.placeholder='메모'
+  memo.setAttribute('aria-label',label+' 메모')
   try{memo.value=localStorage.getItem(key)||''}catch{}
-  img.onclick=()=>memo.focus()
-  memo.oninput=()=>{try{localStorage.setItem(key,memo.value)}catch{memo.title='저장할 수 없습니다'}}
-  f.append(img,memo);row.append(f)
+  memo.oninput=()=>{
+   try{localStorage.setItem(key,memo.value)}catch{memo.title='저장할 수 없습니다'}
+  }
+  figure.append(media,memo)
+  row.append(figure)
  }
- row.onwheel=e=>{
-  if(e.ctrlKey||e.shiftKey||e.deltaX||e.target.tagName==='TEXTAREA')return
-  const x=row.scrollLeft;row.scrollLeft+=e.deltaY*(e.deltaMode?30:1)
-  if(row.scrollLeft!==x)e.preventDefault()
- }
+ row.addEventListener('wheel',event=>{
+  if(event.ctrlKey||event.shiftKey||event.deltaX||event.target.tagName==='TEXTAREA')return
+  const previous=row.scrollLeft
+  row.scrollLeft+=event.deltaY*(event.deltaMode?30:1)
+  if(row.scrollLeft!==previous)event.preventDefault()
+ },{passive:false})
 }
 function initCloud(){
  for(let k of order){
  const b=btn(PROJECTS[k].title,()=>showWork(k));b.dataset.work=k;if(k===4){const star=el('span');star.style.cssText='width:18px;text-align:center;font-size:15px';star.textContent='🌠';b.prepend(star)}else b.prepend(icon([0,8,9,2][k]));$('#motion').append(b)
  }
- for(const [label,mark,act] of [['puredata','🎛️',showPd],['시소','⚖️',showSeesaw],['원온원','👥'],['보이스루','🎙️'],['포켓몬 노트북 스킨 설정','💻']]){
+ for(const [label,mark,act] of [['puredata','🎛️',showPd],['시소','🌕',showSeesaw],['원온원','🌕',showOneOnOne],['보이스루','🎙️'],['포켓몬 노트북 스킨 설정','💻']]){
  const item=btn(label,act||(()=>notes(label))),m=el('span')
  m.className='mark';m.textContent=mark;item.prepend(m);$('#etc').append(item)
  }
@@ -436,18 +471,21 @@ function initCloud(){
  ['player','MP3 Player',28,6,12,63,2,28,showPlaylist],
  ['cat','Cat',88,6,6,69,45,22,()=>album('cat')],
  ['glasses','Art prints',68,8,7,65,13,23,()=>print(0)],
- ['ball','Surprise me',46,6,5,80,21,13,()=>showWork(order[Math.floor(Math.random()*order.length)])],
- ['pineapple','Pineapple',47,23,4,81,28,11,food],
- ['latte','Latte',47,39,4,81,34,11,()=>notes('Latte')],
- ['avocado','Avocado',47,56,4,69,54,13,food],
+ ['ball','Surprise me',46,6,5,80,21,13],
+ ['pineapple','Pineapple',47,23,4,81,28,11],
+ ['latte','Latte',47,39,4,81,34,11],
+ ['avocado','Avocado',47,56,4,69,54,13],
  ['bear','Silver bear',29,83,8,74,63,14,()=>print(2)],
  ['laptop','Cloud Git',59,38,7,62,73,23,()=>notes('Cloud Git')],
  ['yogurt','Sig / Snack',89,63,6,76,88,18,food],
  [7,'Drive Playlist',12,62,7,9,76,21,drive],
  [0,'Photo log',60,59,21,32,76,33,()=>album('shoot')],
- [10,'Guestbook',4,52,5,54,91,12,()=>notes('Guestbook')]]
+ [10,'Guestbook',4,52,5,54,91,12]]
  for(let [id,title,x,y,w,a,b,c,fn] of items){
- let o=btn('',fn);o.title=o.ariaLabel=title;o.className='obj'
+ const o=fn?btn('',fn):el('div')
+ o.className='obj'
+ if(fn)o.title=o.ariaLabel=title
+ else o.setAttribute('aria-hidden','true')
  o.style.cssText=['x','y','w','a','b','c'].map((key,j)=>'--'+key+':'+[x,y,w,a,b,c][j]+'%').join(';')
  o.append(typeof id==='number'?icon(id):photo(id));o.dataset.item=id;(['ball','pineapple','latte','avocado','yogurt'].includes(id)?stack:main).append(o)
  }
@@ -491,7 +529,7 @@ async function photos(action,key,value){
  tx.oncomplete=()=>ok(r.result);tx.onabort=no
  })
 }
-const galleryFiles={"cat":["cat-01.jpg","cat-02.jpg","cat-03.jpg","cat-04.jpg","cat-05.jpg","cat-06.jpg","cat-07.jpg"],"sig":["food-noodles.png","food-mattang.png","food-campagne.png","food-berry.png"],"snack":["snack-01-sour.jpg","snack-02-happy-grapes.jpg","snack-03-sound-cubes.jpg"]}
+const galleryFiles={"cat":["cat-01.jpg","cat-02.jpg","cat-03.jpg","cat-04.jpg","cat-05.jpg","cat-06.jpg","cat-07.jpg","cat-08.jpg","cat-09.jpg","cat-10.jpg","cat-11.jpg","cat-12.jpg","cat-13.jpg"],"sig":["food-noodles.png","food-mattang.png","food-campagne.png","food-berry.png"],"snack":["snack-01-sour.jpg","snack-02-happy-grapes.jpg","snack-03-sound-cubes.jpg"]}
 async function album(id){
  openPage('','<div class="photos"><button class="upload" aria-label="Add photos">＋</button><input hidden multiple type="file" accept="image/*"></div>')
  const grid=$('.photos'),input=grid.lastChild
