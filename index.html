@@ -160,9 +160,13 @@ dialog:has(.memo-gallery){width:min(1240px,94vw)}
 .memo-gallery .caption-photo{display:block;width:100%;height:100%;padding:0;border:0}
 .memo-gallery .caption-photo:focus-visible{outline:2px solid white;outline-offset:-3px}
 .memo-gallery img{display:block;width:100%;height:100%;object-fit:cover}
-.memo-gallery textarea{position:absolute;left:0;bottom:0;width:100%;height:43px;margin:0;padding:10px 8px 5px;border:0;resize:none;background:linear-gradient(transparent,#000a);color:white;font:10px/1.35 system-ui,sans-serif;text-shadow:0 1px 2px #000;opacity:0;pointer-events:none}
+.memo-gallery textarea{position:absolute;left:8px;bottom:8px;field-sizing:content;width:auto;min-width:32px;max-width:calc(100% - 16px);max-height:45%;margin:0;padding:3px 5px;border:0;border-radius:3px;resize:none;background:#0009;color:white;font:10px/1.35 system-ui,sans-serif;text-shadow:0 1px 2px #000;opacity:0;pointer-events:none}
+.cat-status{margin:0 0 7px;font-size:12px}
+.cat-status:empty{display:none}
+.photos.cat-gallery .upload{width:100%;border-radius:0;order:0}
+
 .memo-gallery textarea::placeholder{color:#fff}
-.memo-gallery figure:is(:hover,:focus-within) textarea{opacity:1;pointer-events:auto}
+.memo-gallery figure:is(:hover,:focus-within) textarea,.memo-gallery textarea:not(:placeholder-shown){opacity:1;pointer-events:auto}
 .memo-gallery textarea:focus-visible{outline:1px solid white;outline-offset:-2px}
 .star-tree-media{display:grid;gap:12px;margin-top:16px}
 .star-tree-media :is(img,video){display:block;max-height:65svh;object-fit:contain}
@@ -440,7 +444,7 @@ function showMemoGallery(title,items){
   photo.src=src
   photoButton.append(photo)
   const memo=el('textarea')
-  memo.rows=2
+  memo.rows=1
   memo.placeholder='메모'
   memo.setAttribute('aria-label',label+' 메모')
   try{memo.value=localStorage.getItem(key)||''}catch{}
@@ -529,9 +533,51 @@ async function photos(action,key,value){
  })
 }
 const galleryFiles={"cat":["cat-01.jpg","cat-02.jpg","cat-03.jpg","cat-04.jpg","cat-05.jpg","cat-06.jpg","cat-07.jpg","cat-08.jpg","cat-09.jpg","cat-10.jpg","cat-11.jpg","cat-12.jpg","cat-13.jpg"],"sig":["food-noodles.png","food-mattang.png","food-campagne.png","food-berry.png"],"snack":["snack-01-sour.jpg","snack-02-happy-grapes.jpg","snack-03-sound-cubes.jpg"]}
+let publicCatSamples
+async function sampleCatPhoto(src){
+ try{
+  const image=new Image()
+  image.src=src
+  await image.decode()
+  const canvas=el('canvas')
+  canvas.width=canvas.height=24
+  const context=canvas.getContext('2d',{willReadFrequently:true})
+  context.drawImage(image,0,0,24,24)
+  return {image,ratio:image.naturalWidth/image.naturalHeight,pixels:context.getImageData(0,0,24,24).data}
+ }catch{return null}
+}
+function sameCatPhoto(first,second){
+ if(Math.abs(Math.log(first.ratio/second.ratio))>.025)return false
+ let difference=0
+ for(let i=0;i<first.pixels.length;i+=4){
+  for(let channel=0;channel<3;channel++)difference+=Math.abs(first.pixels[i+channel]-second.pixels[i+channel])
+ }
+ return difference/(24*24*3)<5
+}
+function saveCatImage(image){
+ const canvas=el('canvas')
+ const scale=Math.min(1,1600/Math.max(image.naturalWidth,image.naturalHeight))
+ canvas.width=Math.max(1,Math.round(image.naturalWidth*scale))
+ canvas.height=Math.max(1,Math.round(image.naturalHeight*scale))
+ const context=canvas.getContext('2d')
+ context.fillStyle='white'
+ context.fillRect(0,0,canvas.width,canvas.height)
+ context.drawImage(image,0,0,canvas.width,canvas.height)
+ return canvas.toDataURL('image/jpeg',.88)
+}
 async function album(id){
  openPage('','<div class="photos"><button class="upload" aria-label="Add photos">＋</button><input hidden multiple type="file" accept="image/*"></div>')
- const grid=$('.photos'),input=grid.lastChild
+ const grid=$('.photos'),input=grid.lastChild,upload=grid.firstChild
+ const isCat=id==='cat'
+ const status=el('p')
+ status.className='cat-status'
+ status.setAttribute('role','status')
+ if(isCat){
+  grid.classList.add('cat-gallery')
+  grid.before(status)
+  box.setAttribute('aria-label','고양이 사진')
+  upload.setAttribute('aria-label','고양이 사진 추가')
+ }
 const foods=id==='sig'||id==='snack'
 if(foods){
  grid.classList.add('foodstrip')
@@ -544,6 +590,33 @@ if(foods){
 }
  grid.firstChild.onclick=()=>input.click()
  input.onchange=async()=>{
+ if(isCat){
+  const files=Array.from(input.files)
+  input.value=''
+  if(!files.length)return
+  upload.disabled=true
+  status.textContent='사진 확인 중…'
+  const samples=await catSamples
+  let added=0,skipped=0,failed=0
+  for(const file of files){
+   const url=URL.createObjectURL(file)
+   try{
+    const sample=await sampleCatPhoto(url)
+    if(!sample){failed++;continue}
+    if(samples.some(previous=>sameCatPhoto(sample,previous))){skipped++;continue}
+    const key='cat/'+Date.now()+'-'+Math.random()
+    const row={key,src:saveCatImage(sample.image)}
+    await photos('put',key,row)
+    samples.push({ratio:sample.ratio,pixels:sample.pixels})
+    if(grid.isConnected)upload.after(tile(row,0))
+    added++
+   }catch{failed++}
+   finally{URL.revokeObjectURL(url)}
+  }
+  status.textContent=[added&&added+'장 추가',skipped&&'중복 '+skipped+'장 제외',failed&&failed+'장 추가 실패'].filter(Boolean).join(' · ')
+  upload.disabled=false
+  return
+ }
  try{
  for(let file of input.files){
  const bitmap=await createImageBitmap(file),canvas=el('canvas'),s=Math.min(1,1800/Math.max(bitmap.width,bitmap.height))
@@ -570,10 +643,30 @@ if(foods){
  })
  if(id==='sig'&&!r.key)b.className='food-thumb'
  b.append(im);grid.append(b)
+ return b
  }
- ;(galleryFiles[id]||[]).forEach((src,i)=>tile({src},i))
- try{for(const row of (await photos('get',id)).reverse())tile(row)}catch{input.disabled=true;grid.firstChild.hidden=true}
+ const files=galleryFiles[id]||[]
+ const displayedFiles=isCat?[...files.slice(7),...files.slice(0,7)]:files
+ displayedFiles.forEach((src,index)=>tile({src},index))
+ const catSamples=isCat?readCatPhotos():null
+ if(!isCat){
+  try{for(const row of (await photos('get',id)).reverse())tile(row)}catch{input.disabled=true;upload.hidden=true}
+ }
+ async function readCatPhotos(){
+  publicCatSamples??=Promise.all(files.map(src=>sampleCatPhoto(src).then(sample=>sample&&{ratio:sample.ratio,pixels:sample.pixels})))
+  const samples=(await publicCatSamples).filter(Boolean)
+  try{
+   for(const row of (await photos('get',id)).reverse()){
+    const sample=await sampleCatPhoto(row.src)
+    if(!sample||samples.some(previous=>sameCatPhoto(sample,previous)))continue
+    samples.push({ratio:sample.ratio,pixels:sample.pixels})
+    if(grid.isConnected)upload.after(tile(row,0))
+   }
+  }catch{status.textContent='브라우저에 저장된 사진을 불러오지 못했습니다.'}
+  return samples
+ }
 }
+
 const playlist=[
  ['Rains in Heaven','NCT DREAM'],
  ['바람','윤하'],
