@@ -92,7 +92,7 @@ dialog:has(.photos){width:min(800px,94vw)}
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(145px,40%),1fr));gap:9px}
 .photos button{padding:0;border:none;position:relative;aspect-ratio:1}
 .photos img{height:100%;object-fit:cover;display:block}
-.photos .upload{background:#dceafa;font:32px monospace}
+.photos .upload{background:#dceafa;font:32px monospace}.photos .upload[hidden]{display:none}.seesaw-video{display:block;width:100%;aspect-ratio:16/9;background:#10141b;margin-bottom:12px}
 .zoom{display:block;max-height:68svh;object-fit:contain;margin-bottom:10px}
 @media(max-width:1050px){aside{width:24%;left:21%;top:38%;font-size:11px}#etc{left:74%;width:24%}}
 @media(max-width:760px){
@@ -468,7 +468,7 @@ function initCloud(){
  }
  const labels=['puredata','VFX · Dream Planet','VFX · Star Tree','시소','원온원','보이스루','연정프로필','나비하트','포켓몬 노트북 스킨 설정','AI VFX','VFX · Energy Flower']
  labels.forEach((label,i)=>{
- const k=({1:0,2:2,10:3})[i],b=btn(label,()=>k==null?notes(label):showWork(k)),m=el('span')
+ const k=({1:0,2:2,10:3})[i],b=btn(label,()=>i===3?album('seesaw'):k==null?notes(label):showWork(k)),m=el('span')
  m.className='mark';m.textContent=['🎛️','🪐','🌲','⚖️','👥','🎙️','📷','🦋','💻','🤖','🌼'][i];b.prepend(m);$('#etc').append(b)
  })
  const stack=el('div');stack.className='center-stack';main.append(stack)
@@ -531,9 +531,10 @@ async function photos(action,key,value){
  tx.oncomplete=()=>ok(r.result);tx.onabort=no
  })
 }
-const galleryFiles={"cat":["cat-01.jpg","cat-02.jpg","cat-03.jpg","cat-04.jpg","cat-05.jpg","cat-06.jpg","cat-07.jpg"],"sig":["food-noodles.png","food-mattang.png","food-campagne.png","food-berry.png"],"snack":["snack-01-sour.jpg","snack-02-happy-grapes.jpg","snack-03-sound-cubes.jpg"]}
+const galleryFiles={"seesaw":["seesaw-01.jpg","seesaw-02.jpg","seesaw-03.jpg","seesaw-04.jpg","seesaw-05.jpg","seesaw-06.jpg","seesaw-07.jpg"],"cat":["cat-01.jpg","cat-02.jpg","cat-03.jpg","cat-04.jpg","cat-05.jpg","cat-06.jpg","cat-07.jpg"],"sig":["food-noodles.png","food-mattang.png","food-campagne.png","food-berry.png"],"snack":["snack-01-sour.jpg","snack-02-happy-grapes.jpg","snack-03-sound-cubes.jpg"]}
 async function album(id){
- openPage('','<div class="photos"><button class="upload" aria-label="Add photos">＋</button><input hidden multiple type="file" accept="image/*"></div>')
+ openPage(id==='seesaw'?'시소':'','<div class="photos"><button class="upload" aria-label="Add photos">＋</button><input hidden multiple type="file" accept="image/*"></div>')
+ if(id==='seesaw'){$('.photos').firstChild.hidden=true;const v=el('video');v.className='seesaw-video';v.src='seesaw-final.mp4';v.controls=true;v.playsInline=true;v.preload='metadata';body.prepend(v)}
  const grid=$('.photos'),input=grid.lastChild
 const foods=id==='sig'||id==='snack'
 if(foods){
@@ -559,7 +560,7 @@ if(foods){
  }
 
  function tile(r,i){
- const im=new Image();im.src=r.src;im.alt=r.key?'Photo':id==='cat'?'Cat '+(i+1):id==='sig'?['쌀국수','고구마맛탕','깜빠뉴','후레쉬베리'][i]:['짱셔요 트리플믹스','Happy Grapes','Sound Cubes'][i]
+ const im=new Image();im.src=r.src;im.alt=r.key?'Photo':id==='seesaw'?'시소 '+(i+1):id==='cat'?'Cat '+(i+1):id==='sig'?['쌀국수','고구마맛탕','깜빠뉴','후레쉬베리'][i]:['짱셔요 트리플믹스','Happy Grapes','Sound Cubes'][i]
  const b=btn('',()=>{
  const pos=grid.scrollLeft
  openPage('','')
@@ -575,6 +576,7 @@ if(foods){
  b.append(im);grid.append(b)
  }
  ;(galleryFiles[id]||[]).forEach((src,i)=>tile({src},i))
+ if(id==='seesaw')return
  try{for(const row of (await photos('get',id)).reverse())tile(row)}catch{input.disabled=true;grid.firstChild.hidden=true}
 }
 const playlist=[
