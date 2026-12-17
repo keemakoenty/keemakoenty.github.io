@@ -533,6 +533,12 @@ async function photos(action,key,value){
  })
 }
 const galleryFiles={"cat":["cat-01.jpg","cat-02.jpg","cat-03.jpg","cat-04.jpg","cat-05.jpg","cat-06.jpg","cat-07.jpg","cat-08.jpg","cat-09.jpg","cat-10.jpg","cat-11.jpg","cat-12.jpg","cat-13.jpg"],"sig":["food-noodles.png","food-mattang.png","food-campagne.png","food-berry.png"],"snack":["snack-01-sour.jpg","snack-02-happy-grapes.jpg","snack-03-sound-cubes.jpg"]}
+const publishedCatHashes=new Set(["8d68066828145f524da36f8afc2497e057dee070368a3201bc871c868b494a47","a2d8d1c6661749a3f4b7014987273f836a76c8da6a935af9c30b7a7fbcea2fbb","cfc1a472a726e15b59f5066784305abe6d02e764ea759861edd578c316c26240","7f3a09bcc9473e8ae673af1d294e00c7dcf3d947cd03dd3e79ebd8a83a3698f7","49ec6ef84b49dce8d30cfa0e3d45d88787ba161547b83d9153bf31d1ceadb5fd","5135da2d021f5e275048acadf846ffc8576d7a8995bd4c55ed72ac37646f3a1f","d13bc5012cb6389ca9a3704dd5b5c1a35c4ec64c3b7a50b50663879cb5f4f850","e9c373a989ec9b7e7362ebfb84e71577c55db1fa3959cfb22a4af1393aab8613","2f12d5d5f6e8575cd89bfab3063dc4abb7e0ce57a00ee38a8557a8e39ec0ee13","78aa1ec99129338d933e5ee78880ae25efc88cb990e019425a638c210afa3a82","209341e7c397e1180e36bfa48bd851e0492a70868483b8be9a0b353965bd7caf","0f533bd897c73d1c6a618835bdb7f11f0a622ac3620f850274a7be91acaf0e78","a760b02cf7b21590535708851ed78b0d139da19201667561c28e0c6fa4b03a58","4ff51225df1a0bd2be747e05774f89b508b078d4c04af51953e4fd688a75ba23","cbc5de2f635fb39a562632d3879064701b61efcc09bcfb4a99410b312b47f7d3","1a9870c00baaca7bcd29c73a973f66fdaa0260104d1b1ef9d3fcdaf108cd434c","54e8fc1e9fcb120f205456d588daf6e726cf91b99a7f3d9397904b79a5794464","aaff1adf5cfd6ed10f3f34fda23d8e75d6abb6a808bfa54bd31e2c686fac42d8","e905b5a625fdde0a532772abd0391143ffaaee953f006f307eb41899124fec71"])
+async function catFileHash(file){
+ if(!crypto.subtle)return null
+ const digest=await crypto.subtle.digest('SHA-256',await file.arrayBuffer())
+ return Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('')
+}
 let publicCatSamples
 async function sampleCatPhoto(src){
  try{
@@ -542,7 +548,13 @@ async function sampleCatPhoto(src){
   const canvas=el('canvas')
   canvas.width=canvas.height=24
   const context=canvas.getContext('2d',{willReadFrequently:true})
-  context.drawImage(image,0,0,24,24)
+  const preview=el('canvas')
+  preview.width=preview.height=192
+  const previewContext=preview.getContext('2d')
+  previewContext.imageSmoothingQuality='high'
+  previewContext.drawImage(image,0,0,192,192)
+  context.imageSmoothingQuality='high'
+  context.drawImage(preview,0,0,24,24)
   return {image,ratio:image.naturalWidth/image.naturalHeight,pixels:context.getImageData(0,0,24,24).data}
  }catch{return null}
 }
