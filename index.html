@@ -598,21 +598,21 @@ function showPlaylist(){
 }
 const PROJECTS = [
   { id:"dream-planet", art:"planet", title:"Dream Planet", ko:"Seoul Skyline & Warp Tunnel", role:"VFX · 3D Motion",
-    aspect:"16/9", video:"dream-planet-final.mp4", poster:"dream-planet-thumb.jpg", breakdown:"dream-planet-breakdown.mp4", bdAspect:"9/16",
+    aspect:"16/9", video:"dream-planet-final.mp4", poster:"dream-planet-thumb.jpg",
     desc:["The Dream Planet logo rises over Seoul at night. The camera dives into it and the city becomes a warp tunnel.","City and logo built in Cinema 4D; multipass comp in After Effects with light, haze and stars. Tunnel: a 1920 × 9000 texture wrapped with CC Cylinder."],
-    specs:[["FORMAT","1920 × 1080 · Cinema 1080 × 610 · Reels 1080 × 1920"],["DURATION","Final 22.7s · Breakdown 12.3s"],["PASSES","Main · DeMain · Refr · Ref · Emit · Z · cm"],["TOOLS","Cinema 4D · After Effects"]] },
+    specs:[["FORMAT","1920 × 1080 · Cinema 1080 × 610"],["DURATION","Final 22.7s"],["PASSES","Main · DeMain · Refr · Ref · Emit · Z · cm"],["TOOLS","Cinema 4D · After Effects"]] },
   { id:"acro", art:"acro", title:"Dream House", ko:"Dream Beyond the Window", role:"VFX · 3D Comp",
-    aspect:"4/5", video:"acro-final.mp4", poster:"acro-thumb.jpg", breakdown:"acro-breakdown.mp4", bdAspect:"16/9",
+    aspect:"4/5", poster:"acro-thumb.jpg", breakdown:"acro-breakdown.mp4", bdAspect:"4/5",
     desc:["Windows in an AI-generated living room replaced with Han River footage. As the light turns to sunset, a blue portal wraps the room and the Dream Planet logo appears."],
-    specs:[["FORMAT","1080 × 1350 · Plate 1920 × 1080"],["DURATION","Final 33.5s"],["PASSES","Main · DeMain · Refr · Ref · LPid · cm"]] },
+    specs:[["FORMAT","1080 × 1350 · Plate 1920 × 1080"],["DURATION","Breakdown 33.2s"],["PASSES","Main · DeMain · Refr · Ref · LPid · cm"]] },
   { id:"star-tree", art:"tree", title:"Star Tree", ko:"Star Tree", role:"VFX · Tracking",
     aspect:"4/5", video:"star-tree-final.mp4", poster:"star-tree-thumb.jpg", breakdown:"star-tree-breakdown.mp4",
     desc:["An old tree and starlight comped into a 4K tilt-up at Seoul Forest. Key challenge: keeping the roots locked to the ground as the camera sweeps up.","Energy along the bark and star particles added; render passes matched shadows and depth to the plate."],
     specs:[["FORMAT","Final 1080 × 604 · Plate 3840 × 2160"],["DURATION","Final 5.1s · Breakdown 16.3s"],["PASSES","Main · DeMain · AO · Shdw · Z · cm"]] },
   { id:"energy-flower", art:"flower", title:"Energy Flower", ko:"Energy Flower", role:"VFX · 3D Comp",
-    aspect:"4/5", video:"energy-flower-final.mp4", poster:"energy-flower-thumb.jpg", breakdown:"energy-flower-breakdown.mp4", bdAspect:"4/5",
+    aspect:"9/16", video:"energy-flower-final.mp4", poster:"energy-flower-thumb.jpg", breakdown:"energy-flower-breakdown.mp4", bdAspect:"9/16",
     desc:["Three energy flowers rise from the water at Jungnangcheon. Beams from the sky run through them and sink into the water, glowing softly.","Modeled in Cinema 4D, rendered as EXR multipass (Main · Ref · DeMain · Cryptomatte). Comped in After Effects: color match, edge energy, glow and light beams."],
-    specs:[["FORMAT","2160 × 3840 → 4:5 Feed (2160 × 2700)"],["DURATION","Final loop 3s · Breakdown 12.2s"],["TOOLS","Cinema 4D · After Effects"]] }
+    specs:[["FORMAT","1080 × 1920 · 9:16"],["DURATION","Final loop 1.5s · Breakdown 12.2s"],["TOOLS","Cinema 4D · After Effects"]] }
 ];
 PROJECTS.push({"id":"shooting-star","title":"Shooting Star","ko":"Shooting Star","role":"VFX · Compositing","video":"shooting-star-final-hd.mp4","poster":"shooting-star-thumb.jpg","breakdown":"shooting-star-breakdown.mp4","desc":["Aurora sky and dystopian city plates generated in Midjourney, merged in Photoshop. The camera move didn’t fit one frame, so the plate was extended frame by frame for a 4 s / 24 fps move.","A figure was comped on the building edge and matchmoved. Sitting on top of the footage, it kept picking up noise, and the roto never got fully clean.","The first aurora prompt moved too little; regenerated with big swings at the bottom, calming toward the horizon. Finished with haze, light particles and an aurora rim light."],"specs":[["FINAL","3840 × 2160 · 24 fps · 4 s"],["BREAKDOWN","1080 × 1920 · 15.5 s"],["TOOLS","Midjourney · Photoshop · After Effects"]],"original":"shooting-star-final.mp4"})
 function showWork(k){
@@ -659,9 +659,9 @@ function showWork(k){
   video.setAttribute('aria-label',p.title+' '+name)
   video.poster=p.poster;video.src=final?p.video:p.breakdown
   screen.append(video)
-  if(final&&(p.original||k===3)){
+  if(final&&p.original){
    const variants=el('div');variants.className='tabs versions'
-   const choices=p.original?[['HD',p.video],['4K',p.original]]:[['Feed 4:5',p.video],['Reels 9:16',folder+'Final%20(2).mp4']]
+   const choices=[['HD',p.video],['4K',p.original]]
    for(const [label,url] of choices){
     const b=btn(label,()=>{
      video.src=url
@@ -675,8 +675,9 @@ function showWork(k){
   info.innerHTML=final?'<h2>'+p.ko+'</h2><small>'+p.role+'</small>':'<div class="process">'+steps+'</div>'
   screen.append(info)
  }
- for(const name of ['Final','Breakdown','Still','Behind'])tabs.append(btn(name,()=>display(name)))
- display('Final')
+ const names=['Final','Breakdown','Still','Behind'].filter(n=>(n!=='Final'||p.video)&&(n!=='Breakdown'||p.breakdown))
+ for(const name of names)tabs.append(btn(name,()=>display(name)))
+ display(names[0])
 }
 initCloud()
 </script></html>
