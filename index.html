@@ -103,7 +103,7 @@ footer{bottom:3%;left:4%}
 .obj{left:var(--a);top:var(--b);width:var(--c);max-width:180px}
 }
 
-.obj[data-item="0"]{left:54.5%;top:59%}@media(min-width:761px) and (max-width:1050px){.obj[data-item="0"]{left:54.4%;width:19%}}.center-stack{position:absolute;top:8%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:clamp(15px,1.65vw,29px);--unit:clamp(55px,5.8vw,102px)}
+.obj[data-item="0"]{left:54.5%;top:59%}@media(min-width:761px) and (max-width:1050px){.obj[data-item="0"]{left:54.4%;width:16.7%}}.center-stack{position:absolute;top:8%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:clamp(15px,1.65vw,29px);--unit:clamp(47px,4.9vw,87px)}
 .center-stack .obj{position:relative;inset:auto;height:var(--unit);width:var(--unit)}
 .center-stack .obj:last-child{width:calc(var(--unit)*1.17);height:calc(var(--unit)*1.17)}
 .center-stack img{filter:saturate(.93)}
@@ -113,7 +113,7 @@ footer{bottom:3%;left:4%}
 @media(max-width:760px){
 main{height:1410px}
 aside{top:230px;width:90%;font-size:clamp(11px,2.2vw,14px)}
-.center-stack{top:409px;gap:12px;--unit:60px}
+.center-stack{top:409px;gap:12px;--unit:51px}
 #etc{top:798px;width:60%}
 .obj[data-item=cat]{top:455px;left:10%;width:min(23%,116px)}
 .obj[data-item=bear]{top:605px;left:72%;width:min(17%,90px)}
@@ -484,7 +484,7 @@ function initCloud(){
  ['laptop','Cloud Git',59,38,7,62,73,23,()=>notes('Cloud Git')],
  ['yogurt','Sig / Snack',89,63,6,76,88,18,food],
  [7,'Drive Playlist',12,62,7,9,76,21,drive],
- [0,'Photo log',60,59,21,32,76,33,()=>album('shoot')],
+ [0,'Photo log',60,59,18.5,32,76,29,()=>album('shoot')],
  [10,'Guestbook',4,52,5,54,91,12,()=>notes('Guestbook')]]
  for(let [id,title,x,y,w,a,b,c,fn] of items){
  let o=btn('',fn);o.title=o.ariaLabel=title;o.className='obj'
