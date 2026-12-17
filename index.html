@@ -1016,6 +1016,7 @@ function showWork(k){
  for(const name of ['Final','Breakdown','Still','Behind'])tabs.append(btn(name,()=>display(name)))
  display('Final')
 }
+initCloud()
 function openDeskLink(){if(location.hash==='#deskmates')showDeskmates()}
 window.addEventListener('hashchange',openDeskLink)
 box.addEventListener('close',()=>{if(location.hash==='#deskmates')history.replaceState(null,'',location.pathname+location.search)})
