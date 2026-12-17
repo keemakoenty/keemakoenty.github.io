@@ -187,14 +187,9 @@ dialog:has(.mates){width:min(780px,95vw);max-height:92svh}
 .mates .frame img{max-width:270px;height:auto}
 .mates h3{font-size:14px;margin:10px 0 4px}
 .mates p{margin:4px 0 12px}
-.mates details{border-block:1px solid;padding:9px 0;margin:4px 0 14px}
-.mates summary{cursor:pointer;font-weight:bold}
+.mates .task-preview{border-block:1px solid;padding:9px 0 14px;margin:4px 0 14px}
 .mates .samples{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .mates .samples img{width:min(100%,310px);height:auto;align-self:start;border:1px solid #cad8e6}
-.mates .actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.mates a{color:inherit;text-underline-offset:3px}
-.mates .get{padding:7px 12px;background:#162843;color:white;text-decoration:none}
-.mates .get:hover{text-decoration:underline}
 .mates small{display:block;margin-top:9px}
 @media(max-width:620px){.mates .pair{grid-template-columns:1fr;gap:4px}}
 </style>
@@ -417,26 +412,25 @@ function openPage(title,html){
 }
 box.onclose=()=>{body.replaceChildren();box.removeAttribute('aria-label')}
 function showDeskmates(){
- openPage('포켓몬 데스크메이트',`
+ openPage('포켓몬 데스크 산책단',`
  <div class="mates">
  <div class="pair">
  <div><div class="frame"><video src="deskmates-trio.mp4" aria-label="꼬부기의 산책, 피카츄의 달리기, 이브이의 점프와 비행" controls muted loop playsinline preload="metadata"></video></div>
  <h3>01　데스크 산책단</h3>
  <p>꼬부기는 팔을 흔들며 걷고, 피카츄는 귀를 펄럭이며 달린다. 이브이는 다섯 번 뛰고 날아오른다. 화면 위에서 한 마리씩 끌어 옮기거나 눌러서 점프시킬 수 있다.</p></div>
- <div><div class="frame"><img src="deskmates-tools.png" alt="푸린 문구, 잠만보 메모, 파이리 링크, 피카츄 할 일, 꼬부기 타이머, 이상해씨 계산기"></div>
+ <div><div class="frame"><video src="deskmates-reveal.mp4" poster="deskmates-tools.png" aria-label="몬스터볼에서 포켓 툴박스의 여섯 도구가 펼쳐지는 영상" controls muted loop playsinline preload="metadata"></video></div>
  <h3>02　포켓 툴박스</h3>
  <p>자주 쓰는 문구와 메모, 링크, 할 일, 타이머, 계산기를 여섯 캐릭터에 담았다. 몬스터볼을 누르면 접히고 캐릭터를 우클릭하면 자리를 바꿀 수 있다.</p></div>
  </div>
- <details><summary>할 일과 완료 달력 열어 보기</summary>
+ <section class="task-preview" aria-labelledby="task-preview-title">
+ <h3 id="task-preview-title">할 일과 완료 달력</h3>
  <p>체크한 시각이 달력에 남는다. 점이 찍힌 날짜를 고르면 그날 끝낸 일과 시간이 펼쳐진다. 아래는 예시 기록이다.</p>
- <div class="samples"><img loading="lazy" src="deskmates-tasks.png" alt="할 일의 등록, 예정, 완료 시각 예시"><img loading="lazy" src="deskmates-calendar.png" alt="12월 13일에 끝낸 두 가지 작업과 완료 시간"></div></details>
- <div class="actions"><a class="get" href="deskmates-windows.zip" download>↓ Windows ZIP</a><button type="button" id="mateNotes">작업 노트</button></div>
- <small>압축을 풀고 OpenBoth.exe를 실행하면 두 앱이 함께 열린다. 각 폴더에서 따로 실행할 수도 있다. 기록은 PC에만 저장된다.</small>
+ <div class="samples"><img loading="lazy" src="deskmates-tasks.png" alt="할 일의 등록, 예정, 완료 시각 예시"><img loading="lazy" src="deskmates-calendar.png" alt="12월 13일에 끝낸 두 가지 작업과 완료 시간"></div>
+ </section>
  <small>2026.12　·　C# / Windows Forms　·　비공식 팬 프로젝트</small>
  </div>`)
  const movie=body.querySelector('video')
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)movie.play().catch(()=>{})
- $('#mateNotes').onclick=()=>notes('포켓몬 데스크메이트')
 }
 function showPd(){
  openPage('Pure Data',`
@@ -506,7 +500,7 @@ function initCloud(){
  for(let k of order){
  const b=btn(PROJECTS[k].title,()=>showWork(k));b.dataset.work=k;if(k===4){const star=el('span');star.style.cssText='width:18px;text-align:center;font-size:15px';star.textContent='🌠';b.prepend(star)}else b.prepend(icon([0,8,9,2][k]));$('#motion').append(b)
  }
- for(const [label,mark,act] of [['puredata','🎛️',showPd],['시소','🌕',showSeesaw],['원온원','🌕',showOneOnOne],['보이스루','🎙️'],['포켓몬 데스크메이트','💻',showDeskmates]]){
+ for(const [label,mark,act] of [['puredata','🎛️',showPd],['시소','🌕',showSeesaw],['원온원','🌕',showOneOnOne],['보이스루','🎙️'],['포켓몬 데스크 산책단','💻',showDeskmates]]){
  const item=btn(label,act||(()=>notes(label))),m=el('span')
  m.className='mark';m.textContent=mark;item.prepend(m);$('#etc').append(item)
  }
@@ -547,9 +541,8 @@ function drive(){
 }
 function food(){return album('sig')}
 function notes(title){
- const key='cloud:'+(title==='포켓몬 데스크메이트'?'포켓몬 노트북 스킨 설정':title),rows=JSON.parse(localStorage[key]||'[]')
+ const key='cloud:'+title,rows=JSON.parse(localStorage[key]||'[]')
  openPage(title,'<form class="paper" lang="en"><input required type="date" aria-label="Date"><input required type="time" aria-label="Time"><input placeholder="Project" aria-label="Project" maxlength="80"><textarea required rows="5" placeholder="What did you work on?" aria-label="Notes"></textarea><button>Save</button><small>Saved in this browser only</small></form><div class="logs"></div>')
- if(title==='포켓몬 데스크메이트')body.prepend(btn('← 포켓몬 데스크메이트',showDeskmates))
  const f=$('.paper'),d=new Date(),now=new Date(+d-d.getTimezoneOffset()*60000).toISOString()
  if(title!=='Cloud Git'){f[2].placeholder='Title';f[3].placeholder='Notes'}
  f[0].value=now.slice(0,10);f[1].value=now.slice(11,16)
