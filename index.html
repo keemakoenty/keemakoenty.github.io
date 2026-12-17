@@ -154,70 +154,70 @@ dialog:has(.foodstrip) nav{border:none;position:static;float:right;padding:0;mar
 <template id="shooting-star-journal"><div class="star-steps"><section><h2>Matte Painting</h2><div><b>01</b> Original Plate / Dystopia</div><div><b>02</b> Sky Replacement / Aurora</div><div><b>03</b> Character / Generative Fill</div><div><b>04</b> Contact Shadow / Paint</div></section><section><h2>5D Camera</h2><div><b>05</b> Sky Extension / Matte Painting</div><div><b>06</b> Camera Move / 2.5D Parallax</div><div><b>07</b> Aurora Motion / Displacement</div><div><b>08</b> Rooftop Layer / Depth Split</div></section><section><h2>2D Comp</h2><div><b>09</b> Character / Upscale & Matte</div><div><b>10</b> Edge Blend / Light Wrap</div><div><b>11</b> Atmosphere / Haze & Glow</div><div><b>12</b> Light Particles / FX</div></section></div></template>
 <template id="dream-journal">
   <section class="journal" aria-labelledby="dream-3d">
-    <h2 class="journal-title" id="dream-3d">3D 제작 기록 <span>Cinema 4D</span></h2>
-    <h3>도시 모델링과 배치</h3>
+    <h2 class="journal-title" id="dream-3d">3D Log <span>Cinema 4D</span></h2>
+    <h3>City Modeling &amp; Layout</h3>
     <dl class="journal-entries">
       <div>
-        <dt>건물 종류</dt>
-        <dd class="journal-pending">사용한 건물 모델의 종류는 정리 예정.</dd>
+        <dt>Building Types</dt>
+        <dd class="journal-pending">TBD.</dd>
       </div>
       <div>
-        <dt>건물 배치</dt>
-        <dd>남산타워와 빌딩 실루엣을 배치해 밤의 서울 스카이라인을 구성했다.</dd>
+        <dt>Layout</dt>
+        <dd>N Seoul Tower and building silhouettes form the night skyline.</dd>
       </div>
       <div>
-        <dt>창문 텍스처링</dt>
-        <dd>창문이 빛나는 표현과 건물 상단면에 텍스처가 적용되는 범위를 다뤘다.</dd>
+        <dt>Window Texturing</dt>
+        <dd>Glowing windows; controlled how far the texture reaches the rooftops.</dd>
       </div>
       <div>
         <dt>Cloner</dt>
-        <dd class="journal-pending">건물 반복 배치에 쓴 Cloner 방법과 세부 설정은 기록 예정.</dd>
+        <dd class="journal-pending">Cloner setup TBD.</dd>
       </div>
       <div>
-        <dt>구역 분할과 정렬</dt>
-        <dd>도시를 구역으로 나누고 건물이 둥글게 돌아가지 않도록 구역마다 방향과 열을 맞췄다.</dd>
+        <dt>Zones &amp; Alignment</dt>
+        <dd>City split into zones, each with its own direction and rows to avoid a radial look.</dd>
       </div>
       <div>
-        <dt>랜드마크</dt>
-        <dd>무료 모델과 Tripo를 활용했다. 가져온 모델의 색도 제거했다.</dd>
+        <dt>Landmarks</dt>
+        <dd>Free models and Tripo, original colors removed.</dd>
       </div>
       <div>
-        <dt>대형 빌딩 4개</dt>
-        <dd>도시 중간중간에 큰 빌딩 네 개를 따로 배치했다.</dd>
+        <dt>4 Tall Towers</dt>
+        <dd>Four large towers placed through the city.</dd>
       </div>
     </dl>
-    <h3>로고, 재질과 조명</h3>
+    <h3>Logo, Materials &amp; Lighting</h3>
     <dl class="journal-entries">
       <div>
-        <dt>로고 제작</dt>
-        <dd>ChatGPT에서 로고를 디자인했다. Codex로 패스를 구성해 Illustrator 파일을 만든 뒤 Cinema 4D로 가져왔다.</dd>
+        <dt>Logo</dt>
+        <dd>Designed in ChatGPT, paths built with Codex into an Illustrator file, imported to Cinema 4D.</dd>
       </div>
       <div>
-        <dt>로고 재질 테스트</dt>
-        <dd>초기에는 얼음 재질을 시도했다. 원하는 질감이 나오지 않았고 원인은 당시 확인하지 못했다.</dd>
+        <dt>Material Test</dt>
+        <dd>Tried an ice material first; didn’t get the look.</dd>
       </div>
       <div>
-        <dt>라이팅</dt>
-        <dd>로고와 바닥의 라이팅을 각각 작업했다.</dd>
+        <dt>Lighting</dt>
+        <dd>Separate lighting for logo and ground.</dd>
       </div>
       <div>
         <dt>Plane</dt>
-        <dd>처음에는 Cinema 4D에서 만들었다. After Effects에서 처리할 수 있다고 판단해 3D 장면에서 뺐다.</dd>
+        <dd>Built in Cinema 4D, then moved to After Effects.</dd>
       </div>
     </dl>
-    <h3>보완과 렌더링</h3>
+    <h3>Fixes &amp; Rendering</h3>
     <dl class="journal-entries">
       <div>
-        <dt>건물 상단 보완</dt>
-        <dd>건물 상단이 직사각형 덩어리처럼 보여 옥상 테두리 등의 구조를 더하는 방향으로 보완했다.</dd>
+        <dt>Rooftops</dt>
+        <dd>Added parapets and detail so tops don’t read as plain boxes.</dd>
       </div>
       <div>
-        <dt>옥상 UV</dt>
-        <dd>UV로 입힌 창문 텍스처가 옥상까지 덮이는 문제가 있었다. <span class="journal-pending">실제 해결 방법은 확인 후 기록 예정.</span></dd>
+        <dt>Rooftop UV</dt>
+        <dd>Window texture spilled onto rooftops. <span class="journal-pending">Fix TBD.</span></dd>
       </div>
       <div>
-        <dt>렌더 패스</dt>
-        <dd>Main · DeMain · Refr · Ref · Emit · Z · Cryptomatte (cm). <span class="journal-pending">세부 출력 설정은 기록 예정.</span></dd>
+        <dt>Render Passes</dt>
+        <dd>Main · DeMain · Refr · Ref · Emit · Z · Cryptomatte (cm). <span class="journal-pending">Output settings TBD.</span></dd>
       </div>
     </dl>
   </section>
@@ -225,67 +225,67 @@ dialog:has(.foodstrip) nav{border:none;position:static;float:right;padding:0;mar
     <h2 class="journal-title" id="dream-2d">2D Comp <span>After Effects</span></h2>
     <dl class="journal-entries">
       <div>
-        <dt>BG 그라데이션</dt>
-        <dd>도시 뒤 하늘에 배경 그라데이션을 깔았다.</dd>
+        <dt>BG Gradient</dt>
+        <dd>Sky gradient behind the city.</dd>
       </div>
       <div>
-        <dt>로고 색보정</dt>
-        <dd>로고를 Cryptomatte로 분리해 로고만 색을 보정했다.</dd>
+        <dt>Logo CC</dt>
+        <dd>Logo isolated with Cryptomatte and graded.</dd>
       </div>
       <div>
-        <dt>빌딩 밝기</dt>
-        <dd>빌딩 Cryptomatte를 한 그룹으로 묶어 도시의 빌딩들을 어둡게 눌렀다.</dd>
+        <dt>Building Exposure</dt>
+        <dd>Buildings grouped in Cryptomatte and darkened.</dd>
       </div>
       <div>
-        <dt>전면 하단 건물</dt>
-        <dd>전면 하단에 검은 안개를 낮은 불투명도로 얹어 건물 텍스처가 덜 튀게 했다.</dd>
+        <dt>Foreground</dt>
+        <dd>Low-opacity black haze to calm foreground textures.</dd>
       </div>
       <div>
-        <dt>배경 안개와 별</dt>
-        <dd>배경 안개 레이어를 두 겹으로 배치하고 하늘 곳곳에 별을 추가했다.</dd>
+        <dt>Haze &amp; Stars</dt>
+        <dd>Two haze layers and stars across the sky.</dd>
       </div>
       <div>
-        <dt>로고 낙하</dt>
-        <dd>로고가 떨어지는 구간에 모션 블러를 적용하고 키프레임 보간을 조정했다.</dd>
+        <dt>Logo Drop</dt>
+        <dd>Motion blur and eased keyframes on the drop.</dd>
       </div>
       <div>
         <dt>Final Comp / CC</dt>
-        <dd>장면을 Final Comp에 모으고 전체 색을 최종 보정했다.</dd>
+        <dd>Final comp and overall grade.</dd>
       </div>
     </dl>
   </section>
 </template>
 <template id="acro-journal">
   <section class="journal">
-    <h2 class="journal-title">3D 제작 기록 <span>Cinema 4D</span></h2>
+    <h2 class="journal-title">3D Log <span>Cinema 4D</span></h2>
     <dl class="journal-entries">
       <div>
-        <dt>거실 플레이트 생성</dt>
-        <dd>아서포 거실 촬영이 어려웠고 서울숲 드론 촬영도 진행할 수 없었다. ChatGPT로 거실 이미지를 생성해 원본 플레이트로 사용했다.</dd>
+        <dt>Living Room Plate</dt>
+        <dd>No access to a real room or drone shoot, so the plate was generated in ChatGPT.</dd>
       </div>
       <div>
-        <dt>창문 트래킹</dt>
-        <dd>창문 모서리에 잡은 트래킹 포인트가 자꾸 어긋났다. 거실 벽에 트랙 마커를 붙여 트래킹한 뒤 마스크로 마커를 가렸다.</dd>
+        <dt>Window Tracking</dt>
+        <dd>Corner tracks kept slipping; tracked with wall markers, then masked them out.</dd>
       </div>
       <div>
-        <dt>창밖 풍경 교체</dt>
-        <dd>창문 영역을 마스크로 뚫고, 원했던 서울숲 드론 뷰와 가장 비슷한 구도의 한강 무료 푸티지를 픽셀에서 찾아 합성했다.</dd>
+        <dt>Window View</dt>
+        <dd>Windows masked out and replaced with free Han River footage from Pexels.</dd>
       </div>
       <div>
-        <dt>곰돌이 모델링</dt>
-        <dd>Codex를 활용해 Cinema 4D에서 귀, 머리, 전면 유리, 머리 바닥, 팔을 나누어 모델링했다.</dd>
+        <dt>Bear Modeling</dt>
+        <dd>Modeled with Codex in Cinema 4D: ears, head, face glass, base, arms.</dd>
       </div>
       <div>
-        <dt>곰돌이 텍스처링</dt>
-        <dd>곰돌이 모델에 재질과 텍스처를 입혔다.</dd>
+        <dt>Bear Texturing</dt>
+        <dd>Materials and textures applied.</dd>
       </div>
       <div>
-        <dt>거실 HDRI</dt>
-        <dd>Codex로 거실 푸티지를 바탕으로 한 HDRI를 만들고, 그 조명 아래에서 곰돌이의 재질을 조정했다.</dd>
+        <dt>Room HDRI</dt>
+        <dd>HDRI built from the plate with Codex; materials tuned under it.</dd>
       </div>
       <div>
-        <dt>렌더 패스</dt>
-        <dd>Main · DeMain · Refr · Ref · LPid · Cryptomatte (cm). 세부 출력 설정은 기록 예정.</dd>
+        <dt>Render Passes</dt>
+        <dd>Main · DeMain · Refr · Ref · LPid · Cryptomatte (cm). <span class="journal-pending">Output settings TBD.</span></dd>
       </div>
     </dl>
   </section>
@@ -293,77 +293,77 @@ dialog:has(.foodstrip) nav{border:none;position:static;float:right;padding:0;mar
     <h2 class="journal-title">2D Comp <span>After Effects</span></h2>
     <dl class="journal-entries">
       <div>
-        <dt>거실 BG 색보정</dt>
-        <dd>거실 배경 플레이트의 색을 보정했다.</dd>
+        <dt>Room CC</dt>
+        <dd>Background plate graded.</dd>
       </div>
       <div>
-        <dt>곰돌이 색보정</dt>
-        <dd>Cryptomatte로 곰돌이를 분리해 캐릭터의 색을 조정했다.</dd>
+        <dt>Bear CC</dt>
+        <dd>Bear isolated with Cryptomatte and graded.</dd>
       </div>
       <div>
-        <dt>전면 유리</dt>
-        <dd>곰돌이 전면 유리에 굴절감을 더했다.</dd>
+        <dt>Face Glass</dt>
+        <dd>Added refraction.</dd>
       </div>
       <div>
-        <dt>UI 구상과 애니메이션</dt>
-        <dd>화면에 나타날 UI를 구상하고 각 요소에 움직임을 넣었다.</dd>
+        <dt>UI Design &amp; Animation</dt>
+        <dd>On-screen UI designed and animated.</dd>
       </div>
       <div>
-        <dt>UI 타이포그래피</dt>
-        <dd>ChatGPT로 UI에 사용할 타이포그래피를 생성했다.</dd>
+        <dt>UI Type</dt>
+        <dd>Typography generated in ChatGPT.</dd>
       </div>
       <div>
-        <dt>키프레임 조정</dt>
-        <dd>애니메이션 키프레임을 조정해 UI의 움직임을 다듬었다.</dd>
+        <dt>Keyframes</dt>
+        <dd>Refined UI motion.</dd>
       </div>
       <div>
-        <dt>줌인 전환</dt>
-        <dd>줌인 구간에 모션 블러와 글로우를 적용했다. Fast Box Blur 사용 여부는 확인이 필요하다.</dd>
+        <dt>Zoom-in</dt>
+        <dd>Motion blur and glow on the zoom.</dd>
       </div>
       <div>
-        <dt>공중부양 표현</dt>
-        <dd>카메라에 약한 흔들림을 더해 공중에 떠 있는 느낌을 살렸다.</dd>
+        <dt>Floating</dt>
+        <dd>Subtle camera shake for a floating feel.</dd>
       </div>
       <div>
         <dt>Final Comp / CC</dt>
-        <dd>최종 컴포지션에서 장면 전체의 색을 보정했다.</dd>
+        <dd>Overall grade.</dd>
       </div>
     </dl>
   </section>
 </template>
 <template id="star-tree-journal">
   <section class="journal">
-    <h2 class="journal-title">3D 제작 기록 <span>Cinema 4D</span></h2>
+    <h2 class="journal-title">3D Log <span>Cinema 4D</span></h2>
     <dl class="journal-entries">
       <div>
-        <dt>촬영과 원본 플레이트 선택</dt>
-        <dd><p>두 번의 촬영을 거쳐 세 번째 촬영본을 원본 플레이트로 정했다. 첫 촬영 때는 핑크 곰돌이와 의자가 많이 걸렸지만, 나중에 클린 플레이트로 지울 수 있을 거라 생각했다.</p>
-          <p>막상 작업해 보니 빠르게 틸트업하는 이 숏에는 고정 카메라를 전제로 생각했던 방식을 쓰기 어려웠다. After Effects의 채우기 기능도 시험했지만 지운 자리가 흐릿하게 보여 재촬영을 택했다. 다시 간 현장에도 옮길 수 없는 물품이 남아 있었다. 다음 촬영에서는 카메라를 움직이기 전에 프레임 안에서 치울 수 있는 물건부터 확인하고 싶다.</p></dd>
+        <dt>Shoot &amp; Plate</dt>
+        <dd><p>Third take used as the plate. Clean-plate removal didn’t work on a fast tilt-up and AE fill looked soft, so I reshot.</p>
+          <p>Lesson: clear the frame before moving the camera.</p></dd>
       </div>
       <div>
-        <dt>서울숲 광장 매치무브</dt>
-        <dd><p>가장 중요했던 건 카메라가 올라가는 동안 나무가 제자리에 붙어 보이는 것이었다. 나무와 풀로 둘러싸인 광장 푸티지를 PFTrack으로 트래킹했지만, 첫 프레임과 마지막 프레임에 공통으로 보이는 지점이 부족했고 중간에도 트랙이 끊겼다. Codex에 PFTrack을 연동해 트래킹 FBX를 만들어 달라고 요청했고, 결과를 두 차례 점검했다.</p></dd>
+        <dt>Matchmove</dt>
+        <dd><p>Goal: keep the tree locked as the camera rises. PFTrack lost tracks with few shared points, so Codex generated a tracking FBX via PFTrack, checked twice.</p></dd>
       </div>
       <div>
-        <dt>Cinema 4D에서 트래킹 확인</dt>
-        <dd><p>트래킹 FBX를 가져온 뒤 장면에 정육면체 하나를 놓았다. 카메라가 틸트업할 때 정육면체가 배경에서 미끄러지는지 보며 트래킹을 확인했다.</p></dd>
+        <dt>Track Check</dt>
+        <dd><p>A test cube in Cinema 4D to check for sliding.</p></dd>
       </div>
       <div>
-        <dt>나무 모델링</dt>
-        <dd><p>나뭇잎에는 무료 소스를 썼다. 줄기와 뿌리는 100년 된 나무처럼 두꺼워야 했는데, 원하는 형태와 질감을 가진 모델을 찾기 어려워 직접 만들기로 했다.</p>
-          <p>가지는 Sweep 안에 가지의 경로가 될 Spline과 단면이 될 Circle을 넣어 세 종류 정도 만들고, 이 가지들을 무작위로 배치해 달라고 요청했다. 줄기와 뿌리의 세부 제작 방법은 기록 예정.</p></dd>
+        <dt>Tree Modeling</dt>
+        <dd><p>Free leaves; trunk and roots built for a 100-year-old look.</p>
+          <p>Branches: Sweep with Spline + Circle, three types, randomly placed. <span class="journal-pending">Trunk and root details TBD.</span></p></dd>
       </div>
       <div>
-        <dt>나무 텍스처링</dt>
-        <dd><p>나무 모델에 텍스처를 입혔다.</p></dd>
+        <dt>Tree Texturing</dt>
+        <dd><p>Textures applied.</p></dd>
       </div>
       <div>
-        <dt>나무 배치와 매치무브</dt>
-        <dd><p>Cinema 4D에 MCP를 연결해 나무 모델을 촬영본의 카메라 움직임에 맞췄다.</p></dd>
+        <dt>Placement</dt>
+        <dd><p>Tree matched to the camera move via MCP in Cinema 4D.</p></dd>
       </div>
       <div>
-        <dt>에너지 줄기</dt>
-        <dd><p>Codex를 활용해 에너지 줄기를 작업했다. 이 부분을 After Effects에서 만들지 않은 이유는 기록 예정.</p></dd>
+        <dt>Energy Stems</dt>
+        <dd><p>Built with Codex. <span class="journal-pending">Reason for 3D over AE TBD.</span></p></dd>
       </div>
     </dl>
   </section>
@@ -371,47 +371,47 @@ dialog:has(.foodstrip) nav{border:none;position:static;float:right;padding:0;mar
     <h2 class="journal-title">2D Comp <span>After Effects</span></h2>
     <dl class="journal-entries">
       <div>
-        <dt>하늘 색보정</dt>
-        <dd><p>촬영 날 날씨가 좋지 않아 Lumetri Color에서 하늘색을 여러 번 조정하고 결과를 비교했다.</p></dd>
+        <dt>Sky CC</dt>
+        <dd><p>Overcast day; sky graded in Lumetri Color over several passes.</p></dd>
       </div>
       <div>
-        <dt>나뭇잎과 뿌리 색보정</dt>
-        <dd><p>나뭇잎과 뿌리를 각각 Cryptomatte로 분리한 뒤, 두 부분의 색을 따로 보정했다.</p></dd>
+        <dt>Leaves &amp; Roots CC</dt>
+        <dd><p>Split with Cryptomatte, graded separately.</p></dd>
       </div>
       <div>
-        <dt>별빛 파티클</dt>
-        <dd><p>나무 주위에 별빛 파티클을 합성했다.</p></dd>
+        <dt>Star Particles</dt>
+        <dd><p>Particles around the tree.</p></dd>
       </div>
       <div>
         <dt>Final Comp / CC</dt>
-        <dd><p>최종 컴포지션에서 실사 플레이트와 나무, 별빛 파티클을 함께 보며 전체 색을 보정했다.</p></dd>
+        <dd><p>Plate, tree and particles graded together.</p></dd>
       </div>
     </dl>
   </section>
 </template>
 <template id="energy-flower-journal">
   <section class="journal">
-    <h2 class="journal-title">3D 제작 기록 <span>Cinema 4D</span></h2>
+    <h2 class="journal-title">3D Log <span>Cinema 4D</span></h2>
     <dl class="journal-entries">
       <div>
-        <dt>원본 플레이트 촬영</dt>
-        <dd>중랑천 놀빛광장에서 원본 플레이트를 촬영했다. 이 장소를 선택한 구체적인 이유는 기록 예정.</dd>
+        <dt>Plate</dt>
+        <dd>Shot at Jungnangcheon. <span class="journal-pending">Location reason TBD.</span></dd>
       </div>
       <div>
-        <dt>꽃 모델링과 배치</dt>
-        <dd>ChatGPT 레퍼런스 이미지와 튜토리얼 그림을 참고해 꽃잎 형태를 잡았다. Codex로 꽃 한 송이를 완성한 뒤, 같은 모델 세 송이를 장면에 직접 배치했다.</dd>
+        <dt>Flower Modeling</dt>
+        <dd>Petals based on ChatGPT refs and tutorials; one flower built with Codex, placed three times.</dd>
       </div>
       <div>
-        <dt>꽃잎 텍스처링</dt>
-        <dd>꽃잎에 재질을 입혔다. Specular 설정을 두 개 사용했는지는 원본 재질에서 확인할 부분이다.</dd>
+        <dt>Petal Texturing</dt>
+        <dd>Materials applied. <span class="journal-pending">Specular count TBD.</span></dd>
       </div>
       <div>
-        <dt>라이팅</dt>
-        <dd>조명 세 개를 서로 다른 위치에 배치했다.</dd>
+        <dt>Lighting</dt>
+        <dd>Three lights.</dd>
       </div>
       <div>
-        <dt>꽃잎 애니메이션</dt>
-        <dd>꽃잎마다 Displacer를 넣어 움직임을 만들었다. Animation Speed는 약 0.2로 기억하며, 정확한 값은 확인이 필요하다.</dd>
+        <dt>Petal Animation</dt>
+        <dd>Displacer per petal. Animation Speed ≈ 0.2 <span class="journal-pending">(TBC)</span>.</dd>
       </div>
     </dl>
   </section>
@@ -419,28 +419,28 @@ dialog:has(.foodstrip) nav{border:none;position:static;float:right;padding:0;mar
     <h2 class="journal-title">2D Comp <span>After Effects</span></h2>
     <dl class="journal-entries">
       <div>
-        <dt>꽃잎 색보정</dt>
-        <dd>꽃잎을 Cryptomatte로 세 그룹으로 나눠 각각 색을 보정했다.</dd>
+        <dt>Petal CC</dt>
+        <dd>Three Cryptomatte groups, graded separately.</dd>
       </div>
       <div>
-        <dt>배경 색보정</dt>
-        <dd>중랑천 촬영 플레이트의 색을 조정해 꽃과 배경의 톤을 맞췄다.</dd>
+        <dt>BG CC</dt>
+        <dd>Plate graded to match the flowers.</dd>
       </div>
       <div>
-        <dt>에너지 스트림</dt>
-        <dd>하늘에서 내려온 빛줄기가 꽃을 타고 수면 아래로 빨려 들어가도록 흐름을 만들었다.</dd>
+        <dt>Energy Stream</dt>
+        <dd>Beams fall from the sky, run through the flowers and sink into the water.</dd>
       </div>
       <div>
-        <dt>꽃잎 가장자리</dt>
-        <dd>꽃잎 윤곽을 따라 가장자리에서 에너지가 은은하게 뿜어져 나오도록 합성했다.</dd>
+        <dt>Petal Edges</dt>
+        <dd>Soft energy along petal edges.</dd>
       </div>
       <div>
-        <dt>꽃잎 글로우</dt>
-        <dd>꽃잎에 글로우를 더해 빛이 주변으로 부드럽게 번지도록 했다.</dd>
+        <dt>Petal Glow</dt>
+        <dd>Soft glow around the petals.</dd>
       </div>
       <div>
-        <dt>수면의 에너지 확산</dt>
-        <dd>빛줄기가 물속으로 빨려 들어가는 지점에서 에너지가 수면으로 은은하게 퍼지는 효과를 더했다.</dd>
+        <dt>Water Spread</dt>
+        <dd>Energy spreads across the water where the beams enter.</dd>
       </div>
     </dl>
   </section>
@@ -597,35 +597,35 @@ function showPlaylist(){
  box.scrollTop=0
 }
 const PROJECTS = [
-  { id:"dream-planet", art:"planet", title:"Dream Planet", ko:"드림 플래닛 · 서울 야경과 워프 터널", role:"VFX · 3D Motion", year:"2026",
-    aspect:"16/9", video:"dream-planet-final.mp4", poster:"dream-planet-thumb.jpg", breakdown:"dream-planet-breakdown.mp4", bdAspect:"16/9",
-    desc:["서울의 랜드마크와 빌딩이 이어지는 야경 위로 Dream Planet 로고가 떠오릅니다. 카메라가 로고 안으로 들어가며 도시 장면은 워프 터널로 전환됩니다.","Cinema 4D에서 야경의 도시와 로고를 만들고, After Effects에서 멀티패스를 합성해 빛과 안개, 별을 더했습니다. 워프 터널은 1920 × 9000 텍스처를 CC Cylinder로 말아 만들었습니다."],
+  { id:"dream-planet", art:"planet", title:"Dream Planet", ko:"Seoul Skyline & Warp Tunnel", role:"VFX · 3D Motion",
+    aspect:"9/16", video:"dream-planet-final.mp4", poster:"dream-planet-thumb.jpg", breakdown:"dream-planet-breakdown.mp4", bdAspect:"16/9",
+    desc:["The Dream Planet logo rises over Seoul at night. The camera dives into it and the city becomes a warp tunnel.","City and logo built in Cinema 4D; multipass comp in After Effects with light, haze and stars. Tunnel: a 1920 × 9000 texture wrapped with CC Cylinder."],
     specs:[["FORMAT","1920 × 1080 · Cinema 1080 × 610 · Reels 1080 × 1920"],["DURATION","Final Comp 22.7s"],["PASSES","Main · DeMain · Refr · Ref · Emit · Z · cm"],["TOOLS","Cinema 4D · After Effects"]] },
-  { id:"acro", art:"acro", title:"Dream House", ko:"드림 하우스 · 창문 너머의 꿈", role:"VFX · 3D Comp", year:"2026",
+  { id:"acro", art:"acro", title:"Dream House", ko:"Dream Beyond the Window", role:"VFX · 3D Comp",
     aspect:"4/5", video:"acro-final.mp4", poster:"acro-thumb.jpg", breakdown:"acro-breakdown.mp4", bdAspect:"16/9",
-    desc:["ChatGPT로 생성한 거실 이미지에서 창틀과 유리 영역을 분리하고, 창마다 한강 영상을 맞춰 넣었습니다. 창밖의 빛이 노을빛으로 바뀌면 거실을 감싸는 파란 포털 안에 Dream Planet 로고가 나타납니다."],
-    specs:[["FORMAT","1080 × 1350 · Plate 1920 × 1080"],["DURATION","Final 33.5s"],["PASSES","Main · DeMain · Refr · Ref · LPid · cm"],["YEAR","2026"]] },
-  { id:"star-tree", art:"tree", title:"Star Tree", ko:"별빛나무", role:"VFX · Tracking", year:"2026",
+    desc:["Windows in an AI-generated living room replaced with Han River footage. As the light turns to sunset, a blue portal wraps the room and the Dream Planet logo appears."],
+    specs:[["FORMAT","1080 × 1350 · Plate 1920 × 1080"],["DURATION","Final 33.5s"],["PASSES","Main · DeMain · Refr · Ref · LPid · cm"]] },
+  { id:"star-tree", art:"tree", title:"Star Tree", ko:"Star Tree", role:"VFX · Tracking",
     aspect:"4/5", video:"star-tree-final.mp4", poster:"star-tree-thumb.jpg", breakdown:"star-tree-breakdown.mp4",
-    desc:["서울숲 광장에서 촬영한 4K 틸트업 숏에 오래된 나무와 별빛을 합성했습니다. 카메라가 지면에서 하늘로 빠르게 올라가는 동안, 뿌리와 줄기가 광장의 한 지점에 붙어 보이도록 매치무브하는 것이 핵심이었습니다.","나무결을 따라 흐르는 에너지와 별 입자를 더하고, 렌더 패스를 이용해 실사와 그림자·깊이를 맞췄습니다."],
-    specs:[["FORMAT","Final 1080 × 604 · Plate 3840 × 2160"],["DURATION","Final 5.1s · Breakdown 16.3s"],["PASSES","Main · DeMain · AO · Shdw · Z · cm"],["YEAR","2026"]] },
-  { id:"energy-flower", art:"flower", title:"Energy Flower", ko:"에너지플라워", role:"VFX · 3D Comp", year:"2026",
+    desc:["An old tree and starlight comped into a 4K tilt-up at Seoul Forest. Key challenge: keeping the roots locked to the ground as the camera sweeps up.","Energy along the bark and star particles added; render passes matched shadows and depth to the plate."],
+    specs:[["FORMAT","Final 1080 × 604 · Plate 3840 × 2160"],["DURATION","Final 5.1s · Breakdown 16.3s"],["PASSES","Main · DeMain · AO · Shdw · Z · cm"]] },
+  { id:"energy-flower", art:"flower", title:"Energy Flower", ko:"Energy Flower", role:"VFX · 3D Comp",
     aspect:"4/5", video:"energy-flower-final.mp4", poster:"energy-flower-thumb.jpg", breakdown:"energy-flower-breakdown.mp4", bdAspect:"4/5",
-    desc:["중랑천 놀빛광장에서 촬영한 수면 위로 에너지 꽃 세 송이가 솟아오릅니다. 하늘에서 내려온 빛줄기는 꽃을 타고 물속으로 빨려 들어가고, 그 자리에서 빛이 은은하게 퍼집니다.","Cinema 4D에서 꽃을 모델링하고 EXR 멀티패스(Main · Ref · DeMain · Cryptomatte)로 렌더했습니다. After Effects에서 꽃과 배경의 색을 맞추고 꽃잎 가장자리의 에너지, 글로우, 수면으로 이어지는 빛줄기를 합성했습니다."],
-    specs:[["FORMAT","2160 × 3840 → 4:5 Feed (2160 × 2700)"],["DURATION","Final loop 3s · Breakdown 12.2s"],["TOOLS","Cinema 4D · After Effects"],["YEAR","2026"]] }
+    desc:["Three energy flowers rise from the water at Jungnangcheon. Beams from the sky run through them and sink into the water, glowing softly.","Modeled in Cinema 4D, rendered as EXR multipass (Main · Ref · DeMain · Cryptomatte). Comped in After Effects: color match, edge energy, glow and light beams."],
+    specs:[["FORMAT","2160 × 3840 → 4:5 Feed (2160 × 2700)"],["DURATION","Final loop 3s · Breakdown 12.2s"],["TOOLS","Cinema 4D · After Effects"]] }
 ];
-PROJECTS.push({"id":"shooting-star","title":"Shooting Star","ko":"Shooting Star","role":"VFX · Compositing","year":"2026","video":"shooting-star-final-hd.mp4","poster":"shooting-star-thumb.jpg","breakdown":"shooting-star-breakdown.mp4","desc":["먼저 미드저니로 오로라 배경이랑 디스토피아 상단·하단 배경을 각각 뽑아서 포토샵에서 합쳤다. 색보정까지 끝내고 카메라 무빙을 주려고 보니 첫 프레임과 끝 프레임이 한 화면에 다 안 들어와서, 4초 24fps 기준으로 움직임을 예측해 가며 프레임을 하나씩 확장 렌더했다.","그다음엔 건물 모서리 쪽에 인물을 합성해서 매치무브를 걸었는데, 처음부터 인물이 있는 플레이트가 아니라 영상 위에 따로 얹는 방식이다 보니 노이즈가 계속 껴서 애를 좀 먹었다. 테스트를 여러 번 해봤지만 로토는 생각만큼 깔끔하게 따지지 않았다는..","오로라는 처음엔 “봄바람에 커튼이 일렁이듯”이라고만 줬더니 움직임이 너무 약해서 티가 잘 안 났다. 그래서 “역동적으로 휘날리는 커튼처럼 아랫자락은 크게 흔들리다가 지평선 쪽으로 갈수록 잦아들게”로 바꿔서 다시 뽑았다. 마지막에 헤이즈랑 빛 입자, 오로라 림라이트까지 얹어서 마무리 ⋆ ‧"],"specs":[["FINAL","3840 × 2160 · 24 fps · 4 s"],["BREAKDOWN","1080 × 1920 · 15.5 s"],["TOOLS","Midjourney · Photoshop · After Effects"]],"original":"shooting-star-final.mp4"})
+PROJECTS.push({"id":"shooting-star","title":"Shooting Star","ko":"Shooting Star","role":"VFX · Compositing","video":"shooting-star-final-hd.mp4","poster":"shooting-star-thumb.jpg","breakdown":"shooting-star-breakdown.mp4","desc":["Aurora sky and dystopian city plates generated in Midjourney, merged in Photoshop. The camera move didn’t fit one frame, so the plate was extended frame by frame for a 4 s / 24 fps move.","A figure was comped on the building edge and matchmoved. Sitting on top of the footage, it kept picking up noise, and the roto never got fully clean.","The first aurora prompt moved too little; regenerated with big swings at the bottom, calming toward the horizon. Finished with haze, light particles and an aurora rim light."],"specs":[["FINAL","3840 × 2160 · 24 fps · 4 s"],["BREAKDOWN","1080 × 1920 · 15.5 s"],["TOOLS","Midjourney · Photoshop · After Effects"]],"original":"shooting-star-final.mp4"})
 function showWork(k){
  const p=PROJECTS[k],folder=p.poster.slice(0,-9),count=[7,10,5,7,4][k]
  const position=order.indexOf(k),next=order[(position+1)%order.length]
  const steps=[
- '도시와 로고 모델링 → 렌더 패스 합성 → 로고 줌인과 터널 전환',
- '거실 창문 마스킹 → 한강 영상 합성 → 포털과 로고 연출',
- '서울숲 촬영 → 카메라 트래킹 → 나무와 뿌리 합성 → 조명 보정',
- '수면 촬영 → 꽃 모델링 → 발광 패스 합성 → 수면 반사와 빛줄기 조정',
- '도시 원본 → 오로라 하늘 교체 → 인물 매트 합성 → 카메라 이동과 빛 보정'
+ 'City & logo modeling → pass comp → logo zoom & tunnel',
+ 'Window masking → Han River comp → portal & logo',
+ 'Shoot → camera track → tree & root comp → light grade',
+ 'Water shoot → flower modeling → emission comp → reflections & beams',
+ 'City plate → aurora sky → figure comp → camera move & light'
  ][k]
- openPage('0'+(position+1)+' / '+p.title,'<div class="project"><div class="tabs worktabs" role="group"></div><div class="screen"></div><button class="next">다음 작품 → '+PROJECTS[next].title+'</button></div>')
+ openPage('0'+(position+1)+' / '+p.title,'<div class="project"><div class="tabs worktabs" role="group"></div><div class="screen"></div><button class="next">Next → '+PROJECTS[next].title+'</button></div>')
  const tabs=body.querySelector('.worktabs'),screen=body.querySelector('.screen')
  tabs.setAttribute('aria-label',p.title)
  body.querySelector('.next').onclick=()=>showWork(next)
@@ -634,8 +634,8 @@ function showWork(k){
   screen.replaceChildren()
   box.scrollTop=0
   if(name==='Still'){
-   screen.innerHTML='<img><div class="tabs"><button>← 이전</button><span aria-live="polite"></span><button>다음 →</button></div>'
-   const captions=k===2?['촬영 원본','나무와 뿌리','배경 합성','빛과 색 조정','합성 결과']:k===4?['도시 원본','오로라 합성','배경 보정','인물 합성']:[]
+   screen.innerHTML='<img><div class="tabs"><button>← Prev</button><span aria-live="polite"></span><button>Next →</button></div>'
+   const captions=k===2?['Plate','Tree & Roots','BG Comp','Light & Color','Final']:k===4?['City Plate','Aurora','BG Grade','Figure']:[]
    let j=0
    function slide(d){
     j=(j+d+count)%count
@@ -672,7 +672,7 @@ function showWork(k){
    screen.append(variants)
   }
   const info=el('div')
-  info.innerHTML=final?'<h2>'+p.ko+'</h2><small>'+p.role+' / '+p.year+'</small>':'<div class="process">'+steps+'</div>'
+  info.innerHTML=final?'<h2>'+p.ko+'</h2><small>'+p.role+'</small>':'<div class="process">'+steps+'</div>'
   screen.append(info)
  }
  for(const name of ['Final','Breakdown','Still','Behind'])tabs.append(btn(name,()=>display(name)))
