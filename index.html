@@ -179,7 +179,7 @@ dialog:has(.pdArchive){width:min(640px,94vw)}
 .pdArchive details{border-block:1px solid;padding:10px 0;margin:16px 0}
 .pdArchive summary{cursor:pointer;font-weight:bold}
 
-dialog:has(.mates){width:min(780px,95vw);max-height:92svh}
+dialog:has(.mates){width:min(960px,95vw);max-height:92svh}
 .mates{line-height:1.65;word-break:keep-all}
 .mates .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .mates .frame{aspect-ratio:66/37;display:grid;place-items:center;background:#c0ddfc;overflow:hidden}
@@ -187,12 +187,13 @@ dialog:has(.mates){width:min(780px,95vw);max-height:92svh}
 .mates .frame img{max-width:270px;height:auto}
 .mates h3{font-size:14px;margin:10px 0 4px}
 .mates p{margin:4px 0 12px}
-.mates .toolbox-demo{margin:16px 0}.mates .toolbox-demo video{width:100%;height:auto;display:block;background:#e4eff7}
-.mates .task-preview{border-block:1px solid;padding:9px 0 14px;margin:4px 0 14px}
-.mates .samples{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.mates .samples img{width:min(100%,310px);height:auto;align-self:start;border:1px solid #cad8e6}
+.mates .details-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:20px;border-top:1px solid;padding-top:14px;margin:14px 0}
+.mates .details-grid>section{position:static;width:auto;min-width:0}
+.mates .toolbox-demo video{width:100%;aspect-ratio:1920/656;height:auto;display:block;background:#e4eff7}
+.mates .samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;margin-top:12px}
+.mates .samples img{display:block;width:100%;height:auto;border:1px solid #cad8e6}
 .mates small{display:block;margin-top:9px}
-@media(max-width:620px){.mates .pair{grid-template-columns:1fr;gap:4px}}
+@media(max-width:620px){.mates .pair,.mates .details-grid{grid-template-columns:minmax(0,1fr);gap:12px}}
 </style>
 <main><section id="motion"><h2>VFX CLOUD <span>(5)</span></h2></section>
 <aside>This site is a personal archive of VFX work, references, and the things I keep coming back to, a cloud for what I make and a shelf for what I love. It's meant for wandering, not scrolling past. No ads, no pop-ups, no newsletter asks. There's no order and no theme, just a space to drift through and find something by accident.</aside>
@@ -423,6 +424,7 @@ function showDeskmates(){
  <h3>02　포켓 툴박스</h3>
  <p>자주 쓰는 문구와 메모, 링크, 할 일, 타이머, 계산기를 여섯 캐릭터에 담았다. 몬스터볼을 누르면 접히고 캐릭터를 우클릭하면 자리를 바꿀 수 있다.</p></div>
  </div>
+ <div class="details-grid">
  <section class="toolbox-demo" aria-labelledby="toolbox-demo-title">
  <h3 id="toolbox-demo-title">몬스터볼에서 여는 여섯 가지 도구</h3>
  <video src="deskmates-toolbox.mp4" poster="deskmates-toolbox.png" aria-label="열린 기능 화면 여섯 개가 하단에 차례로 펼쳐지는 영상" controls muted playsinline preload="none"></video>
@@ -433,6 +435,7 @@ function showDeskmates(){
  <p>체크한 시각이 달력에 남는다. 점이 찍힌 날짜를 고르면 그날 끝낸 일과 시간이 펼쳐진다. 아래는 예시 기록이다.</p>
  <div class="samples"><img loading="lazy" src="deskmates-tasks.png" alt="할 일의 등록, 예정, 완료 시각 예시"><img loading="lazy" src="deskmates-calendar.png" alt="12월 13일에 끝낸 두 가지 작업과 완료 시간"></div>
  </section>
+ </div>
  <small>2026.12　·　C# / Windows Forms　·　비공식 팬 프로젝트</small>
  </div>`)
  const movie=body.querySelector('video')
