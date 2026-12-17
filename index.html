@@ -187,6 +187,7 @@ dialog:has(.mates){width:min(780px,95vw);max-height:92svh}
 .mates .frame img{max-width:270px;height:auto}
 .mates h3{font-size:14px;margin:10px 0 4px}
 .mates p{margin:4px 0 12px}
+.mates .toolbox-demo{margin:16px 0}.mates .toolbox-demo video{width:100%;height:auto;display:block;background:#e4eff7}
 .mates .task-preview{border-block:1px solid;padding:9px 0 14px;margin:4px 0 14px}
 .mates .samples{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .mates .samples img{width:min(100%,310px);height:auto;align-self:start;border:1px solid #cad8e6}
@@ -418,10 +419,15 @@ function showDeskmates(){
  <div><div class="frame"><video src="deskmates-trio.mp4" aria-label="꼬부기의 산책, 피카츄의 달리기, 이브이의 점프와 비행" controls muted loop playsinline preload="metadata"></video></div>
  <h3>01　데스크 산책단</h3>
  <p>꼬부기는 팔을 흔들며 걷고, 피카츄는 귀를 펄럭이며 달린다. 이브이는 다섯 번 뛰고 날아오른다. 화면 위에서 한 마리씩 끌어 옮기거나 눌러서 점프시킬 수 있다.</p></div>
- <div><div class="frame"><video src="deskmates-reveal.mp4" poster="deskmates-tools.png" aria-label="몬스터볼에서 포켓 툴박스의 여섯 도구가 펼쳐지는 영상" controls muted loop playsinline preload="metadata"></video></div>
+ <div><div class="frame"><img src="deskmates-tools.png" alt="몬스터볼에서 여는 포켓 툴박스 아이콘 여섯 개"></div>
  <h3>02　포켓 툴박스</h3>
  <p>자주 쓰는 문구와 메모, 링크, 할 일, 타이머, 계산기를 여섯 캐릭터에 담았다. 몬스터볼을 누르면 접히고 캐릭터를 우클릭하면 자리를 바꿀 수 있다.</p></div>
  </div>
+ <section class="toolbox-demo" aria-labelledby="toolbox-demo-title">
+ <h3 id="toolbox-demo-title">몬스터볼에서 여는 여섯 가지 도구</h3>
+ <video src="deskmates-toolbox.mp4" poster="deskmates-toolbox.png" aria-label="열린 기능 화면 여섯 개가 하단에 차례로 펼쳐지는 영상" controls muted playsinline preload="none"></video>
+ <p><a href="deskmates-toolbox.png" target="_blank" rel="noopener">캡처 전체 크기로 보기 ↗</a></p>
+ </section>
  <section class="task-preview" aria-labelledby="task-preview-title">
  <h3 id="task-preview-title">할 일과 완료 달력</h3>
  <p>체크한 시각이 달력에 남는다. 점이 찍힌 날짜를 고르면 그날 끝낸 일과 시간이 펼쳐진다. 아래는 예시 기록이다.</p>
