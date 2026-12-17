@@ -154,13 +154,16 @@ dialog:has(.foodstrip) nav{border:none;position:static;float:right;padding:0;mar
 .planet-process strong{display:inline-block;font:bold 15px 'Courier New',monospace;margin-bottom:6px}
 @media(max-width:600px){.planet-process figure{grid-template-columns:1fr;gap:8px}}
 
-dialog:has(.memo-gallery){width:min(1120px,94vw)}
-.memo-gallery{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:8px;scrollbar-width:thin}
-.memo-gallery figure{flex:none;width:clamp(116px,22vw,165px);margin:0}
-.memo-gallery .video-card{width:clamp(164px,36vw,260px)}
-.memo-gallery :is(img,video){display:block;height:clamp(112px,24vw,158px);width:100%;object-fit:contain}
-.memo-gallery video{background:#10141a}
-.memo-gallery textarea{display:block;margin:6px 0 0;min-height:52px;resize:vertical;font-size:16px}
+dialog:has(.memo-gallery){width:min(1240px,94vw)}
+.memo-gallery{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:8px;scrollbar-width:thin}
+.memo-gallery figure{position:relative;flex:0 0 clamp(132px,27vw,200px);aspect-ratio:1;margin:0;overflow:hidden}
+.memo-gallery .caption-photo{display:block;width:100%;height:100%;padding:0;border:0}
+.memo-gallery .caption-photo:focus-visible{outline:2px solid white;outline-offset:-3px}
+.memo-gallery img{display:block;width:100%;height:100%;object-fit:cover}
+.memo-gallery textarea{position:absolute;left:0;bottom:0;width:100%;height:43px;margin:0;padding:10px 8px 5px;border:0;resize:none;background:linear-gradient(transparent,#000a);color:white;font:10px/1.35 system-ui,sans-serif;text-shadow:0 1px 2px #000;opacity:0;pointer-events:none}
+.memo-gallery textarea::placeholder{color:#fff}
+.memo-gallery figure:is(:hover,:focus-within) textarea{opacity:1;pointer-events:auto}
+.memo-gallery textarea:focus-visible{outline:1px solid white;outline-offset:-2px}
 .star-tree-media{display:grid;gap:12px;margin-top:16px}
 .star-tree-media :is(img,video){display:block;max-height:65svh;object-fit:contain}
 dialog:has(.pdArchive){width:min(640px,94vw)}
@@ -414,7 +417,7 @@ function showSeesaw(){
   const number=index+1
   return {src:'seesaw-'+number+'.jpg',label:'시소 사진 '+number,key:'seesaw-photo-'+number}
  })
- showMemoGallery('시소',[...photos,{src:'seesaw-0.mp4',label:'시소 영상',key:'seesaw-video-0',video:true}])
+ showMemoGallery('시소',photos)
 }
 function showOneOnOne(){
  const photos=Array.from({length:7},(_,index)=>{
@@ -426,20 +429,16 @@ function showOneOnOne(){
 function showMemoGallery(title,items){
  openPage(title,'<div class="memo-gallery"></div>')
  const row=body.firstElementChild
- for(const {src,label,key,video} of items){
+ for(const {src,label,key} of items){
   const figure=el('figure')
-  const media=el(video?'video':'img')
-  if(video){
-   figure.className='video-card'
-   media.controls=true
-   media.playsInline=true
-   media.preload='metadata'
-   media.setAttribute('aria-label',label)
-  }else{
-   media.alt=label
-   media.loading='lazy'
-  }
-  media.src=src
+  const photoButton=btn('',()=>memo.focus())
+  photoButton.className='caption-photo'
+  photoButton.setAttribute('aria-label',label+' 메모 열기')
+  const photo=el('img')
+  photo.alt=label
+  photo.loading='lazy'
+  photo.src=src
+  photoButton.append(photo)
   const memo=el('textarea')
   memo.rows=2
   memo.placeholder='메모'
@@ -448,7 +447,7 @@ function showMemoGallery(title,items){
   memo.oninput=()=>{
    try{localStorage.setItem(key,memo.value)}catch{memo.title='저장할 수 없습니다'}
   }
-  figure.append(media,memo)
+  figure.append(photoButton,memo)
   row.append(figure)
  }
  row.addEventListener('wheel',event=>{
