@@ -596,16 +596,16 @@ function initCloud(){
  }
  const items=[
   ['aquarium-tape','Playlist',27,9,17,57,5,29,showPlaylist],
-  ['cat','Cat',67,10,10,57,15,23,()=>album('cat')],
+  ['cat','Cat',67,6,10,57,12,23,()=>album('cat')],
   ['billiard-23','',61,29,5,71,35,13],
   ['peach','',49,13,8,39,37,17],
-  ['grapes','Cloud Git',77,53,12,65,47,23,()=>notes('Cloud Git')],
+  ['grapes','Cloud Git',79,49,12,71,46,23,()=>notes('Cloud Git')],
   ['grocery-bag','',46,42,7,43,46,16],
-  ['house-sweater','',12,42,9,15,46,18],
+  ['house-sweater','',8,40,9,12,44,18],
   ['floral-horse','',28,69,13,29,56,25],
-  ['yogurt','Sig / Snack',73,74,6,66,61,16,food],
+  ['yogurt','Sig / Snack',71,78,6,64,63,16,food],
   [7,'Drive Playlist',13,64,7,69,75,17,drive],
-  [0,'Photo log',53,54,16,53,79,28,()=>album('shoot')]
+  [0,'Photo log',50,56,16,51,81,28,()=>album('shoot')]
  ]
  for(let [id,title,x,y,w,a,b,c,fn] of items){
  const o=fn?btn('',fn):el('div')
