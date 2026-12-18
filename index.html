@@ -589,7 +589,7 @@ function initCloud(){
  technicsIcon.textContent = '🎞️'
  technics.prepend(technicsIcon)
  $('#motion').append(technics)
- for(const [label,mark,act] of [['Pure data','🎛️',showPd],['Seesaw','',showSeesaw],['1 on 1','💬',showOneOnOne],['Voiceroo','🎙️',()=>notes('Voiceroo','보이스루')],['Pokémon deskmates','💻',showDeskmates]]){
+ for(const [label,mark,act] of [['Pure data','🎛️',showPd],['Seesaw','',showSeesaw],['1 on 1','💬',showOneOnOne],['Voithru','🎙️',()=>notes('Voithru','보이스루')],['Pokémon deskmates','💻',showDeskmates]]){
  const item=btn(label,act||(()=>notes(label))),m=el('span')
  m.className=mark?'mark':'mark archive-seesaw';m.setAttribute('aria-hidden','true');m.textContent=mark;item.prepend(m);$('#etc').append(item)
  }
