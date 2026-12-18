@@ -52,18 +52,15 @@ dialog:has(.snacks){width:min(890px,94vw);max-height:92svh}
 @media(max-width:760px){.thing[title="빨간 자동차"]{top:72%;left:29%}#etc{width:46%}}
 @media(max-width:600px){.snacks{grid-template-columns:1fr;justify-items:center;gap:10px;padding:12px 0}.snacks figure{width:min(56vw,208px)}.snacks svg{transform:rotate(90deg);margin:4px;width:24px}.snacks figcaption{font-size:13px}}
 
-.playlist-head{display:flex;align-items:center;gap:18px;padding:6px 8px 18px}
-.playlist-head i{width:86px;flex:none;transform:rotate(-8deg)}
-.playlist-head strong{display:block;font:600 16px/1.55 'Malgun Gothic',sans-serif;margin:5px 0;word-break:keep-all}
-.playlist-head small{letter-spacing:1.5px;color:#42577b}
-.playlist{border-collapse:collapse;width:100%;table-layout:fixed;font:14px/1.4 'Malgun Gothic',sans-serif}
-.playlist th,.playlist td{text-align:left;padding:13px 4px;border-bottom:1px solid #b7cce3;overflow-wrap:anywhere}
-.playlist th{border-block:1px solid #566984;padding-block:7px;font:12px 'Courier New','Malgun Gothic',monospace}
-.playlist :is(th,td):first-child{width:10%;font:12px 'Courier New',monospace;color:#42577b}
-.playlist :is(th,td):last-child{width:39%;color:#405577}
-.playlist td:nth-child(2){font-weight:600}
-.playlist tr:hover{background:#deedff}
-@media(max-width:480px){.playlist{font-size:12px}.playlist-head i{width:65px}.playlist-head strong{font-size:14px}.playlist :is(th,td):last-child{width:40%}}
+
+dialog:has(.playlist-covers){width:min(900px,96vw);max-height:92svh}
+.playlist-covers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(5px,1.2vw,14px)}
+.playlist-covers a{display:block;aspect-ratio:1;min-width:0;overflow:hidden;background:#dceafa}
+.playlist-covers a:focus-visible{outline:2px solid #142845;outline-offset:2px}
+.playlist-covers img{display:block;width:100%;height:100%;object-fit:cover}
+.archive-seesaw{position:relative;height:16px;flex:none;color:#5c4e75}
+.archive-seesaw::before{content:'';position:absolute;width:15px;height:2px;left:2px;top:6px;background:currentColor;transform:rotate(-20deg);border-radius:1px}
+.archive-seesaw::after{content:'';position:absolute;left:6px;top:8px;border-inline:4px solid transparent;border-bottom:6px solid currentColor}
 main{min-height:max(740px,52vw);max-width:1750px}
 main h2{font-weight:bold;letter-spacing:.04em}
 #etc{left:76%;width:21%;top:21%}
@@ -75,7 +72,6 @@ footer a:hover{text-decoration:underline}
 .obj{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1;transition:transform .22s;filter:drop-shadow(1px 3px 2px #36547923)}
 .obj:hover,.obj:focus-visible{transform:scale(1.09) rotate(-4deg);z-index:2}
 .obj i,.obj img{display:block;width:100%;height:100%;object-fit:contain}
-.playlist-head img{width:76px}
 dialog{max-height:90svh}dialog:has(.timeline){width:min(1140px,95vw)}
 .timeline{display:flex;overflow:auto;scroll-snap-type:x proximity;gap:12px;padding:12px 0 20px}
 .year{flex:1 0 155px;scroll-snap-align:start;border-top:1px solid;padding-top:12px}
@@ -108,7 +104,7 @@ footer{bottom:3%;left:4%}
  #motion{width:55%}
  aside{top:21.5%;width:90%;font-size:clamp(11px,2.2vw,14px)}
  #etc{top:68%;width:56%}
- .obj[data-item=floral-horse]{max-width:110px}
+ .obj[data-item=floral-horse]{max-width:135px}
  .obj[data-item="0"]{max-width:210px}
 }
 .obj[data-item=floral-horse]{filter:drop-shadow(1px 3px 2px #36547918)}
@@ -491,24 +487,24 @@ function openPage(title,html){
 }
 box.onclose=()=>{body.replaceChildren();box.removeAttribute('aria-label')}
 function showDeskmates(){
- openPage('포켓몬 데스크 산책단',`
+ openPage('Pokémon deskmates',`
  <div class="mates">
  <div class="pair">
  <div><div class="frame"><video src="deskmates-trio.mp4" aria-label="꼬부기의 산책, 피카츄의 달리기, 이브이의 점프와 비행" controls muted loop playsinline preload="metadata"></video></div>
- <h3>01　데스크 산책단</h3>
+ <h3>Desk companions</h3>
  <p>꼬부기는 팔을 흔들며 걷고, 피카츄는 귀를 펄럭이며 달린다. 이브이는 다섯 번 뛰고 날아오른다. 화면 위에서 한 마리씩 끌어 옮기거나 눌러서 점프시킬 수 있다.</p></div>
  <div><div class="frame"><img src="deskmates-tools.png" alt="몬스터볼에서 여는 포켓 툴박스 아이콘 여섯 개"></div>
- <h3>02　포켓 툴박스</h3>
+ <h3>Pocket toolbox</h3>
  <p>자주 쓰는 문구와 메모, 링크, 할 일, 타이머, 계산기를 여섯 캐릭터에 담았다. 몬스터볼을 누르면 접히고 캐릭터를 우클릭하면 자리를 바꿀 수 있다.</p></div>
  </div>
  <div class="details-grid">
  <section class="toolbox-demo" aria-labelledby="toolbox-demo-title">
- <h3 id="toolbox-demo-title">몬스터볼에서 여는 여섯 가지 도구</h3>
+ <h3 id="toolbox-demo-title">Six tools in the Poké Ball</h3>
  <video src="deskmates-toolbox.mp4" poster="deskmates-toolbox.png" aria-label="열린 기능 화면 여섯 개가 하단에 차례로 펼쳐지는 영상" controls muted playsinline preload="none"></video>
  <p><a href="deskmates-toolbox.png" target="_blank" rel="noopener">캡처 전체 크기로 보기 ↗</a></p>
  </section>
  <section class="task-preview" aria-labelledby="task-preview-title">
- <h3 id="task-preview-title">할 일과 완료 달력</h3>
+ <h3 id="task-preview-title">Tasks and completion calendar</h3>
  <p>체크한 시각이 달력에 남는다. 점이 찍힌 날짜를 고르면 그날 끝낸 일과 시간이 펼쳐진다. 아래는 예시 기록이다.</p>
  <div class="samples"><img loading="lazy" src="deskmates-tasks.png" alt="할 일의 등록, 예정, 완료 시각 예시"><img loading="lazy" src="deskmates-calendar.png" alt="12월 13일에 끝낸 두 가지 작업과 완료 시간"></div>
  </section>
@@ -519,19 +515,19 @@ function showDeskmates(){
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)movie.play().catch(()=>{})
 }
 function showPd(){
- openPage('Pure Data',`
+ openPage('Pure data',`
  <div class="pdArchive">
  <a href="loop-04.pd" download>↓ 04.pd</a>
- <b>04 · K-pop Musical Chill Loop</b>
+ <b>04 · K-pop musical chill loop</b>
  <p>128 BPM · 8 bars · Pad / Hook / Bass / Drums</p>
  <audio controls loop preload="metadata" src="loop-04.mp3"></audio>
- <details open><summary>Work Log</summary>
- <p><b>Seoul Live Map</b> · 지도에서 지역을 선택하면 혼잡도에 따라 비트가 바뀌도록 지도와 Pd 패치를 연결했다.</p>
- <p><b>MP3 Input</b> · MP3의 첫 26초를 44.1 kHz 스테레오로 읽도록 수정했다. 테스트 파일에서 1,146,600프레임이 정확히 들어오는지 확인했다.</p>
+ <details open><summary>Work log</summary>
+ <p><b>Seoul live map</b> · 지도에서 지역을 선택하면 혼잡도에 따라 비트가 바뀌도록 지도와 Pd 패치를 연결했다.</p>
+ <p><b>MP3 input</b> · MP3의 첫 26초를 44.1 kHz 스테레오로 읽도록 수정했다. 테스트 파일에서 1,146,600프레임이 정확히 들어오는지 확인했다.</p>
  <p><b>August 23</b> · 2000년부터 2025년까지 매년 8월 23일의 목동 날씨와 NASA의 지구 근접 천체 데이터를 정규화했다. 연도를 포함한 값 9개를 OSC로 Pd에 보내 소리로 바꿨다.</p>
  </details>
  <a href="august23.pd" download>↓ august23.pd</a>
- <b>Mokdong Earth</b>
+ <b>Mokdong earth</b>
  <p>한 해에 한 장씩, 사진 26장을 회전하는 지구본과 함께 애프터 이펙트에서 26초로 합성했다.</p>
  <video controls playsinline preload="metadata" src="mokdong-earth.mp4"></video>
  <small>OSC · /archive · UDP 9000 · 패치 실행 시 별도 데이터 송신 필요</small>
@@ -542,14 +538,14 @@ function showSeesaw(){
   const number=index+1
   return {src:'seesaw-'+number+'.jpg',label:'시소 사진 '+number,key:'seesaw-photo-'+number}
  })
- showMemoGallery('시소',photos)
+ showMemoGallery('Seesaw',photos)
 }
 function showOneOnOne(){
  const photos=Array.from({length:7},(_,index)=>{
   const number=index+1
   return {src:'one-on-one-'+number+'.jpg',label:'원온원 사진 '+number,key:'one-on-one-photo-'+number}
  })
- showMemoGallery('원온원',photos)
+ showMemoGallery('1 on 1',photos)
 }
 function showMemoGallery(title,items){
  openPage(title,'<div class="memo-gallery"></div>')
@@ -593,24 +589,24 @@ function initCloud(){
  technicsIcon.textContent = '🎞️'
  technics.prepend(technicsIcon)
  $('#motion').append(technics)
- for(const [label,mark,act] of [['puredata','🎛️',showPd],['시소','🌕',showSeesaw],['원온원','🌕',showOneOnOne],['보이스루','🎙️'],['포켓몬 데스크 산책단','💻',showDeskmates]]){
+ for(const [label,mark,act] of [['Pure data','🎛️',showPd],['Seesaw','',showSeesaw],['1 on 1','💬',showOneOnOne],['Voiceroo','🎙️',()=>notes('Voiceroo','보이스루')],['Pokémon deskmates','💻',showDeskmates]]){
  const item=btn(label,act||(()=>notes(label))),m=el('span')
- m.className='mark';m.textContent=mark;item.prepend(m);$('#etc').append(item)
+ m.className=mark?'mark':'mark archive-seesaw';m.setAttribute('aria-hidden','true');m.textContent=mark;item.prepend(m);$('#etc').append(item)
  }
  const items=[
-  ['aquarium-tape','MP3 Player',29,7,12,63,3,28,showPlaylist],
-  ['cat','Cat',89,6,6,10,34,22,()=>album('cat')],
+  ['aquarium-tape','Playlist',27,6,17,60,3,32,showPlaylist],
+  ['cat','Cat',89,6,6,10,34,23,()=>album('cat')],
   ['glasses','Art prints',70,8,7,66,14,21,()=>print(0)],
   ['billiard-23','',61,24,5,77,34,13],
-  ['peach','',49,13,5,43,36,13],
-  ['grapes','',87,53,5,74,49,13],
-  ['grocery-bag','',49,44,5,49,45,13],
-  ['house-sweater','',10,45,5,16,47,13],
-  ['floral-horse','',32,73,8,33,57,17],
+  ['peach','',49,12,8,42,36,17],
+  ['grapes','',86,50,8,75,49,17],
+  ['grocery-bag','',48,43,7,47,45,16],
+  ['house-sweater','',9,43,9,13,46,18],
+  ['floral-horse','',29,72,13,29,56,25],
   ['laptop','Cloud Git',69,42,7,70,67,23,()=>notes('Cloud Git')],
   ['yogurt','Sig / Snack',82,76,6,74,58,18,food],
   [7,'Drive Playlist',12,68,7,74,77,19,drive],
-  [0,'Photo log',56,61,21,54,84,35,()=>album('shoot')]
+  [0,'Photo log',55,60,23,53,83,39,()=>album('shoot')]
  ]
  for(let [id,title,x,y,w,a,b,c,fn] of items){
  const o=fn?btn('',fn):el('div')
@@ -635,14 +631,14 @@ function drive(){
  }
 }
 function food(){return album('sig')}
-function notes(title){
- const key='cloud:'+title,rows=JSON.parse(localStorage[key]||'[]')
+function notes(title, storageTitle=title){
+ const key='cloud:'+storageTitle,rows=JSON.parse(localStorage[key]||'[]')
  openPage(title,'<form class="paper" lang="en"><input required type="date" aria-label="Date"><input required type="time" aria-label="Time"><input placeholder="Project" aria-label="Project" maxlength="80"><textarea required rows="5" placeholder="What did you work on?" aria-label="Notes"></textarea><button>Save</button><small>Saved in this browser only</small></form><div class="logs"></div>')
  const f=$('.paper'),d=new Date(),now=new Date(+d-d.getTimezoneOffset()*60000).toISOString()
  if(title!=='Cloud Git'){f[2].placeholder='Title';f[3].placeholder='Notes'}
  f[0].value=now.slice(0,10);f[1].value=now.slice(11,16)
  let editing=null
- function save(list){try{localStorage[key]=JSON.stringify(list);notes(title)}catch{f.querySelector('small').textContent='Unable to save'}}
+ function save(list){try{localStorage[key]=JSON.stringify(list);notes(title,storageTitle)}catch{f.querySelector('small').textContent='Unable to save'}}
  f.onsubmit=e=>{e.preventDefault();save([[0,1,2,3].map(i=>f[i].value),...rows.filter(r=>r!==editing)].sort((a,b)=>(b[0]+b[1]).localeCompare(a[0]+a[1])))}
  for(let r of rows){
  const line=el('article'),meta=el('small');line.className='log';meta.textContent=r.slice(0,3).join('  ')
@@ -810,23 +806,33 @@ if(foods){
 }
 
 const playlist=[
- ['Rains in Heaven','NCT DREAM'],
- ['바람','윤하'],
- ['Heal the World','Michael Jackson'],
- ['Upside Down','A*Teens'],
- ['Make It Right','BTS, Lauv']
+ ["Beauty and a beat","Justin Bieber featuring Nicki Minaj","https://music.apple.com/us/song/1440650961"],
+ ["Photograph","Ed Sheeran","https://music.apple.com/us/song/1050204626","Me Before You theatrical poster"],
+ ["First loss","Davichi","https://music.bugs.co.kr/album/20426481"],
+ ["A letter to you","MC Mong featuring Lyn","https://www.youtube.com/watch?v=nhuFm3BGIBY"],
+ ["Lucky","Jason Mraz and Colbie Caillat","https://music.apple.com/us/album/lucky/277635758?i=277635829"],
+ ["Rains in heaven","NCT Dream","https://music.apple.com/us/album/rains-in-heaven/1761540699?i=1761540700"],
+ ["Wind","Younha","https://www.youtube.com/watch?v=hmkyP9yHzNQ"],
+ ["Heal the world","Michael Jackson","https://www.youtube.com/watch?v=BWf-eARnf6U"],
+ ["Upside down","A*Teens","https://music.apple.com/us/song/1752033069"],
+ ["Make it right","BTS featuring Lauv","https://music.apple.com/us/album/make-it-right-feat-lauv/1598660293?i=1598660294"]
 ]
 function showPlaylist(){
- document.querySelector('#heading').textContent='MP3 Player'
- body.innerHTML='<div class="playlist-head"><div><small>MY PLAYLIST</small><strong>오래도록 듣는 노래들</strong><small>'+String(playlist.length).padStart(2,'0')+' TRACKS</small></div></div><table class="playlist" aria-label="오래도록 듣는 노래들"><thead><tr><th scope="col">#</th><th scope="col">곡명</th><th scope="col">가수</th></tr></thead><tbody></tbody></table>'
- body.firstChild.prepend(photo('player'))
- const list=body.querySelector('tbody')
- playlist.forEach(([title,artist],index)=>{
- const row=list.insertRow()
- for(const value of [String(index+1).padStart(2,'0'),title,artist])row.insertCell().textContent=value
+ openPage('Playlist','<div class="playlist-covers" aria-label="Playlist covers"></div>')
+ const grid=body.firstElementChild
+ playlist.forEach(([title,artist,url,artwork],index)=>{
+  const link=el('a'), cover=new Image()
+  link.href=url
+  link.target='_blank'
+  link.rel='noopener'
+  link.ariaLabel=title+' by '+artist
+  cover.src='p'+String(index+1).padStart(2,'0')+'.webp'
+  cover.alt=artwork||''
+  cover.width=480
+  cover.height=480
+  link.append(cover)
+  grid.append(link)
  })
- if(!box.open)box.showModal()
- box.scrollTop=0
 }
 const PROJECTS = [
   {"id":"dream-planet","art":"planet","title":"Dream Planet","role":"3D Motion & Compositing","video":"planet-final.mp4","poster":"planet-title.png","breakdown":"planet-breakdown.mp4","stills":["planet-title.png","planet-city.png"],"captions":["Glass Title","Seoul Skyline"]},
