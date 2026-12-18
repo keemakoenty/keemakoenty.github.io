@@ -211,7 +211,7 @@ dialog:has(.mates){width:min(960px,95vw);max-height:92svh}
 .vfx-still-strip button{flex:0 0 43px;padding:4px;text-align:center}
 .vfx-still-strip button[aria-current]{background:#c9dcf2}
 
-#motion .techniques-link{display:block;width:fit-content;margin-top:10px;color:inherit;text-underline-offset:3px}
+dialog:has(.techniques){width:min(1320px,96vw);max-height:92svh}
 .techniques{position:relative;scroll-margin-top:12px;width:100%;background:#edf4fb}
 .techniques nav{position:static;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:2px 20px;padding:8px 12px;margin:0;background:#edf4fb}
 .techniques nav button{display:block;width:auto;min-height:32px;padding:2px 0;text-align:left}
@@ -221,11 +221,13 @@ dialog:has(.mates){width:min(960px,95vw);max-height:92svh}
 @media(max-width:900px){.technique-grid:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.technique-grid:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<main><section id="motion"><h2>VFX CLOUD <span>(5)</span></h2></section>
+<main><section id="motion"><h2>VFX CLOUD <span>(6)</span></h2></section>
 <aside>This site is a personal archive of VFX work, references, and the things I keep coming back to, a cloud for what I make and a shelf for what I love. It's meant for wandering, not scrolling past. No ads, no pop-ups, no newsletter asks. There's no order and no theme, just a space to drift through and find something by accident.</aside>
 <section id="etc"><h2>Archiving <span>(5)</span></h2></section>
 <footer><h2>Contact <span>✳</span></h2><a href="https://www.instagram.com/keemakoen/" target="_blank" rel="noopener"><span class="mark">◎</span>Insta</a><a href="mailto:keemakoen@gmail.com"><span class="mark">✉</span>Email</a></footer></main>
-<div class="techniques" id="vfx-techniques" role="region" aria-label="VFX techniques">
+<template id="technics-template">
+<div class="techniques" id="vfx-techniques">
+
   <nav role="tablist" aria-label="VFX techniques">
     <button type="button" role="tab" id="tab-roto" aria-controls="technique-roto" aria-selected="true" tabindex="0">Roto</button>
     <button type="button" role="tab" id="tab-cleanup" aria-controls="technique-cleanup" aria-selected="false" tabindex="-1">Cleanup</button>
@@ -344,6 +346,7 @@ dialog:has(.mates){width:min(960px,95vw);max-height:92svh}
     <div class="technique-slot" aria-hidden="true"></div>
   </div>
 </div>
+</template>
 
 
 <template id="shooting-star-journal">
@@ -582,11 +585,13 @@ function initCloud(){
  for(let k of order){
  const b=btn(PROJECTS[k].title,()=>showWork(k));b.dataset.work=k;if(k===4){const star=el('span');star.style.cssText='width:18px;text-align:center;font-size:15px';star.textContent='🌠';b.prepend(star)}else b.prepend(icon([0,8,9,2][k]));$('#motion').append(b)
  }
-  const techniqueLink = el('a')
-  techniqueLink.className = 'techniques-link'
-  techniqueLink.href = '#vfx-techniques'
-  techniqueLink.textContent = 'VFX techniques ↓'
-  $('#motion').append(techniqueLink)
+ const technics = btn('Technics', showTechnics)
+ const technicsIcon = el('span')
+ technicsIcon.className = 'mark'
+ technicsIcon.setAttribute('aria-hidden', 'true')
+ technicsIcon.textContent = '🎞️'
+ technics.prepend(technicsIcon)
+ $('#motion').append(technics)
  for(const [label,mark,act] of [['puredata','🎛️',showPd],['시소','🌕',showSeesaw],['원온원','🌕',showOneOnOne],['보이스루','🎙️'],['포켓몬 데스크 산책단','💻',showDeskmates]]){
  const item=btn(label,act||(()=>notes(label))),m=el('span')
  m.className='mark';m.textContent=mark;item.prepend(m);$('#etc').append(item)
@@ -1159,34 +1164,40 @@ function showWork(k){
  display('Final')
 }
 initCloud()
-const techniqueTabs = [...document.querySelectorAll('#vfx-techniques [role="tab"]')]
-function selectTechnique(index, focus = false) {
-  techniqueTabs.forEach((tab, i) => {
-    const selected = i === index
-    tab.setAttribute('aria-selected', selected)
-    tab.tabIndex = selected ? 0 : -1
-    document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected
-  })
-  if (focus) techniqueTabs[index].focus()
+function showTechnics() {
+ openPage('Technics', $('#technics-template').innerHTML)
+ const techniqueTabs = [...body.querySelectorAll('#vfx-techniques [role="tab"]')]
+ function selectTechnique(index, focus = false) {
+   techniqueTabs.forEach((tab, i) => {
+     const selected = i === index
+     tab.setAttribute('aria-selected', selected)
+     tab.tabIndex = selected ? 0 : -1
+     document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected
+   })
+   if (focus) techniqueTabs[index].focus()
+ }
+ techniqueTabs.forEach((tab, index) => {
+   tab.addEventListener('click', () => selectTechnique(index))
+   tab.addEventListener('keydown', event => {
+     const last = techniqueTabs.length - 1
+     const targets = {
+       ArrowLeft: index === 0 ? last : index - 1,
+       ArrowRight: index === last ? 0 : index + 1,
+       Home: 0,
+       End: last
+     }
+     if (!Object.hasOwn(targets, event.key)) return
+     event.preventDefault()
+     selectTechnique(targets[event.key], true)
+   })
+ })
 }
-techniqueTabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => selectTechnique(index))
-  tab.addEventListener('keydown', event => {
-    const last = techniqueTabs.length - 1
-    const targets = {
-      ArrowLeft: index === 0 ? last : index - 1,
-      ArrowRight: index === last ? 0 : index + 1,
-      Home: 0,
-      End: last
-    }
-    if (!Object.hasOwn(targets, event.key)) return
-    event.preventDefault()
-    selectTechnique(targets[event.key], true)
-  })
-})
 
-function openDeskLink(){if(location.hash==='#deskmates')showDeskmates()}
-window.addEventListener('hashchange',openDeskLink)
-box.addEventListener('close',()=>{if(location.hash==='#deskmates')history.replaceState(null,'',location.pathname+location.search)})
-openDeskLink()
+function openCloudLink(){
+ if(location.hash==='#deskmates')showDeskmates()
+ if(location.hash==='#vfx-techniques')showTechnics()
+}
+window.addEventListener('hashchange',openCloudLink)
+box.addEventListener('close',()=>{if(['#deskmates','#vfx-techniques'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)})
+openCloudLink()
 </script></html>
