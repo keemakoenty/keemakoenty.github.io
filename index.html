@@ -54,7 +54,7 @@ dialog:has(.snacks){width:min(890px,94vw);max-height:92svh}
 
 
 dialog:has(.playlist-covers){width:min(900px,96vw);max-height:92svh}
-.playlist-covers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(5px,1.2vw,14px)}
+.playlist-covers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
 .playlist-covers a{display:block;aspect-ratio:1;min-width:0;overflow:hidden;background:#dceafa}
 .playlist-covers a:focus-visible{outline:2px solid #142845;outline-offset:2px}
 .playlist-covers img{display:block;width:100%;height:100%;object-fit:cover}
@@ -72,6 +72,7 @@ footer a:hover{text-decoration:underline}
 .obj{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1;transition:transform .22s;filter:drop-shadow(1px 3px 2px #36547923)}
 .obj:hover,.obj:focus-visible{transform:scale(1.09) rotate(-4deg);z-index:2}
 .obj i,.obj img{display:block;width:100%;height:100%;object-fit:contain}
+.obj[data-item=cat] img{transform:scale(1.42);transform-origin:48% 42%;clip-path:polygon(20% 46%,23% 39%,24% 33%,24% 25%,25% 20%,27% 18%,30% 18%,33% 20%,36% 23%,40% 27%,44% 25%,49% 25%,53% 25%,57% 27%,60% 21%,64% 18%,68% 16%,70% 16%,71% 20%,71% 27%,70% 34%,71% 39%,75% 45%,78% 51%,78% 56%,73% 59%,68% 60%,62% 62%,53% 64%,46% 64%,38% 62%,31% 60%,26% 56%,22% 52%)}
 dialog{max-height:90svh}dialog:has(.timeline){width:min(1140px,95vw)}
 .timeline{display:flex;overflow:auto;scroll-snap-type:x proximity;gap:12px;padding:12px 0 20px}
 .year{flex:1 0 155px;scroll-snap-align:start;border-top:1px solid;padding-top:12px}
@@ -594,19 +595,17 @@ function initCloud(){
  m.className=mark?'mark':'mark archive-seesaw';m.setAttribute('aria-hidden','true');m.textContent=mark;item.prepend(m);$('#etc').append(item)
  }
  const items=[
-  ['aquarium-tape','Playlist',27,6,17,60,3,32,showPlaylist],
-  ['cat','Cat',89,6,6,10,34,23,()=>album('cat')],
-  ['glasses','Art prints',70,8,7,66,14,21,()=>print(0)],
-  ['billiard-23','',61,24,5,77,34,13],
-  ['peach','',49,12,8,42,36,17],
-  ['grapes','',86,50,8,75,49,17],
-  ['grocery-bag','',48,43,7,47,45,16],
-  ['house-sweater','',9,43,9,13,46,18],
-  ['floral-horse','',29,72,13,29,56,25],
-  ['laptop','Cloud Git',69,42,7,70,67,23,()=>notes('Cloud Git')],
-  ['yogurt','Sig / Snack',82,76,6,74,58,18,food],
-  [7,'Drive Playlist',12,68,7,74,77,19,drive],
-  [0,'Photo log',55,60,23,53,83,39,()=>album('shoot')]
+  ['aquarium-tape','Playlist',27,9,17,57,5,29,showPlaylist],
+  ['cat','Cat',67,10,10,57,15,23,()=>album('cat')],
+  ['billiard-23','',61,29,5,71,35,13],
+  ['peach','',49,13,8,39,37,17],
+  ['grapes','Cloud Git',77,53,12,65,47,23,()=>notes('Cloud Git')],
+  ['grocery-bag','',46,42,7,43,46,16],
+  ['house-sweater','',12,42,9,15,46,18],
+  ['floral-horse','',28,69,13,29,56,25],
+  ['yogurt','Sig / Snack',73,74,6,66,61,16,food],
+  [7,'Drive Playlist',13,64,7,69,75,17,drive],
+  [0,'Photo log',53,54,16,53,79,28,()=>album('shoot')]
  ]
  for(let [id,title,x,y,w,a,b,c,fn] of items){
  const o=fn?btn('',fn):el('div')
@@ -808,7 +807,7 @@ if(foods){
 const playlist=[
  ["Beauty and a beat","Justin Bieber featuring Nicki Minaj","https://music.apple.com/us/song/1440650961"],
  ["Photograph","Ed Sheeran","https://music.apple.com/us/song/1050204626","Me Before You theatrical poster"],
- ["First loss","Davichi","https://music.bugs.co.kr/album/20426481"],
+ ["First loss","Davichi","https://www.youtube.com/watch?v=szqIoz7BHt0&list=RDszqIoz7BHt0&start_radio=1"],
  ["A letter to you","MC Mong featuring Lyn","https://www.youtube.com/watch?v=nhuFm3BGIBY"],
  ["Lucky","Jason Mraz and Colbie Caillat","https://music.apple.com/us/album/lucky/277635758?i=277635829"],
  ["Rains in heaven","NCT Dream","https://music.apple.com/us/album/rains-in-heaven/1761540699?i=1761540700"],
