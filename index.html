@@ -107,7 +107,8 @@ footer a:hover{text-decoration:underline}
 .obj{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1;transition:transform .22s;filter:drop-shadow(1px 3px 2px #36547923)}
 .obj:hover,.obj:focus-visible{transform:scale(1.09) rotate(-4deg);z-index:2}
 .obj i,.obj img{display:block;width:100%;height:100%;object-fit:contain}
-.obj[data-item=blue-apple] img{transform:scale(1.48);clip-path:polygon(42.8% 19.4%,43.5% 18.8%,45% 18.2%,46% 17.8%,46.5% 18.4%,48% 21.1%,49.5% 24%,54.6% 23%,58.5% 22.5%,62.6% 22.4%,66.6% 23%,70.4% 24.6%,73.3% 26.9%,75% 30%,75.5% 31.9%,74.5% 33%,72.1% 34.1%,75.2% 34.6%,77.8% 35.5%,79.1% 36.6%,79.2% 40.9%,78.8% 41.8%,76.4% 42.9%,74% 43.5%,74% 44.3%,77% 45%,79.5% 45.9%,80.5% 47%,80.6% 48.4%,80.3% 52.3%,79.3% 53.8%,79.2% 57.5%,78.7% 59.1%,77.6% 60%,75% 61.2%,74.8% 63.3%,77% 64.4%,78.2% 65.8%,78.2% 67.3%,77.2% 70.8%,76% 71.7%,73.6% 72.6%,72.5% 74.3%,69.8% 77.6%,66% 80.6%,62.6% 81.8%,57.8% 82.2%,53.5% 82%,49% 81.6%,46% 81.4%,41% 81.5%,37.5% 81.6%,34% 80.6%,30.5% 78.2%,27% 74.3%,23.5% 73.2%,22.2% 72.1%,21.6% 70.5%,21.2% 67.2%,21.5% 66%,23.6% 64.9%,23.5% 62.6%,23.2% 60.5%,21.3% 59.4%,20.3% 58%,19.7% 56%,19.4% 53%,19.8% 52%,21.1% 51.1%,22.6% 50.4%,25.8% 49.8%,25.7% 49.4%,22.5% 48.8%,22% 48.3%,21.8% 46.3%,21.6% 42.6%,22.2% 41.8%,24.7% 40.7%,24% 39.2%,23.4% 36.1%,21.6% 36.3%,22.3% 33.3%,23.7% 30.9%,26.2% 28.4%,29.1% 26.5%,32.2% 25.2%,35.4% 24.4%,39.1% 23.9%,43.3% 23.9%,46.8% 24.2%,45.6% 22.2%,44.2% 20.9%,43% 20.1%)}
+.obj[data-item=blue-apple] img{transform:scale(1.48)}
+.obj[data-item=blue-apple] img,.lucky-choice input[value="fear"]+.lucky-charm img{clip-path:polygon(42.8% 19.4%,43.5% 18.8%,45% 18.2%,46% 17.8%,46.5% 18.4%,48% 21.1%,49.5% 24%,54.6% 23%,58.5% 22.5%,62.6% 22.4%,66.6% 23%,70.4% 24.6%,73.3% 26.9%,75% 30%,75.5% 31.9%,74.5% 33%,72.1% 34.1%,75.2% 34.6%,77.8% 35.5%,79.1% 36.6%,79.2% 40.9%,78.8% 41.8%,76.4% 42.9%,74% 43.5%,74% 44.3%,77% 45%,79.5% 45.9%,80.5% 47%,80.6% 48.4%,80.3% 52.3%,79.3% 53.8%,79.2% 57.5%,78.7% 59.1%,77.6% 60%,75% 61.2%,74.8% 63.3%,77% 64.4%,78.2% 65.8%,78.2% 67.3%,77.2% 70.8%,76% 71.7%,73.6% 72.6%,72.5% 74.3%,69.8% 77.6%,66% 80.6%,62.6% 81.8%,57.8% 82.2%,53.5% 82%,49% 81.6%,46% 81.4%,41% 81.5%,37.5% 81.6%,34% 80.6%,30.5% 78.2%,27% 74.3%,23.5% 73.2%,22.2% 72.1%,21.6% 70.5%,21.2% 67.2%,21.5% 66%,23.6% 64.9%,23.5% 62.6%,23.2% 60.5%,21.3% 59.4%,20.3% 58%,19.7% 56%,19.4% 53%,19.8% 52%,21.1% 51.1%,22.6% 50.4%,25.8% 49.8%,25.7% 49.4%,22.5% 48.8%,22% 48.3%,21.8% 46.3%,21.6% 42.6%,22.2% 41.8%,24.7% 40.7%,24% 39.2%,23.4% 36.1%,21.6% 36.3%,22.3% 33.3%,23.7% 30.9%,26.2% 28.4%,29.1% 26.5%,32.2% 25.2%,35.4% 24.4%,39.1% 23.9%,43.3% 23.9%,46.8% 24.2%,45.6% 22.2%,44.2% 20.9%,43% 20.1%)}
 .obj[data-item=cat] img{width:92%;height:92%;margin:4%;transform:rotate(-40deg)}
 dialog{max-height:90svh}dialog:has(.timeline){width:min(1140px,95vw)}
 .timeline{display:flex;overflow:auto;scroll-snap-type:x proximity;gap:12px;padding:12px 0 20px}
@@ -250,20 +251,50 @@ dialog:has(.techniques){width:min(1320px,96vw);max-height:92svh}
 @media(max-width:900px){.technique-grid:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.technique-grid:not([hidden]){grid-template-columns:minmax(0,1fr)}}
 
-dialog:has(.lucky-draw),dialog:has(.lucky-draw)>nav{background:var(--site-skin)}
-.lucky-draw{display:grid;gap:14px;margin:16px 0 4px;font:13px/1.65 'Courier New','Nanum Gothic Coding','Malgun Gothic',monospace;word-break:keep-all}
-.lucky-draw fieldset{display:grid;gap:4px;border:0;padding:0;margin:0;min-width:0}
-.lucky-draw legend,.lucky-draw>label{font-weight:700}
-.lucky-draw legend{padding:0 0 6px}
-.lucky-draw .lucky-choice{display:flex;align-items:center;gap:9px;padding:6px 9px;border:1px solid transparent;border-radius:3px;cursor:pointer}
-.lucky-draw .lucky-choice:has(input:checked){border-color:#537498}
-.lucky-draw input[type=radio]{width:auto;margin:0;accent-color:#345778}
-.lucky-draw textarea{display:block;margin:6px 0 0;resize:vertical;min-height:84px;background:var(--site-skin);border-color:#537498}
-.lucky-draw textarea::placeholder{color:#415675}
-.lucky-draw button{justify-self:start;border-color:#345778;background:var(--site-skin);color:#182b47;padding:6px 12px;font-weight:700}
+dialog:has(.lucky-draw){width:min(610px,94vw);padding:20px clamp(16px,4vw,30px) 24px;background:var(--site-skin);border-color:#47617f}
+dialog:has(.lucky-draw)>nav{margin:0;padding:0;top:-20px;background:var(--site-skin);border:0}
+dialog:has(.lucky-draw)>nav b{font:bold clamp(23px,4vw,29px)/1.2 'Courier New',monospace;letter-spacing:-.055em}
+dialog:has(.lucky-draw)>nav button{width:30px;height:30px;padding:0;border:0;font-size:21px}
+.lucky-draw{display:grid;gap:16px;margin:12px 0 0;font:13px/1.6 'Courier New','Nanum Gothic Coding','Malgun Gothic',monospace;word-break:keep-all}
 .lucky-draw :focus-visible{outline:2px solid #345778;outline-offset:3px}
-.lucky-draw [role=status]{margin:0;overflow-wrap:anywhere}
-.lucky-draw [role=status]:not(:empty){padding:8px 0 0;border-top:1px solid #537498}
+.lucky-draw .lucky-orbit{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border:0;padding:4px 0 0;margin:0;min-width:0;text-align:center}
+.lucky-orbit legend{padding:0;color:#304d6c}
+.lucky-orbit::before{content:'';position:absolute;inset:29px 5% auto;height:64px;border:1px dashed #5c83ad80;border-radius:50%;transform:rotate(-6deg);z-index:-1;pointer-events:none}
+.lucky-orbit .lucky-stars{position:absolute;inset:0;pointer-events:none;color:#385c82;font:15px/1 monospace}
+.lucky-stars span{position:absolute}
+.lucky-stars span:nth-child(1){left:5%;top:43%;color:#fff9e6;font-size:22px}
+.lucky-stars span:nth-child(2){left:32%;top:24%}
+.lucky-stars span:nth-child(3){right:28%;top:54%;color:#fff9e6;font-size:18px}
+.lucky-stars span:nth-child(4){right:5%;top:24%}
+.lucky-choice{position:relative;display:grid;justify-items:center;align-content:start;gap:6px;padding:3px 0 5px;cursor:pointer;min-width:0}
+.lucky-choice:nth-of-type(2){margin-top:19px}
+.lucky-choice:nth-of-type(3){margin-top:6px}
+.lucky-choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.lucky-charm{display:grid;place-items:center;width:min(100%,108px);height:clamp(65px,14vw,96px);border:1px dashed transparent;border-radius:50%;transition:transform .22s ease,border-color .22s ease}
+.lucky-charm img{width:100%;height:100%;max-width:86px;max-height:79px;object-fit:contain;filter:drop-shadow(1px 4px 3px #33557a45);transform:rotate(var(--tilt))}
+.lucky-choice input[value="fear"]+.lucky-charm{--tilt:-9deg}
+.lucky-choice input[value="fear"]+.lucky-charm img{transform:rotate(var(--tilt)) scale(1.43)}
+.lucky-choice input[value="exercise"]+.lucky-charm{--tilt:11deg}
+.lucky-choice input[value="exercise"]+.lucky-charm img{filter:url(#lemon-billiard) saturate(1.07) drop-shadow(1px 4px 3px #33557a45);max-width:70px;max-height:70px}
+.lucky-choice input[value="hungry"]+.lucky-charm{--tilt:8deg}
+.lucky-choice:hover .lucky-charm,.lucky-choice input:checked+.lucky-charm{transform:translateY(-4px)}
+.lucky-choice input:checked+.lucky-charm{border-color:#3a6087}
+.lucky-choice input:focus-visible+.lucky-charm{outline:2px solid #345778;outline-offset:2px}
+.lucky-choice input:checked~.lucky-caption{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.lucky-caption{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.lucky-note{position:relative;padding:12px 15px 10px;border:1px solid #6b89aa;border-radius:2px 10px 2px 2px;box-shadow:3px 3px 0 #567aa524;background:#ffffff26}
+.lucky-note::before{content:'';position:absolute;top:-5px;left:17px;width:28px;height:8px;border:1px solid #7794b3;background:#d7e9fa;transform:rotate(-6deg);pointer-events:none}
+.lucky-note label{font-weight:700}
+.lucky-note textarea{display:block;margin:4px 0 2px;min-height:62px;padding:0;border:0;border-radius:0;resize:vertical;line-height:23px;background:repeating-linear-gradient(transparent 0 22px,#7096bd65 22px 23px)}
+.lucky-note textarea::placeholder{color:#3e5570}
+.lucky-draw .lucky-submit{display:flex;align-items:center;gap:8px;justify-self:end;padding:5px 12px;border:1px solid #345778;border-radius:999px;background:#ffffff26;color:#182b47;font-weight:700}
+.lucky-submit span{color:#345778}
+.lucky-draw .lucky-result{display:flex;align-items:baseline;gap:9px;margin:0;overflow-wrap:anywhere}
+.lucky-result:empty{display:none}
+.lucky-result:not(:empty){background:#ffffff32;border:1px dashed #52769d;border-radius:4px 12px 4px 12px;padding:10px 13px;animation:lucky-reveal .3s ease-out both}
+.lucky-result:not(:empty)::before{content:'✦';color:#355b83}
+@keyframes lucky-reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.lucky-charm{transition:none}.lucky-result:not(:empty){animation:none}}
 </style>
 <main><section id="motion"><h2>VFX CLOUD <span>(7)</span></h2></section>
 <aside>This site is a personal archive of VFX work, references, and the things I keep coming back to, a cloud for what I make and a shelf for what I love. It's meant for wandering, not scrolling past. No ads, no pop-ups, no newsletter asks. There's no order and no theme, just a space to drift through and find something by accident.</aside>
@@ -597,7 +628,7 @@ const luckyAdvice={
  exercise:{
   fallback:'오늘 운동에 꼭 필요한 부분 하나만 골라 끝나는 기준을 미리 정해보세요. 헬스장에 간다면 워밍업과 평소 하던 종목 하나까지만 해도 되고, 거기서 더 할지는 도착한 뒤 정해도 돼요.',
   matches:[
-   [/다쳤|다친|부상|통증|아프|몸살|감기|어지러|열이 나/,'오늘은 예정한 운동을 쉬고 컨디션부터 확인하세요. 아프거나 다친 날은 출석을 채우려고 평소 루틴을 밀어붙일 이유가 없어요.'],
+   [/다쳤|다친|부상|통증|아프|아파|아픈|몸살|감기|어지러|열이 나/,'오늘은 예정한 운동을 쉬고 컨디션부터 확인하세요. 아프거나 다친 날은 출석을 채우려고 평소 루틴을 밀어붙일 이유가 없어요.'],
    [/밤샜|잠을 못|잠도 못|잠 못|야근|피곤|지쳤|기운 없/,'평소 운동을 그대로 할지 말지 고민하기 전에, 피로가 심하면 오늘은 쉬고 다음 운동 시간만 잡아 두세요. 움직이고 싶은 정도라면 짧고 편하게 걸어보는 걸로 충분해요.'],
    [/돈.{0,10}(아깝|날리)|예약|횟수권|수업료|피티|\bpt\b/i,'이미 예약했다면 변경 마감부터 확인하고, 너무 피곤하지 않다면 수업 시작 전에 오늘은 강도를 낮춰달라고 요청해 보세요. 이미 낸 돈과 오늘 몸에 맞는 운동 강도는 따로 결정할 수 있어요.'],
    [/사람.{0,10}(많|보는|몰려)|붐비|시선|눈치|창피/,'덜 붐비는 한 시간대를 잡고, 도착해서 할 동작을 두 개만 미리 정하세요. 사람 많은 공간에서 처음부터 루틴을 결정해야 하는 부담을 줄일 수 있어요.'],
@@ -622,24 +653,55 @@ const luckyAdvice={
 function luckyAnswer(question,situation){
  const advice=luckyAdvice[question]
  const context=situation.normalize('NFKC').replace(/\s+/g,' ').trim()
- return advice.matches.find(([keywords])=>keywords.test(context))?.[1]||advice.fallback
+ const clauses=context.split(/[.!?。]+|(?:하지만|그런데|근데|다만|문제는|사실은)\s*/).map(clause=>clause.trim()).filter(Boolean)
+ const negated=/^.{0,10}(?:때문이 아니|때문은 아니|걱정은 아니|걱정되진 않|안 무섭|안 무서|무섭지 않|무섭진 않|(?:은|는|이|가)?\s*아니|(?:은|는|이|가)?\s*없(?:고|는데|어요|습니다))/
+ const reason=/때문|겁나|무섭|걱정|부담|막막|걸려|싫|못 하|하기 어려/
+ const matches=advice.matches.map(([keywords,response],index)=>{
+  const score=clauses.reduce((best,clause,position)=>{
+   const hit=keywords.exec(clause)
+   if(!hit||negated.test(clause.slice(hit.index+hit[0].length)))return best
+   const priority=index===0&&question!=='hungry'?100:0
+   return Math.max(best,1+priority+(reason.test(clause)?3:0)+(position===clauses.length-1?2:0))
+  },0)
+  return {score,response,index}
+ })
+ const best=matches.sort((a,b)=>b.score-a.score)[0]
+ if(best.score>=100)return best.response
+
+ if(question==='exercise'){
+  const minutes=context.match(/(?<!\d)(1[0-5]|[1-9])\s*분\s*(?:밖에|만\s*(?:할|있|남)|정도\s*(?:있|남))/)
+  if(minutes&&(best.score===0||best.index>=4)){
+   const available=Number(minutes[1])
+   if(available<=2)return '지금은 운동을 새로 시작하기보다 다음에 쓸 운동복을 꺼내두고, 운동할 시간을 한 번 잡아보세요. 준비를 먼저 끝내 두면 실제로 시간이 났을 때 바로 움직일 수 있어요.'
+   const active=available-2
+   return `지금 쓸 수 있는 ${available}분 중 ${active}분만 집에서 익숙한 동작이나 가벼운 걷기에 쓰고, 남은 시간은 정리에 남겨두세요. 헬스장까지 왕복하는 시간에 운동할 시간을 거의 다 쓰는 것보다 오늘 가능한 만큼 움직이는 편이 현실적이에요.`
+  }
+ }
+ if(question==='fear'&&/발표/.test(context)&&/[1-9]\d?\s*분\s*(?:뒤|후|남)/.test(context)){
+  return '남은 시간에는 자료를 또 고치기보다 첫 두 문장과 꼭 전달할 결론만 한 번씩 말해보세요. 시작과 끝을 확보하면 중간에 말이 꼬여도 발표의 요점을 전달할 수 있어요.'
+ }
+ return best.score?best.response:advice.fallback
 }
 function showLuckyDraw(){
  openPage('Lucky Draw',`
   <form class="lucky-draw" lang="ko">
-   <fieldset>
-    <legend>지금 어떤 고민인가요?</legend>
-    <label class="lucky-choice"><input type="radio" name="question" value="fear" required>해야하는데 겁나요</label>
-    <label class="lucky-choice"><input type="radio" name="question" value="exercise">운동가기 싫어요</label>
-    <label class="lucky-choice"><input type="radio" name="question" value="hungry">또 배가 고파요</label>
+   <fieldset class="lucky-orbit">
+    <legend>지금 내 마음과 가까운 걸 골라요</legend>
+    <div class="lucky-stars" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span><span>·</span></div>
+    <label class="lucky-choice"><input type="radio" name="question" value="fear" required><span class="lucky-charm"></span><span class="lucky-caption">해야하는데 겁나요</span></label>
+    <label class="lucky-choice"><input type="radio" name="question" value="exercise"><span class="lucky-charm"></span><span class="lucky-caption">운동가기 싫어요</span></label>
+    <label class="lucky-choice"><input type="radio" name="question" value="hungry"><span class="lucky-charm"></span><span class="lucky-caption">또 배가 고파요</span></label>
    </fieldset>
-   <label for="lucky-situation">어떤 상황인가요?
-    <textarea id="lucky-situation" name="situation" rows="4" maxlength="600" placeholder="지금 상황이나 망설이는 이유를 적어주세요." required></textarea>
-   </label>
-   <button type="submit">조언 보기</button>
-   <p role="status" aria-atomic="true"></p>
+   <div class="lucky-note">
+    <label for="lucky-situation">어떤 상황인가요?</label>
+    <textarea id="lucky-situation" name="situation" rows="3" maxlength="600" placeholder="지금 가장 마음에 걸리는 걸 적어주세요." required></textarea>
+   </div>
+   <button class="lucky-submit" type="submit"><span aria-hidden="true">✦</span>조언 뽑기</button>
+   <p class="lucky-result" role="status" aria-atomic="true"></p>
   </form>`)
  const form=body.querySelector('.lucky-draw')
+ const charms=form.querySelectorAll('.lucky-charm')
+ for(const [index,asset] of ['blue-apple','billiard-23','peach'].entries())charms[index].append(photo(asset))
  const situation=form.elements.namedItem('situation')
  const result=form.querySelector('[role=status]')
  form.addEventListener('input',()=>{
