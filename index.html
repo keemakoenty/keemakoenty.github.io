@@ -29,8 +29,9 @@
   }).catch(() => {});
 })();
 </script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding:wght@400;700&amp;display=swap" referrerpolicy="no-referrer">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#c0ddfc;color:#161d27;font:12px/1.5 'Courier New','Malgun Gothic',monospace}
+*{box-sizing:border-box}body{--site-skin:#c0ddfc;margin:0;background:var(--site-skin);color:#161d27;font:12px/1.5 'Courier New','Malgun Gothic',monospace}
 main{position:relative;height:100svh;min-height:630px;max-width:1900px;margin:auto;overflow:hidden}section,aside,footer,.thing,#random{position:absolute;width:20%;left:3%;top:5%}
 h2{font:inherit;display:flex;justify-content:space-between;margin:0 0 6px;border-bottom:1px solid;padding-bottom:3px}
 button,input,textarea{color:inherit;font:inherit;background:none;border:0;padding:0}button{cursor:pointer}section button,footer button{display:flex;align-items:center;gap:8px;min-height:26px;text-align:left;width:100%}button:hover,button:focus-visible{text-decoration:underline;text-underline-offset:3px}button:focus-visible{outline:1px dotted}
@@ -249,18 +250,20 @@ dialog:has(.techniques){width:min(1320px,96vw);max-height:92svh}
 @media(max-width:900px){.technique-grid:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.technique-grid:not([hidden]){grid-template-columns:minmax(0,1fr)}}
 
-.lucky-draw{display:grid;gap:14px;margin:16px 0 4px;line-height:1.5;word-break:keep-all}
-.lucky-draw fieldset{display:grid;gap:5px;border:0;padding:0;margin:0;min-width:0}
+dialog:has(.lucky-draw),dialog:has(.lucky-draw)>nav{background:var(--site-skin)}
+.lucky-draw{display:grid;gap:14px;margin:16px 0 4px;font:13px/1.65 'Courier New','Nanum Gothic Coding','Malgun Gothic',monospace;word-break:keep-all}
+.lucky-draw fieldset{display:grid;gap:4px;border:0;padding:0;margin:0;min-width:0}
 .lucky-draw legend,.lucky-draw>label{font-weight:700}
 .lucky-draw legend{padding:0 0 6px}
-.lucky-draw .lucky-choice{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:5px;cursor:pointer}
-.lucky-draw .lucky-choice:has(input:checked){background:#e9e1fa;color:#372760}
-.lucky-draw input[type=radio]{width:auto;margin:0;accent-color:#674b94}
-.lucky-draw textarea{display:block;margin:6px 0 0;resize:vertical;min-height:84px}
-.lucky-draw button{justify-self:start;border-color:#513875;background:#513875;color:white;padding:7px 14px}
-.lucky-draw :focus-visible{outline:2px solid #674b94;outline-offset:3px}
-.lucky-draw [role=status]{margin:0}
-.lucky-draw [role=status]:not(:empty){padding:12px 14px;background:#e9e1fa;border-left:3px solid #674b94}
+.lucky-draw .lucky-choice{display:flex;align-items:center;gap:9px;padding:6px 9px;border:1px solid transparent;border-radius:3px;cursor:pointer}
+.lucky-draw .lucky-choice:has(input:checked){border-color:#537498}
+.lucky-draw input[type=radio]{width:auto;margin:0;accent-color:#345778}
+.lucky-draw textarea{display:block;margin:6px 0 0;resize:vertical;min-height:84px;background:var(--site-skin);border-color:#537498}
+.lucky-draw textarea::placeholder{color:#415675}
+.lucky-draw button{justify-self:start;border-color:#345778;background:var(--site-skin);color:#182b47;padding:6px 12px;font-weight:700}
+.lucky-draw :focus-visible{outline:2px solid #345778;outline-offset:3px}
+.lucky-draw [role=status]{margin:0;overflow-wrap:anywhere}
+.lucky-draw [role=status]:not(:empty){padding:8px 0 0;border-top:1px solid #537498}
 </style>
 <main><section id="motion"><h2>VFX CLOUD <span>(7)</span></h2></section>
 <aside>This site is a personal archive of VFX work, references, and the things I keep coming back to, a cloud for what I make and a shelf for what I love. It's meant for wandering, not scrolling past. No ads, no pop-ups, no newsletter asks. There's no order and no theme, just a space to drift through and find something by accident.</aside>
@@ -578,30 +581,41 @@ box.onclose=()=>{body.replaceChildren();box.removeAttribute('aria-label')}
 
 const luckyAdvice={
  fear:{
-  fallback:'해야 할 일의 첫 동작만 골라 5분 해보세요. 시작과 완료를 나누면 지금 감당할 수 있는 크기로 부담을 줄일 수 있어요.',
+  fallback:'막히는 지점을 한 줄로 적고, 그 부분만 실패해도 되돌릴 수 있는 방식으로 시험해 보세요. 예를 들어 메시지가 부담되면 보내기 전에 초안만 저장하고, 시작 자체가 막막하면 첫 문장만 적어두면 돼요.',
   matches:[
-   [/안전|위협|위험|강요|괴롭|폭력|사고|학대|폭행/,'지금은 그 일을 밀어붙이기보다 안전한 곳으로 이동하고 믿을 만한 사람에게 상황을 알려보세요. 실제 위험이 있을 수 있다면 혼자 버티는 것보다 안전을 확보하는 게 먼저예요.'],
-   [/실수|실패|완벽|망할|망칠|평가|발표|면접|시험|들킬/,'실수해도 괜찮은 방식으로 한 번만 작게 연습해 보세요. 초안이나 리허설은 결과를 걸지 않고도 어떤 부분이 막히는지 확인할 수 있어요.'],
-   [/거절|연락|고백|부탁|상사|팀장|전화|눈치|대화|친구|말을|메시지/,'상대에게 하고 싶은 말을 한 문장으로 먼저 적어보세요. 입 밖에 내기 전에 요점을 정리하면 상대의 반응과 내가 전할 말을 분리해서 생각하기 쉬워요.'],
-   [/마감|급하|시간|과제|제출|미뤄|할 일|너무 많|어디서부터/,'마감에 가장 중요한 부분을 골라 보낼 수 있는 최소 분량부터 만드세요. 남은 일을 한꺼번에 떠올리는 것보다 지금 끝낼 한 가지를 정하면 시작하기 쉬워요.']
+   [/신변|협박|위협받|폭행|폭력|위험(에|해|한 상황)|강요당/,'그 일을 혼자 해결하려 하지 말고 안전한 곳에서 믿을 만한 사람에게 지금 무슨 일이 있는지 알려주세요. 실제로 위협을 받고 있다면 일을 끝내는 것보다 그 상황에서 벗어나는 게 먼저예요.'],
+   [/마감.{0,12}(오늘|내일|지났|직전|얼마 안)|오늘.{0,12}(마감|제출)|내일.{0,12}(마감|제출)/,'지금 있는 것에서 평가에 꼭 필요한 한 부분을 먼저 완성하고, 꾸미거나 고치는 일은 마지막에 남겨두세요. 마감이 가까울수록 잘 다듬은 일부보다 실제로 제출할 수 있는 초안을 확보하는 게 중요해요.'],
+   [/발표|발제|프레젠|사람들 앞/,'발표 내용을 전부 외우기보다 첫 두 문장과 막혔을 때 돌아갈 문장 하나를 소리 내어 말해보세요. 첫 문장과 다시 시작할 문장이 있으면 중간에 한 번 버벅여도 다음 내용으로 넘어갈 수 있어요.'],
+   [/면접|인터뷰/,'최근에 문제를 해결한 사례 하나를 골라, 무슨 일이 있었고 내가 무엇을 했는지 1분 안에 말해보세요. 대답을 통째로 외우는 것보다 꺼내 쓸 수 있는 실제 사례가 있으면 예상 밖의 질문에도 대응하기 쉬워요.'],
+   [/전화|통화/,'메모에 전화 목적 한 줄과 꼭 확인할 질문 하나를 적고 전화하세요. 상대가 예상과 다르게 말해도 메모로 돌아가면 통화 목적을 놓치지 않아요.'],
+   [/사과|오해|다퉜|갈등|싸웠/,'첫 연락에는 내가 실제로 한 행동과 그 부분에서 미안했던 점만 짧게 적어보세요. 한 메시지에서 서로의 잘잘못과 관계의 결론까지 다루려 하면, 정작 전하고 싶었던 뜻이 흐려질 수 있어요.'],
+   [/거절|부탁|고백|눈치|연락|메시지|답장|문자|대화/,'긴 설명을 쓰기 전에 원하는 걸 한 문장으로 적고, 상대가 어렵다고 했을 때 받아들일 대안도 하나 정해두세요. 내가 할 요청과 상대가 정할 답을 나누면 연락 한 번에 모든 결과가 걸린 것처럼 느껴지는 부담이 덜해요.'],
+   [/완벽|실수|실패|망칠|망할|평가|비교/,'지금 바로 제출하거나 공개하지 않고, 첫 결과물을 복제본이나 임시 파일에서 작게 만들어보세요. 무엇을 망칠까 걱정되는지 실제로 보이게 하면서도 원본이나 최종 결과에 영향은 줄일 수 있어요.'],
+   [/어디서부터|막막|너무 많|미뤄|할 일|과제|제출/,'할 일을 다 적기 전에 지금 열어야 할 파일이나 보내야 할 연락처럼, 다음 행동을 막고 있는 것 하나만 찾아서 처리해 보세요. 첫 동작이 정해지면 같은 고민을 반복하는 시간을 덜 쓰게 돼요.']
   ]
  },
  exercise:{
-  fallback:'운동복만 입고 10분 산책을 해보세요. 끝까지 운동해야 한다는 부담이 줄고, 걸어본 뒤에 더 움직일지 결정할 수 있어요.',
+  fallback:'오늘 운동에 꼭 필요한 부분 하나만 골라 끝나는 기준을 미리 정해보세요. 헬스장에 간다면 워밍업과 평소 하던 종목 하나까지만 해도 되고, 거기서 더 할지는 도착한 뒤 정해도 돼요.',
   matches:[
-   [/다쳤|다친|부상|통증|아프|감기|열이|몸살|어지러|무릎이|발목이/,'오늘은 예정한 운동을 쉬고 몸 상태부터 살펴보세요. 아프거나 다친 상태라면 계획을 채우는 것보다 무리하지 않는 편이 나아요.'],
-   [/피곤|잠을 못|잠 못|수면|밤샜|야근|잠이|지쳤|기운 없/,'오늘은 강도를 낮춰 가볍게 걷거나 컨디션이 너무 떨어졌다면 쉬어도 괜찮아요. 처음 계획을 그대로 지키는 것보다 지금 몸 상태에 맞춰 조절하는 편이 부담을 줄여줘요.'],
-   [/시간|바빠|늦었|이동|헬스장 멀|비가|춥|덥|미세먼지|눈이 와/,'이동 시간을 덜 쓰도록 집에서 할 수 있는 가벼운 움직임 한 가지를 10분만 해보세요. 밖에 나가거나 긴 시간을 비워야 한다는 조건을 빼면 실행하기 쉬워요.'],
-   [/재미|지루|똑같|질렸|권태/,'오늘은 평소 루틴 대신 좋아하는 노래 세 곡을 들으며 움직여보세요. 익숙한 루틴이 지루할 때는 운동량을 늘리는 것보다 움직이는 방식을 바꾸는 편이 시작하기 쉬워요.']
+   [/다쳤|다친|부상|통증|아프|몸살|감기|어지러|열이 나/,'오늘은 예정한 운동을 쉬고 컨디션부터 확인하세요. 아프거나 다친 날은 출석을 채우려고 평소 루틴을 밀어붙일 이유가 없어요.'],
+   [/밤샜|잠을 못|잠도 못|잠 못|야근|피곤|지쳤|기운 없/,'평소 운동을 그대로 할지 말지 고민하기 전에, 피로가 심하면 오늘은 쉬고 다음 운동 시간만 잡아 두세요. 움직이고 싶은 정도라면 짧고 편하게 걸어보는 걸로 충분해요.'],
+   [/돈.{0,10}(아깝|날리)|예약|횟수권|수업료|피티|\bpt\b/i,'이미 예약했다면 변경 마감부터 확인하고, 너무 피곤하지 않다면 수업 시작 전에 오늘은 강도를 낮춰달라고 요청해 보세요. 이미 낸 돈과 오늘 몸에 맞는 운동 강도는 따로 결정할 수 있어요.'],
+   [/사람.{0,10}(많|보는|몰려)|붐비|시선|눈치|창피/,'덜 붐비는 한 시간대를 잡고, 도착해서 할 동작을 두 개만 미리 정하세요. 사람 많은 공간에서 처음부터 루틴을 결정해야 하는 부담을 줄일 수 있어요.'],
+   [/시간.{0,8}(없|부족|밖에|뿐)|바빠|바쁘|늦었|헬스장.{0,6}멀|이동 시간|비가 와|눈이 와|미세먼지/,'남은 시간에서 준비와 왕복 시간을 먼저 빼보세요. 운동할 시간이 거의 남지 않는다면 이동 일정을 밀어붙이기보다 집에서 익숙한 동작 한 가지를 하는 편이 현실적이에요.'],
+   [/재미|지루|똑같|질렸|권태|매일 같은/,'원래 루틴에서 제일 덜 싫은 종목 하나만 남기고, 나머지 시간은 새로운 코스나 해보고 싶던 운동으로 바꿔보세요. 문제가 강도보다 반복에 있다면, 같은 종목을 더 오래 버티는 것보다 바꿔보는 편이 내게 맞는 루틴을 찾기 쉬워요.'],
+   [/추워|춥|침대|이불|준비.{0,8}귀찮|씻기|옷.{0,5}귀찮/,'오늘 계획을 정하기 전에 입을 옷과 챙길 물건을 한곳에 두고, 그다음엔 신발만 신어보세요. 운동 자체보다 준비가 걸림돌이라면 시작 전에 해야 할 결정을 줄이는 게 더 효과적이에요.']
   ]
  },
  hungry:{
-  fallback:'배고픔이 느껴지면 먹기 편한 간식이나 작은 식사를 챙겨보세요. 간단히 먹고 나면 지금 더 필요한 게 있는지 차분하게 살필 수 있어요.',
+  fallback:'마지막으로 뭘 먹었는지 떠올리고, 지금 밥이나 토스트처럼 평범한 음식도 당기는지 살펴보세요. 그렇다면 구할 수 있는 걸 조금 챙기고, 특정 음식만 계속 생각난다면 그걸 적당히 덜어 먹는 편이 여러 간식을 돌아가며 집어 먹는 것보다 만족스러울 수 있어요.',
   matches:[
-   [/끼니|굶|못 먹|안 먹|공복|아침부터|점심부터|저녁을 거르/,'끼니를 거른 상황이라면 간식을 고르며 버티기보다 지금 챙길 수 있는 간단한 식사를 해보세요. 한 끼를 못 먹은 뒤라면 배가 고픈 게 자연스러워요.'],
-   [/심심|스트레스|입이|습관|불안|울적|짜증/,'잠깐 멈추고 몸이 배고픈지, 기분 전환이 필요한지 살펴보세요. 배가 고프면 편한 간식을 먹고, 기분 전환이 필요하다면 잠시 자리에서 일어나 바람을 쐬는 등 지금 필요한 쪽을 고르면 돼요.'],
-   [/방금|먹은 지|먹었는데|먹고 또|먹자마자|식사 직후/,'방금 먹었더라도 배고픔이 계속되면 지금 먹기 편한 걸 조금 더 챙겨도 괜찮아요. 직전에 먹은 양이나 오늘 활동량이 평소와 달랐다면 식후 느낌도 달라질 수 있어요.'],
-   [/새벽|한밤|자기 전|밤늦|야식|저녁 늦/,'밤에 배가 고프다면 지금 먹기 편하고 준비가 간단한 걸 조금 챙겨보세요. 시각만 보고 참기보다 실제로 느끼는 배고픔을 기준으로 선택해도 괜찮아요.']
+   [/끼니.{0,8}(거르|못|안 먹)|굶|못 먹|안 먹었|공복|아침부터|점심부터/,'끼니를 거른 상황이라면 간식으로 계속 버티기보다 바로 구할 수 있는 한 끼부터 챙겨보세요. 집에 밥과 계란이 있으면 함께 먹고, 밖이라면 평소 부담 없이 먹는 식사를 고르는 정도면 충분해요.'],
+   [/간식만|빵만|과자만|커피만|커피 한 잔|라떼만|조금밖에|점심.{0,6}적게/,'방금 뭔가 먹었어도 커피나 간식이 식사의 대부분이었다면, 남은 배고픔을 채울 간단한 식사를 골라보세요. 예를 들어 빵만 먹었다면 집에 있는 요거트나 계란을 곁들이는 식으로, 지금 가능한 걸 더하면 돼요.'],
+   [/다이어트|감량|살찔|살이 찔|칼로리|먹으면 안/,'배가 고프면 먹어도 되는지를 따지기보다 지금 만족할 만한 음식 하나를 접시에 담아 앉아서 먹어보세요. 직전 식사가 부족했던 날에는 다음에 빼거나 보상할 계획 없이, 지금 필요한 양을 살피는 것만으로도 충분해요.'],
+   [/특정|초콜릿|매운|단 게|단거|달달|짭짤|입이 심심/,'딱 한 가지가 계속 생각난다면 손에 닿는 간식을 차례로 먹기보다 원하는 걸 조금 덜어서 맛을 느끼며 먹어보세요. 배도 고프다면 먼저 식사나 간식으로 허기를 채우고, 그다음에도 당기는지 살펴도 돼요.'],
+   [/심심|스트레스|습관|불안|울적|짜증/,'무엇을 먹으면 든든할지 먼저 떠올려보세요. 평범한 식사도 당긴다면 먹고, 먹는 것보다 신경 쓰인 일이 더 선명하다면 그 일에서 잠깐 떨어졌다가 다시 확인해도 괜찮아요.'],
+   [/방금|먹은 지|먹었는데|먹고 또|먹자마자|식사 직후/,'방금 먹었더라도 평소보다 양이 적었거나 많이 움직인 날이라면, 남은 식사나 준비가 쉬운 간식을 조금 더 챙겨보세요. 충분히 먹은 것 같은데 특정 맛만 생각난다면 그 맛이 당기는 건지, 어떤 음식이든 먹고 싶은 건지 구분해보면 다음 선택이 쉬워요.'],
+   [/새벽|한밤|자기 전|밤늦|야식|저녁 늦/,'곧 잘 예정이라면 배달 메뉴를 고르느라 시간을 보내기보다 집에 있는 토스트나 요거트처럼 금방 챙길 수 있는 걸 골라보세요. 실제로 허기가 있다면 시간 때문에 마냥 참기보다 간단히 해결하고 자는 편이 현실적이에요.']
   ]
  }
 }
