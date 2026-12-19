@@ -213,6 +213,7 @@ dialog:has(.techniques){width:min(1320px,96vw);max-height:92svh}
 .techniques nav button[aria-selected=true],.techniques nav button:focus-visible{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;outline:0}
 .technique-grid:not([hidden]){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
 .technique-slot{aspect-ratio:16/9;background-color:#e7edf3;background-image:conic-gradient(#dbe4ed 25%,transparent 0 50%,#dbe4ed 0 75%,transparent 0);background-size:24px 24px}
+.technique-video{display:block;width:100%;object-fit:contain}
 @media(max-width:900px){.technique-grid:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.technique-grid:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
@@ -231,7 +232,7 @@ dialog:has(.techniques){width:min(1320px,96vw);max-height:92svh}
     <button type="button" role="tab" id="tab-matchmove" aria-controls="technique-matchmove" aria-selected="false" tabindex="-1">Matchmove</button>
   </nav>
   <div class="technique-grid" role="tabpanel" id="technique-roto" aria-labelledby="tab-roto">
-    <div class="technique-slot" aria-hidden="true"></div>
+    <video class="technique-slot technique-video" src="roto-1.mp4" aria-label="Roto 1" controls playsinline preload="metadata"></video>
     <div class="technique-slot" aria-hidden="true"></div>
     <div class="technique-slot" aria-hidden="true"></div>
     <div class="technique-slot" aria-hidden="true"></div>
@@ -1208,7 +1209,9 @@ function showTechnics() {
      const selected = i === index
      tab.setAttribute('aria-selected', selected)
      tab.tabIndex = selected ? 0 : -1
-     document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected
+     const panel = document.getElementById(tab.getAttribute('aria-controls'))
+     panel.hidden = !selected
+     if (!selected) panel.querySelectorAll('video').forEach(video => video.pause())
    })
    if (focus) techniqueTabs[index].focus()
  }
