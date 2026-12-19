@@ -211,11 +211,11 @@ dialog:has(.techniques){width:min(1320px,96vw);max-height:92svh}
 .techniques nav{position:static;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:2px clamp(14px,2.2vw,32px);padding:8px 12px;margin:0;background:#edf4fb;border:0}
 .techniques nav button{display:block;width:auto;min-height:36px;padding:2px 0;text-align:left;border:0;font-weight:800;font-size:14px}
 .techniques nav button[aria-selected=true],.techniques nav button:focus-visible{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;outline:0}
-.technique-grid:not([hidden]){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
-.technique-slot{aspect-ratio:16/9;background-color:#e7edf3;background-image:conic-gradient(#dbe4ed 25%,transparent 0 50%,#dbe4ed 0 75%,transparent 0);background-size:24px 24px}
+.technique-grid:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+.technique-slot{width:100%;height:auto;min-width:0;aspect-ratio:4/5;background-color:#e7edf3;background-image:conic-gradient(#dbe4ed 25%,transparent 0 50%,#dbe4ed 0 75%,transparent 0);background-size:24px 24px}
 .technique-video{display:block;width:100%;object-fit:contain}
-@media(max-width:900px){.technique-grid:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:560px){.technique-grid:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.technique-grid:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.technique-grid:not([hidden]){grid-template-columns:minmax(0,1fr)}}
 </style>
 <main><section id="motion"><h2>VFX CLOUD <span>(7)</span></h2></section>
 <aside>This site is a personal archive of VFX work, references, and the things I keep coming back to, a cloud for what I make and a shelf for what I love. It's meant for wandering, not scrolling past. No ads, no pop-ups, no newsletter asks. There's no order and no theme, just a space to drift through and find something by accident.</aside>
@@ -227,13 +227,12 @@ dialog:has(.techniques){width:min(1320px,96vw);max-height:92svh}
   <nav role="tablist" aria-label="VFX techniques">
     <button type="button" role="tab" id="tab-roto" aria-controls="technique-roto" aria-selected="true" tabindex="0">Roto</button>
     <button type="button" role="tab" id="tab-cleanup" aria-controls="technique-cleanup" aria-selected="false" tabindex="-1">Cleanup</button>
-    <button type="button" role="tab" id="tab-multipass" aria-controls="technique-multipass" aria-selected="false" tabindex="-1">Multipass compositing</button>
-    <button type="button" role="tab" id="tab-light-wrap" aria-controls="technique-light-wrap" aria-selected="false" tabindex="-1">Light wrap compositing</button>
+    <button type="button" role="tab" id="tab-light-wrap" aria-controls="technique-light-wrap" aria-selected="false" tabindex="-1">Light wrap</button>
     <button type="button" role="tab" id="tab-matchmove" aria-controls="technique-matchmove" aria-selected="false" tabindex="-1">Matchmove</button>
   </nav>
   <div class="technique-grid" role="tabpanel" id="technique-roto" aria-labelledby="tab-roto">
-    <video class="technique-slot technique-video" src="roto-1.mp4" aria-label="Roto 1" controls playsinline preload="metadata"></video>
-    <div class="technique-slot" aria-hidden="true"></div>
+    <video class="technique-slot technique-video" src="roto-1-no-word.mp4" aria-label="Roto 1" controls playsinline preload="metadata"></video>
+    <video class="technique-slot technique-video" src="roto-2-breakdown.mp4" aria-label="Roto 2 Breakdown" controls playsinline preload="metadata"></video>
     <div class="technique-slot" aria-hidden="true"></div>
     <div class="technique-slot" aria-hidden="true"></div>
     <div class="technique-slot" aria-hidden="true"></div>
@@ -254,28 +253,6 @@ dialog:has(.techniques){width:min(1320px,96vw);max-height:92svh}
     <div class="technique-slot" aria-hidden="true"></div>
   </div>
   <div class="technique-grid" role="tabpanel" id="technique-cleanup" aria-labelledby="tab-cleanup" hidden>
-    <div class="technique-slot" aria-hidden="true"></div>
-    <div class="technique-slot" aria-hidden="true"></div>
-    <div class="technique-slot" aria-hidden="true"></div>
-    <div class="technique-slot" aria-hidden="true"></div>
-    <div class="technique-slot" aria-hidden="true"></div>
-    <div class="technique-slot" aria-hidden="true"></div>
-    <div class="technique-slot" aria-hidden="true"></div>
-    <div class="technique-slot" aria-hidden="true"></div>
-    <div class="technique-slot" aria-hidden="true"></div>
-    <div class="technique-slot" aria-hidden="true"></div>
-    <div class="technique-slot" aria-hidden="true"></div>
-    <div class="technique-slot" aria-hidden="true"></div>
-    <div class="technique-slot" aria-hidden="true"></div>
-    <div class="technique-slot" aria-hidden="true"></div>
-    <div class="technique-slot" aria-hidden="true"></div>
-    <div class="technique-slot" aria-hidden="true"></div>
-    <div class="technique-slot" aria-hidden="true"></div>
-    <div class="technique-slot" aria-hidden="true"></div>
-    <div class="technique-slot" aria-hidden="true"></div>
-    <div class="technique-slot" aria-hidden="true"></div>
-  </div>
-  <div class="technique-grid" role="tabpanel" id="technique-multipass" aria-labelledby="tab-multipass" hidden>
     <div class="technique-slot" aria-hidden="true"></div>
     <div class="technique-slot" aria-hidden="true"></div>
     <div class="technique-slot" aria-hidden="true"></div>
