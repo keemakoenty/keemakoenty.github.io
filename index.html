@@ -367,9 +367,9 @@ dialog:has(.camcorder-gallery){width:min(890px,94vw)}
     <button type="button" role="tab" id="tab-matchmove" aria-controls="technique-matchmove" aria-selected="false" tabindex="-1">Matchmove</button>
   </nav>
   <div class="technique-grid" role="tabpanel" id="technique-roto" aria-labelledby="tab-roto">
-    <video class="technique-slot technique-video" src="roto-1-no-word.mp4" aria-label="Roto 1" controls playsinline preload="metadata"></video>
-    <video class="technique-slot technique-video" src="roto-2-breakdown.mp4" aria-label="Roto 2 Breakdown" controls playsinline preload="metadata"></video>
-    <video class="technique-slot technique-video" src="roto-3-hair-correction.mp4" aria-label="Roto 3 - Hair Correction" controls playsinline preload="metadata"></video>
+    <video autoplay loop muted playsinline class="technique-slot technique-video" src="roto-1-no-word.mp4" aria-label="Roto 1" preload="metadata"></video>
+    <video autoplay loop muted playsinline class="technique-slot technique-video" src="roto-2-breakdown.mp4" aria-label="Roto 2 Breakdown" preload="metadata"></video>
+    <video autoplay loop muted playsinline class="technique-slot technique-video" src="roto-3-hair-correction.mp4" aria-label="Roto 3 - Hair Correction" preload="metadata"></video>
     <div class="technique-slot" aria-hidden="true"></div>
     <div class="technique-slot" aria-hidden="true"></div>
     <div class="technique-slot" aria-hidden="true"></div>
@@ -479,7 +479,7 @@ dialog:has(.camcorder-gallery){width:min(890px,94vw)}
         <p>서킷레이싱장 관중석 위에 불꽃 합성했지만 코덱스에서는 불꽃의 움직임이 중앙에서 360도로 퍼지는 모션이 아니라, 불꽃이미지를 하나씩 잘라서 이미지가 나타나게 하는 모션으로 구현해버림.</p>
         <figure class="vfx-still">
           <figcaption>실패 테스트</figcaption>
-          <video class="vfx-video" src="Stadium-Fireworks-Reference.mp4" controls playsinline preload="metadata" aria-label="서킷 레이싱장 불꽃 합성 실패 테스트"></video>
+          <video autoplay loop muted playsinline class="vfx-video" src="Stadium-Fireworks-Reference.mp4" preload="metadata" aria-label="서킷 레이싱장 불꽃 합성 실패 테스트"></video>
         </figure>
       </div></li>
     </ol>
@@ -641,13 +641,27 @@ const collageImages = {
 }
 function photo(id){const im=new Image();im.src=collageImages[id]||pics[id];im.alt='';return im}
 function btn(label,fn){const b=el('button');b.textContent=label;b.onclick=fn;return b}
+function createLoopingVideo(){
+ const video=el('video')
+ video.autoplay=true
+ video.loop=true
+ video.defaultMuted=true
+ video.muted=true
+ video.playsInline=true
+ return video
+}
 function openPage(title,html){
+ body.querySelectorAll('video').forEach(video=>video.pause())
  $('#heading').textContent=title;body.innerHTML=html
  box.setAttribute('aria-label',title||'Photos')
  if(!box.open)box.showModal()
  box.scrollTop=0
 }
-box.onclose=()=>{body.replaceChildren();box.removeAttribute('aria-label')}
+box.onclose=()=>{
+ body.querySelectorAll('video').forEach(video=>video.pause())
+ body.replaceChildren()
+ box.removeAttribute('aria-label')
+}
 
 const luckyAdvice={
  fear:{
@@ -767,7 +781,7 @@ function showDeskmates(){
  openPage('Pokémon deskmates',`
  <div class="mates">
  <div class="pair">
- <div><div class="frame"><video src="deskmates-trio.mp4" aria-label="꼬부기의 산책, 피카츄의 달리기, 이브이의 점프와 비행" controls muted loop playsinline preload="metadata"></video></div>
+ <div><div class="frame"><video autoplay loop muted playsinline src="deskmates-trio.mp4" aria-label="꼬부기의 산책, 피카츄의 달리기, 이브이의 점프와 비행" preload="metadata"></video></div>
  <h3>Desk companions</h3>
  <p>꼬부기는 팔을 흔들며 걷고, 피카츄는 귀를 펄럭이며 달린다. 이브이는 다섯 번 뛰고 날아오른다. 화면 위에서 한 마리씩 끌어 옮기거나 눌러서 점프시킬 수 있다.</p></div>
  <div><div class="frame"><img src="deskmates-tools.png" alt="몬스터볼에서 여는 포켓 툴박스 아이콘 여섯 개"></div>
@@ -777,7 +791,7 @@ function showDeskmates(){
  <div class="details-grid">
  <section class="toolbox-demo" aria-labelledby="toolbox-demo-title">
  <h3 id="toolbox-demo-title">Six tools in the Poké Ball</h3>
- <video src="deskmates-toolbox.mp4" poster="deskmates-toolbox.png" aria-label="열린 기능 화면 여섯 개가 하단에 차례로 펼쳐지는 영상" controls muted playsinline preload="none"></video>
+ <video autoplay loop muted playsinline src="deskmates-toolbox.mp4" poster="deskmates-toolbox.png" aria-label="열린 기능 화면 여섯 개가 하단에 차례로 펼쳐지는 영상" preload="none"></video>
  <p><a href="deskmates-toolbox.png" target="_blank" rel="noopener">캡처 전체 크기로 보기 ↗</a></p>
  </section>
  <section class="task-preview" aria-labelledby="task-preview-title">
@@ -806,7 +820,7 @@ function showPd(){
  <a href="august23.pd" download>↓ august23.pd</a>
  <b>Mokdong earth</b>
  <p>한 해에 한 장씩, 사진 26장을 회전하는 지구본과 함께 애프터 이펙트에서 26초로 합성했다.</p>
- <video controls playsinline preload="metadata" src="mokdong-earth.mp4"></video>
+ <video autoplay loop muted playsinline preload="metadata" src="mokdong-earth.mp4"></video>
  <small>OSC · /archive · UDP 9000 · 패치 실행 시 별도 데이터 송신 필요</small>
  </div>`)
 }
@@ -1475,9 +1489,7 @@ function showWork(k){
    const videoFile=work.key==='ss'&&shootingStarVideos[stageNumber(index)]
    if(videoFile){
     if(!stillVideo){
-     stillVideo=el('video')
-     stillVideo.controls=true
-     stillVideo.playsInline=true
+     stillVideo=createLoopingVideo()
     }
     const src=''+videoFile
     if(stillVideo.getAttribute('src')!==src)stillVideo.src=src
@@ -1507,7 +1519,7 @@ function showWork(k){
  }
  function display(name){
   for(const button of tabs.children)button.setAttribute('aria-pressed',button.textContent===name)
-  screen.querySelector('.vfx-still video')?.pause()
+  screen.querySelector('video')?.pause()
   screen.replaceChildren()
   box.scrollTop=0
   if(name==='Still'){if(work.stills.length)showStills();return}
@@ -1516,10 +1528,8 @@ function showWork(k){
    return
   }
   if(!work.key)return
-  const video=el('video')
+  const video=createLoopingVideo()
   video.className='vfx-video'
-  video.controls=true
-  video.playsInline=true
   video.preload='metadata'
   video.setAttribute('aria-label',project.title+' '+name)
   const isFinal=name==='Final'
@@ -1548,7 +1558,10 @@ function showTechnics() {
    compFilters.forEach(option => option.setAttribute('aria-pressed', selected && option === filter))
    compWork.forEach(item => {
      item.hidden = Boolean(category) && !item.dataset.compCategory.split(/\s+/).includes(category)
-     if (item.hidden) item.querySelectorAll('video').forEach(video => video.pause())
+     item.querySelectorAll('video').forEach(video => {
+       if (item.hidden) video.pause()
+       else video.play().catch(() => {})
+     })
    })
  }))
  const techniqueTabs = [...body.querySelectorAll('#vfx-techniques [role="tab"]')]
@@ -1559,7 +1572,10 @@ function showTechnics() {
      tab.tabIndex = selected ? 0 : -1
      const panel = document.getElementById(tab.getAttribute('aria-controls'))
      panel.hidden = !selected
-     if (!selected) panel.querySelectorAll('video').forEach(video => video.pause())
+     panel.querySelectorAll('video').forEach(video => {
+       if (selected&&!video.closest('[hidden]')) video.play().catch(() => {})
+       else video.pause()
+     })
    })
    if (focus) techniqueTabs[index].focus()
  }
