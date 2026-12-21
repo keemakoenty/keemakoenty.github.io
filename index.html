@@ -235,7 +235,7 @@ dialog:has(.mates){width:min(960px,95vw);max-height:92svh}
 .vfx-still{margin:0}
 .vfx-still img{display:block;width:100%;max-height:60svh;object-fit:contain}
 .vfx-still figcaption{padding:10px 0 6px;line-height:1.5}
-.vfx-still figcaption p{margin:4px 0}
+.vfx-still figcaption p{margin:4px 0;white-space:pre-line}
 .vfx-still-controls{display:flex;align-items:center;gap:10px;justify-content:space-between}
 .vfx-still-strip{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 4px}
 .vfx-still-strip button{flex:0 0 43px;padding:4px;text-align:center}
@@ -1390,52 +1390,52 @@ const VFX_WORKS=[
   "key": "ss",
   "journal": "shooting-star",
   "stills": [
-   [
-    1,
-    "디스토피아 도시 플레이트",
-    "하늘을 교체하기 전의 원본 도시 이미지."
-   ],
-   [
-    2,
-    "오로라 하늘 교체",
-    "오로라와 도시 상·하단 배경을 포토샵에서 합성한 단계."
-   ],
-   [
-    3,
-    "인물 배치",
-    "옥상에 인물을 배치하고 화면의 크기와 방향을 맞춘 단계."
-   ],
-   [
-    4,
-    "접지 그림자와 경계 보정",
-    "옥상과 인물 사이의 그림자와 경계를 조정한 스틸."
-   ],
-   [
-    5,
-    "배경 확장과 카메라 무빙",
-    "4초 동안 이동할 수 있도록 하늘을 확장한 카메라 테스트."
-   ],
-   [
-    6,
-    "인물 매트",
-    "인물 실루엣을 분리한 흑백 매트. 검정은 투명 영역이다."
-   ],
-   [
-    7,
-    "인물과 옥상 매치무브",
-    "인물이 옥상 움직임을 따라가도록 레이어를 맞춘 합성 컷."
-   ],
-   [
-    8,
-    "오로라 모션과 대기 효과",
-    "커튼처럼 움직이는 오로라에 헤이즈와 빛 입자를 더한 컷."
-   ],
-   [
-    9,
-    "최종 합성",
-    "하늘, 도시, 옥상, 인물의 빛을 한 장면으로 맞춘 최종 영상의 스틸."
-   ]
-  ]
+ [
+  1,
+  "디스토피아 배경 하단 이미지",
+  "미드저니에서 생성 후 브루탈리즘 건물 추가"
+ ],
+ [
+  2,
+  "오로라 배경 하늘 이미지",
+  "미드저니에서 생성 후 디스토피아와 합성 (PS X Claude)"
+ ],
+ [
+  4,
+  "BG CC",
+  ""
+ ],
+ [
+  10,
+  "인물 생성",
+  "인물 생성 후 건물 모서리에 위치시키고, 레퍼런스 인물 몸 방향의 좌우대칭으로 자세 변형\n인물의 접지 그림자와 인물-배경 간 경계 보정 시도 (PS X Claude)"
+ ],
+ [
+  5,
+  "BG Expansion VFX",
+  "레퍼런스 카메라 무빙 파악 후 하늘 배경 확장: 카메라 무빙 정보로 추론해서 배경 확장한 96F EXR 생성\n(ref: NCT DREAM - Rains In Heaven 03:29–03:33)"
+ ],
+ [
+  6,
+  "Matte",
+  "카메라 무빙에 따라 인물 자세, 몸 방향 변형을 달리한 플레이트 생성 후 로토 작업\n클로드로 로토 따기를 시도했는데, 원래 긴 웨이브 머리였던 인물이 작업이 누적되다 보니 인물과 배경 간 노이즈가 심해지고, 게다가 초점 거리도 멀다 보니 머리카락이 분명하게 보이지 않아 퀄리티가 매우 저조함ㅜㅜㅠ 덕분에 원본 플레이트 퀄리티의 중요성을 알게 된 계기였음"
+ ],
+ [
+  7,
+  "Matchmove",
+  "인물과 옥상 모서리의 매치무브 점검"
+ ],
+ [
+  8,
+  "Aurora AI VFX, Atmosphere FX",
+  "프레임 지속 시간을 고려해 커튼처럼 좌우로 부드럽고 우아하게 움직이도록 / 헤이즈와 파티클 합성 (AE X Claude)"
+ ],
+ [
+  9,
+  "Final Comp",
+  ""
+ ]
+]
  }
 ]
 VFX_WORKS.push({journal:'firework',stills:[]})
