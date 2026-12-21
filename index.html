@@ -245,7 +245,7 @@ dialog:has(.techniques){width:min(1320px,96vw);max-height:92svh}
 .techniques nav{position:static;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:2px clamp(14px,2.2vw,32px);padding:8px 12px;margin:0;background:#edf4fb;border:0}
 .techniques nav button{display:block;width:auto;min-height:36px;padding:2px 0;text-align:left;border:0;font-weight:800;font-size:14px}
 .techniques nav button[aria-selected=true],.techniques nav button:focus-visible{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;outline:0}
-.comp-filters{display:flex;align-items:center;gap:14px;overflow-x:auto;padding:0 12px 6px;scroll-padding-inline:12px}
+.comp-filters{display:flex;align-items:center;gap:18px;overflow-x:auto;padding:0 12px 6px;scroll-padding-inline:12px}
 .comp-filters button{flex:none;width:auto;min-height:30px;padding:2px 0;border:0;white-space:nowrap;font-size:12px;font-weight:400}
 .comp-filters button[aria-pressed="true"]{font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .comp-filters button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
@@ -411,7 +411,6 @@ dialog:has(.camcorder-gallery){width:min(890px,94vw)}
   </div>
   <div id="technique-light-wrap" role="tabpanel" aria-labelledby="tab-light-wrap" hidden>
     <div class="comp-filters" role="group" aria-label="Comp categories">
-      <button type="button" data-comp-filter="all" aria-pressed="true" aria-controls="comp-grid">All Comp</button>
       <button type="button" data-comp-filter="simulation" aria-pressed="false" aria-controls="comp-grid">Simulation</button>
       <button type="button" data-comp-filter="particles" aria-pressed="false" aria-controls="comp-grid">Particles</button>
       <button type="button" data-comp-filter="light-lens" aria-pressed="false" aria-controls="comp-grid">Light &amp; Lens</button>
@@ -1518,10 +1517,11 @@ function showTechnics() {
  const compFilters = [...body.querySelectorAll('[data-comp-filter]')]
  const compWork = [...compGrid.querySelectorAll('[data-comp-category]')]
  compFilters.forEach(filter => filter.addEventListener('click', () => {
-   const category = filter.dataset.compFilter
-   compFilters.forEach(option => option.setAttribute('aria-pressed', option === filter))
+   const selected = filter.getAttribute('aria-pressed') !== 'true'
+   const category = selected ? filter.dataset.compFilter : ''
+   compFilters.forEach(option => option.setAttribute('aria-pressed', selected && option === filter))
    compWork.forEach(item => {
-     item.hidden = category !== 'all' && !item.dataset.compCategory.split(/\s+/).includes(category)
+     item.hidden = Boolean(category) && !item.dataset.compCategory.split(/\s+/).includes(category)
      if (item.hidden) item.querySelectorAll('video').forEach(video => video.pause())
    })
  }))
