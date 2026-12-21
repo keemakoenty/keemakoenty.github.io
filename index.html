@@ -1452,7 +1452,12 @@ function showWork(k){
  function showStills(){
   screen.innerHTML='<figure class="vfx-still"><img><figcaption aria-live="polite"><b></b><p></p></figcaption></figure><div class="vfx-still-controls"></div><div class="vfx-still-strip" aria-label="작업 단계"></div>'
   const photo=screen.querySelector('img')
-  let matte
+  let stillVideo
+  const shootingStarVideos={
+   6:'shooting-star-still-matte.mp4',
+   9:'shooting-star-still-aurora.mp4',
+   10:'shooting-star-final-4k.mp4'
+  }
   const title=screen.querySelector('figcaption b')
   const description=screen.querySelector('figcaption p')
   const controls=screen.querySelector('.vfx-still-controls')
@@ -1467,17 +1472,19 @@ function showWork(k){
   function select(nextIndex){
    index=nextIndex
    const [number,label,detail]=work.stills[index]
-   if(work.key==='ss'&&number===6){
-    if(!matte){
-     matte=el('video')
-     matte.controls=true
-     matte.playsInline=true
-     matte.setAttribute('aria-label',project.title+' · '+label)
-     matte.src='shooting-star-still-matte.mp4'
+   const videoFile=work.key==='ss'&&shootingStarVideos[stageNumber(index)]
+   if(videoFile){
+    if(!stillVideo){
+     stillVideo=el('video')
+     stillVideo.controls=true
+     stillVideo.playsInline=true
     }
-    if(photo.isConnected)photo.replaceWith(matte)
+    const src=''+videoFile
+    if(stillVideo.getAttribute('src')!==src)stillVideo.src=src
+    stillVideo.setAttribute('aria-label',project.title+' · '+label)
+    if(photo.isConnected)photo.replaceWith(stillVideo)
    }else{
-    if(matte?.isConnected){matte.pause();matte.replaceWith(photo)}
+    if(stillVideo?.isConnected){stillVideo.pause();stillVideo.replaceWith(photo)}
     photo.src=''+work.key+'-'+String(number).padStart(2,'0')+'.jpg'
    }
    photo.alt=project.title+' · '+label
