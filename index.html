@@ -174,6 +174,10 @@ dialog:has(.foodstrip) nav{border:none;position:static;float:right;padding:0;mar
 @media(max-width:420px){.worktabs{display:grid;grid-template-columns:auto auto auto auto}.worktabs button{padding-inline:1px}}
 
 .planet-meta{margin:12px 0 4px;font:13px/1.5 'Courier New',monospace}
+.dream-planet-about{max-width:40rem;margin:clamp(24px,5vw,48px) auto;padding:0 clamp(8px,3vw,24px);text-align:center;line-height:1.85;word-break:keep-all;overflow-wrap:anywhere}
+.dream-planet-about h2{display:block;border:0;padding:0;margin:0 0 24px;font-size:clamp(22px,4vw,30px);font-weight:700}
+.dream-planet-about p{margin:0 0 1.1em}
+.dream-planet-about p:last-child{margin-bottom:0}
 .planet-log{max-width:680px;margin:16px auto 24px;line-height:1.6}
 .planet-log h2{margin:0 0 12px;font-size:20px;border-bottom:0}
 .planet-log ol{margin:0;padding:0;list-style:none}
@@ -507,6 +511,18 @@ dialog:has(.camcorder-gallery){width:min(890px,94vw)}
       </div></li>
     </ol>
   </div>
+</template>
+<template id="dream-planet-about">
+  <section class="dream-planet-about" lang="ko" aria-labelledby="dream-planet-about-title">
+    <h2 id="dream-planet-about-title" lang="en">Dream Planet</h2>
+    <p>Dream Planet은 서울 위에 떠 있는 작은 행성이다. 내가 좋아하는 것들과 마음이 머물렀던 장소들, 행복했던 기억이 한데 응축되어 만들어진 곳이다. 겉모습은 미래의 서울이지만, 그 속은 전부 나로 채워져 있다. 그래서 이 행성은 곧 나의 정체성이기도 하다. 이곳에서는 지나간 행복을 다시 겪어 볼 수도 있고, 아직 오지 않은 미래를 미리 살아 볼 수도 있다.</p>
+    <p>행성은 꿈속에서만 열린다. 알람이 울리면 홀로그램 안내원이 나타나 여행의 시작을 알린다. 모든 것은 한 장의 지도에서 출발한다. 좋아하는 장소를 지도에 그려 넣으면 그곳이 행성 위에 생겨난다. 그래서 서울숲도, 성수도, 옥수동과 한강과 남산도 실제 서울의 자리 그대로 있다. 다만 그 위에 상상이 덧입혀져 있을 뿐이다.</p>
+    <p>이곳의 서울은 현실의 서울과 반대로 움직인다. 늘 복잡하고 바쁘고 빨리빨리였던 도시가 여기서는 그 피로를 하나씩 풀어 준다. 꽉 막힌 도로 대신 하늘과 물속을 가로지르는 길이 열리고, 공원의 나무는 기다리기만 하면 열매를 떨어뜨려 준다. 동네마다 계절도 다르게 흐른다.</p>
+    <p>여행의 동반자는 늘 곁에 있던 휴대폰이다. 이 행성에서 휴대폰은 투명한 곰돌이로 변해, 그때그때 타고 싶은 이동수단으로 모습을 바꾼다. 태양빛으로 움직이고 공중의 충전소에서 힘을 얻는다. 곰돌이의 발끝에서 빛이 나오면 포탈이 열리고, 눈을 깜빡이는 사이 다음 장소에 닿는다. 어느 공간에 들어서든 그곳의 시간은 멈춘 듯 비어 있어서, 짧은 시간 안에 서울 곳곳을 전부 다녀올 수 있다.</p>
+    <p>이곳에는 시공간도 물리법칙도 없다. 하늘을 날고, 물속에서 숨 쉬고, 오이가 수박이 되어도 이상하지 않다. 당연한 이별도 없어서, 현실에서 떠나보낸 것들도 이곳에서는 그대로 남아 있다. 행성의 모든 것은 내가 좋아하는 것들로 지어져 있다.</p>
+    <p>하지만 반짝이는 기억만 있는 것은 아니다. 숨기고 싶었던 모습, 별로였던 순간의 나도 이 행성 어딘가에 함께 있다. 그것까지 받아들이는 것이 이 여행의 진짜 목적이다.</p>
+    <p>단 하나 지켜야 할 규칙은 오래 머물 수 없다는 것이다. 시간이 다 되면 돌고래가 "집에 가야 해!"라고 알려 준다. 돌아오는 길은 혼자다. 누구의 도움도 없이 스스로 빛 속으로 떠올라야 한다. 그리고 멀리서 뒤돌아보는 순간, 지금까지 다녀온 모든 곳이 하나의 행성이었다는 걸 알게 된다.</p>
+  </section>
 </template>
 <template id="dream-journal">
   <div class="planet-log" lang="ko">
@@ -1534,6 +1550,7 @@ function showWork(k){
   })
   select(0)
  }
+ const firstTab=['dream','acro','energy-flower','star-tree'].includes(work.journal)?'About':'Final'
  function display(name){
   for(const button of tabs.children)button.setAttribute('aria-pressed',button.textContent===name)
   screen.querySelector('video')?.pause()
@@ -1549,7 +1566,7 @@ function showWork(k){
   video.className='vfx-video'
   video.preload='metadata'
   video.setAttribute('aria-label',project.title+' '+name)
-  const isFinal=name==='Final'
+  const isFinal=name===firstTab
   if(work.key==='ef'||(work.key==='ss'&&!isFinal))video.classList.add('is-portrait')
   if(work.key==='dh'&&!isFinal)video.classList.add('is-three-by-four')
   const revisedFiles={
@@ -1559,9 +1576,12 @@ function showWork(k){
   }
   video.src=''+(revisedFiles[work.key]||work.key+(isFinal?'-f.mp4':'-b.mp4'))
   screen.append(video)
+  if(isFinal&&work.journal==='dream'){
+   screen.append(document.getElementById('dream-planet-about').content.cloneNode(true))
+  }
  }
- for(const name of ['Final','Breakdown','Still','Behind'])tabs.append(btn(name,()=>display(name)))
- display('Final')
+ for(const name of [firstTab,'Breakdown','Still','Behind'])tabs.append(btn(name,()=>display(name)))
+ display(firstTab)
 }
 initCloud()
 function showTechnics() {
