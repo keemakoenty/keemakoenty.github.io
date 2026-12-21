@@ -1390,52 +1390,54 @@ const VFX_WORKS=[
   "key": "ss",
   "journal": "shooting-star",
   "stills": [
- [
-  1,
-  "디스토피아 배경 하단 이미지",
-  "미드저니에서 생성 후 브루탈리즘 건물 추가"
- ],
- [
-  2,
-  "오로라 배경 하늘 이미지",
-  "미드저니에서 생성 후 디스토피아와 합성 (PS X Claude)"
- ],
- [
-  4,
-  "BG CC",
-  ""
- ],
- [
-  10,
-  "인물 생성",
-  "인물 생성 후 건물 모서리에 위치시키고, 레퍼런스 인물 몸 방향의 좌우대칭으로 자세 변형\n인물의 접지 그림자와 인물-배경 간 경계 보정 시도 (PS X Claude)"
- ],
- [
-  5,
-  "BG Expansion VFX",
-  "레퍼런스 카메라 무빙 파악 후 하늘 배경 확장: 카메라 무빙 정보로 추론해서 배경 확장한 96F EXR 생성\n(ref: NCT DREAM - Rains In Heaven 03:29–03:33)"
- ],
- [
-  6,
-  "Matte",
-  "카메라 무빙에 따라 인물 자세, 몸 방향 변형을 달리한 플레이트 생성 후 로토 작업\n클로드로 로토 따기를 시도했는데, 원래 긴 웨이브 머리였던 인물이 작업이 누적되다 보니 인물과 배경 간 노이즈가 심해지고, 게다가 초점 거리도 멀다 보니 머리카락이 분명하게 보이지 않아 퀄리티가 매우 저조함ㅜㅜㅠ 덕분에 원본 플레이트 퀄리티의 중요성을 알게 된 계기였음"
- ],
- [
-  7,
-  "Matchmove",
-  "인물과 옥상 모서리의 매치무브 점검"
- ],
- [
-  8,
-  "Aurora AI VFX, Atmosphere FX",
-  "프레임 지속 시간을 고려해 커튼처럼 좌우로 부드럽고 우아하게 움직이도록 / 헤이즈와 파티클 합성 (AE X Claude)"
- ],
- [
-  9,
-  "Final Comp",
-  ""
- ]
-]
+   [
+    1,
+    "디스토피아 배경 하단 이미지",
+    "미드저니에서 생성 후 브루탈리즘 건물 추가"
+   ],
+   [
+    2,
+    "오로라 배경 하늘 이미지",
+    "미드저니에서 생성 후 디스토피아와 합성 (PS X Claude)"
+   ],
+   [
+    4,
+    "BG CC",
+    ""
+   ],
+   [
+    10,
+    "인물 생성",
+    "인물 생성 후 건물 모서리에 위치시키고 레퍼런스 인물 몸 방향의 좌우대칭으로 자세 변형\n인물의 접지 그림자와 인물-배경 간 경계 보정 시도 (PS X Claude)"
+   ],
+   [
+    5,
+    "BG Expansion VFX",
+    "레퍼런스 카메라 무빙 파악 후 하늘 배경 확장. 카메라 무빙 정보로 추론해서 배경을 확장한 96F EXR 생성\n(ref: NCT DREAM - Rains In Heaven 03:29–03:33)"
+   ],
+   [
+    6,
+    "Matte",
+    "카메라 무빙에 따라 인물 자세와 몸 방향 변형을 달리한 플레이트 생성 후 로토 작업\n클로드로 로토 따기를 시도했는데, 원래 긴 웨이브 머리였던 인물에 작업이 누적되면서 인물과 배경 사이의 노이즈가 심해짐. 게다가 초점 거리도 멀어 머리카락이 선명하게 보이지 않아서 퀄리티가 매우 저조했음ㅜㅜㅠ 덕분에 원본 플레이트 퀄리티의 중요성을 알게 된 계기였음"
+   ],
+   [
+    7,
+    "Matchmove",
+    "인물과 옥상 모서리의 매치무브 점검"
+   ],
+   [
+    8,
+    "Aurora AI VFX, Atmosphere FX",
+    "프레임 지속 시간을 고려해 오로라가 커튼처럼 좌우로 부드럽고 우아하게 움직이도록 작업\n헤이즈와 파티클 합성 (AE X Claude)",
+    9
+   ],
+   [
+    9,
+    "Final Comp",
+    "",
+    10
+   ]
+  ]
  }
 ]
 VFX_WORKS.push({journal:'firework',stills:[]})
@@ -1456,6 +1458,7 @@ function showWork(k){
   const controls=screen.querySelector('.vfx-still-controls')
   const strip=screen.querySelector('.vfx-still-strip')
   const count=work.stills.length
+  const stageNumber=index=>work.stills[index][3]??index+1
   let index=0
   const previous=btn('← 이전',()=>select(index-1))
   const next=btn('다음 →',()=>select(index+1))
@@ -1478,7 +1481,7 @@ function showWork(k){
     photo.src=''+work.key+'-'+String(number).padStart(2,'0')+'.jpg'
    }
    photo.alt=project.title+' · '+label
-   title.textContent=String(index+1).padStart(2,'0')+' · '+label
+   title.textContent=String(stageNumber(index)).padStart(2,'0')+' · '+label
    description.textContent=detail
    positionLabel.textContent=(index+1)+' / '+count
    previous.disabled=index===0
@@ -1489,8 +1492,8 @@ function showWork(k){
    }
   }
   work.stills.forEach(([,label],i)=>{
-   const button=btn(String(i+1).padStart(2,'0'),()=>select(i))
-   button.setAttribute('aria-label',(i+1)+'단계 · '+label)
+   const button=btn(String(stageNumber(i)).padStart(2,'0'),()=>select(i))
+   button.setAttribute('aria-label',stageNumber(i)+'단계 · '+label)
    strip.append(button)
   })
   select(0)
