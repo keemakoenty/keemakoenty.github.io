@@ -233,7 +233,7 @@ dialog:has(.mates){width:min(960px,95vw);max-height:92svh}
 .project .vfx-video.is-portrait{width:min(100%,43svh);aspect-ratio:9/16;margin-inline:auto;object-fit:contain}
 .project .vfx-video.is-three-by-four{width:min(100%,57svh);aspect-ratio:3/4;margin-inline:auto;object-fit:contain}
 .vfx-still{margin:0}
-.vfx-still img{display:block;width:100%;max-height:60svh;object-fit:contain}
+.vfx-still img,.vfx-still video{display:block;width:100%;max-height:60svh;object-fit:contain}
 .vfx-still figcaption{padding:10px 0 6px;line-height:1.5}
 .vfx-still figcaption p{margin:4px 0;white-space:pre-line}
 .vfx-still-controls{display:flex;align-items:center;gap:10px;justify-content:space-between}
@@ -1418,7 +1418,7 @@ const VFX_WORKS=[
  [
   6,
   "Matte",
-  "카메라 무빙에 따라 인물 자세, 몸 방향 변형을 달리한 플레이트 생성 후 로토 작업\n클로드로 로토 따기를 시도했는데, 원래 긴 웨이브 머리였던 인물이 작업이 누적되다 보니 인물과 배경 간 노이즈가 심해지고, 게다가 초점 거리도 멀다 보니 머리카락이 분명하게 보이지 않아 퀄리티가 좋지 않음"
+  "카메라 무빙에 따라 인물 자세, 몸 방향 변형을 달리한 플레이트 생성 후 로토 작업\n클로드로 로토 따기를 시도했는데, 원래 긴 웨이브 머리였던 인물이 작업이 누적되다 보니 인물과 배경 간 노이즈가 심해지고, 게다가 초점 거리도 멀다 보니 머리카락이 분명하게 보이지 않아 퀄리티가 매우 저조함ㅜㅜㅠ 덕분에 원본 플레이트 퀄리티의 중요성을 알게 된 계기였음"
  ],
  [
   7,
@@ -1450,6 +1450,7 @@ function showWork(k){
  function showStills(){
   screen.innerHTML='<figure class="vfx-still"><img><figcaption aria-live="polite"><b></b><p></p></figcaption></figure><div class="vfx-still-controls"></div><div class="vfx-still-strip" aria-label="작업 단계"></div>'
   const photo=screen.querySelector('img')
+  let matte
   const title=screen.querySelector('figcaption b')
   const description=screen.querySelector('figcaption p')
   const controls=screen.querySelector('.vfx-still-controls')
@@ -1463,7 +1464,19 @@ function showWork(k){
   function select(nextIndex){
    index=nextIndex
    const [number,label,detail]=work.stills[index]
-   photo.src=''+work.key+'-'+String(number).padStart(2,'0')+'.jpg'
+   if(work.key==='ss'&&number===6){
+    if(!matte){
+     matte=el('video')
+     matte.controls=true
+     matte.playsInline=true
+     matte.setAttribute('aria-label',project.title+' · '+label)
+     matte.src='shooting-star-still-matte.mp4'
+    }
+    if(photo.isConnected)photo.replaceWith(matte)
+   }else{
+    if(matte?.isConnected){matte.pause();matte.replaceWith(photo)}
+    photo.src=''+work.key+'-'+String(number).padStart(2,'0')+'.jpg'
+   }
    photo.alt=project.title+' · '+label
    title.textContent=String(index+1).padStart(2,'0')+' · '+label
    description.textContent=detail
@@ -1484,6 +1497,7 @@ function showWork(k){
  }
  function display(name){
   for(const button of tabs.children)button.setAttribute('aria-pressed',button.textContent===name)
+  screen.querySelector('.vfx-still video')?.pause()
   screen.replaceChildren()
   box.scrollTop=0
   if(name==='Still'){if(work.stills.length)showStills();return}
