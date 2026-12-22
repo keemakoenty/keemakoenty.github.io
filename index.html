@@ -237,7 +237,6 @@ dialog:has(.mates){width:min(960px,95vw);max-height:92svh}
 .project .vfx-video{width:100%;height:auto;aspect-ratio:16/9;max-height:none;object-fit:cover;background:none}
 .project .vfx-video-stack{display:grid;gap:1px}
 .project .vfx-video.is-portrait{width:min(100%,43svh);aspect-ratio:9/16;margin-inline:auto;object-fit:contain}
-.project .vfx-video.is-firework-breakdown{width:min(100%,48svh);aspect-ratio:auto;margin-inline:auto;object-fit:contain}
 .project .vfx-video.is-three-by-four{width:min(100%,57svh);aspect-ratio:3/4;margin-inline:auto;object-fit:contain}
 .vfx-still{margin:0}
 .vfx-still img,.vfx-still video{display:block;width:100%;max-height:60svh;object-fit:contain}
@@ -1533,7 +1532,7 @@ VFX_WORKS.push({
  stills:[],
  videos:{
   Final:['firework-final-3.mp4','firework-final-2.mp4'],
-  Breakdown:['firework-breakdown-cropped.mp4']
+  Breakdown:['firework-breakdown.mp4']
  }
 })
 function showWork(k){
@@ -1629,8 +1628,7 @@ function showWork(k){
    video.preload='metadata'
    const label=project.title+' '+name
    video.setAttribute('aria-label',sources.length>1?label+' '+(index+1):label)
-   if(work.key==='ef'||(work.key==='ss'&&!isFinal))video.classList.add('is-portrait')
-   if(work.journal==='firework'&&!isFinal)video.classList.add('is-firework-breakdown')
+   if(work.key==='ef'||(!isFinal&&(work.key==='ss'||work.journal==='firework')))video.classList.add('is-portrait')
    if(work.key==='dh'&&!isFinal)video.classList.add('is-three-by-four')
    video.src=source
    videoContainer.append(video)
