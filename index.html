@@ -235,6 +235,7 @@ dialog:has(.mates){width:min(960px,95vw);max-height:92svh}
 @media(max-width:620px){.mates .pair,.mates .details-grid{grid-template-columns:minmax(0,1fr);gap:12px}}
 
 .project .vfx-video{width:100%;height:auto;aspect-ratio:16/9;max-height:none;object-fit:cover;background:none}
+.project .vfx-video-stack{display:grid;gap:1px}
 .project .vfx-video.is-portrait{width:min(100%,43svh);aspect-ratio:9/16;margin-inline:auto;object-fit:contain}
 .project .vfx-video.is-three-by-four{width:min(100%,57svh);aspect-ratio:3/4;margin-inline:auto;object-fit:contain}
 .vfx-still{margin:0}
@@ -1526,7 +1527,14 @@ const VFX_WORKS=[
   ]
  }
 ]
-VFX_WORKS.push({journal:'firework',stills:[]})
+VFX_WORKS.push({
+ journal:'firework',
+ stills:[],
+ videos:{
+  Final:['firework-final-3.mp4','firework-final-2.mp4'],
+  Breakdown:['firework-breakdown.mp4']
+ }
+})
 function showWork(k){
  const project=PROJECTS[k]
  const work=VFX_WORKS[k]
@@ -1592,7 +1600,7 @@ function showWork(k){
  const firstTab=['dream','acro','energy-flower','star-tree'].includes(work.journal)?'About':'Final'
  function display(name){
   for(const button of tabs.children)button.setAttribute('aria-pressed',button.textContent===name)
-  screen.querySelector('video')?.pause()
+  screen.querySelectorAll('video').forEach(video=>video.pause())
   screen.replaceChildren()
   box.scrollTop=0
   if(name==='Still'){if(work.stills.length)showStills();return}
@@ -1600,21 +1608,31 @@ function showWork(k){
    screen.append(document.getElementById(work.journal+'-journal').content.cloneNode(true))
    return
   }
-  if(!work.key)return
-  const video=createLoopingVideo()
-  video.className='vfx-video'
-  video.preload='metadata'
-  video.setAttribute('aria-label',project.title+' '+name)
+  if(!work.key&&!work.videos)return
   const isFinal=name===firstTab
-  if(work.key==='ef'||(work.key==='ss'&&!isFinal))video.classList.add('is-portrait')
-  if(work.key==='dh'&&!isFinal)video.classList.add('is-three-by-four')
   const revisedFiles={
    dh:isFinal?'dh-f.mp4':'dream-house-breakdown-3x4.mp4',
    ef:isFinal?'energy-final-portrait.mp4':'energy-breakdown-portrait.mp4',
    ss:isFinal?'shooting-star-final-4k.mp4':'shooting-star-breakdown-vertical.mp4'
   }
-  video.src=''+(revisedFiles[work.key]||work.key+(isFinal?'-f.mp4':'-b.mp4'))
-  screen.append(video)
+  const sources=work.videos?.[name]??[revisedFiles[work.key]||work.key+(isFinal?'-f.mp4':'-b.mp4')]
+  let videoContainer=screen
+  if(sources.length>1){
+   videoContainer=document.createElement('div')
+   videoContainer.className='vfx-video-stack'
+   screen.append(videoContainer)
+  }
+  sources.forEach((source,index)=>{
+   const video=createLoopingVideo()
+   video.className='vfx-video'
+   video.preload='metadata'
+   const label=project.title+' '+name
+   video.setAttribute('aria-label',sources.length>1?label+' '+(index+1):label)
+   if(work.key==='ef'||(!isFinal&&(work.key==='ss'||work.journal==='firework')))video.classList.add('is-portrait')
+   if(work.key==='dh'&&!isFinal)video.classList.add('is-three-by-four')
+   video.src=source
+   videoContainer.append(video)
+  })
   if(isFinal){
    const about=document.getElementById(work.journal+'-about')
    if(about)screen.append(about.content.cloneNode(true))
