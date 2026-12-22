@@ -174,11 +174,11 @@ dialog:has(.foodstrip) nav{border:none;position:static;float:right;padding:0;mar
 @media(max-width:420px){.worktabs{display:grid;grid-template-columns:auto auto auto auto}.worktabs button{padding-inline:1px}}
 
 .planet-meta{margin:12px 0 4px;font:13px/1.5 'Courier New',monospace}
-.dream-planet-about{max-width:42rem;margin:clamp(28px,5vw,52px) auto;padding-inline:clamp(12px,4vw,32px);text-align:center;font-size:clamp(14px,1.55vw,16px);line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
-.dream-planet-about h2{display:block;border:0;padding:0;margin:0 0 clamp(20px,4vw,32px);font-size:clamp(22px,4vw,30px);font-weight:700}
-.dream-planet-about p{margin:0 0 1.35em;text-wrap:balance}
-.dream-planet-about p:last-child{margin-bottom:0}
-@media(min-width:720px){.dream-planet-about p span{display:block;text-wrap:balance}.dream-planet-about p span+span{margin-top:.25em}}
+.project-about{max-width:42rem;margin:clamp(28px,5vw,52px) auto;padding-inline:clamp(12px,4vw,32px);text-align:center;font-size:clamp(14px,1.55vw,16px);line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
+.project-about h2{display:block;border:0;padding:0;margin:0 0 clamp(20px,4vw,32px);font-size:clamp(22px,4vw,30px);font-weight:700}
+.project-about p{margin:0 0 1.35em;text-wrap:balance}
+.project-about p:last-child{margin-bottom:0}
+@media(min-width:720px){.project-about p span{display:block;text-wrap:balance}.project-about p span+span{margin-top:.25em}}
 .planet-log{max-width:680px;margin:16px auto 24px;line-height:1.6}
 .planet-log h2{margin:0 0 12px;font-size:20px;border-bottom:0}
 .planet-log ol{margin:0;padding:0;list-style:none}
@@ -513,8 +513,8 @@ dialog:has(.camcorder-gallery){width:min(890px,94vw)}
     </ol>
   </div>
 </template>
-<template id="dream-planet-about">
-  <section class="dream-planet-about" lang="ko" aria-labelledby="dream-planet-about-title">
+<template id="dream-about">
+  <section class="project-about" lang="ko" aria-labelledby="dream-planet-about-title">
     <h2 id="dream-planet-about-title" lang="en">Dream Planet</h2>
     <p><span>Dream Planet은 서울 위에 떠 있는 작은 행성이다. 내가 좋아하는 것들과 마음이 머물렀던 장소들, 행복했던 기억이 한데 응축되어 만들어진 곳이다.</span> <span>겉모습은 퓨쳐 서울이지만 이 여행의 목적은 전부 나로 채워져 있기에 내 정체성이기도 하다. 드림플래닛에서는 지나간 행복을 재경한 할 수도 있고 아직 오지 않은 미래를 엿볼 수 있다.</span></p>
     <p><span>행성은 꿈속에서만 열린다. 알람이 울리면 홀로그램 안내원인 곰돌이가 나타나 여행의 시작을 알린다.</span></p>
@@ -555,6 +555,15 @@ dialog:has(.camcorder-gallery){width:min(890px,94vw)}
         </div></div></li>
 </ol>
   </div>
+</template>
+<template id="acro-about">
+  <section class="project-about" lang="ko" aria-labelledby="dream-house-about-title">
+    <h2 id="dream-house-about-title" lang="en">Dream House</h2>
+    <p><span>주인공은 드림플래닛 상공에서 구름 사이로 빨려 들어가며 행성에 도착한다. 빛이 몇 차례 스쳐 지나가고 도시의 불빛이 가까워지다가, 화면이 조용해지면서 알람이 울린다.</span></p>
+    <p><span>알람 소리에 눈을 뜨면 주인공은 거실 바닥에 잠들어 있던 상태다. 바로 앞에는 투명한 곰돌이 홀로그램이 떠 있고, 알람은 이 곰돌이에게서 울린다.</span> <span>알람을 끄려면 홀로그램 속 곰돌이의 손에 자신의 손을 맞대야 한다.</span></p>
+    <p><span>손을 맞대는 순간 네온빛이 번쩍이고, 주인공이 곰돌이 안으로 빨려 들어가며 장면이 전환된다. 전환이 끝나면 주인공은 거실 한가운데에 놓인 곰돌이 이동수단 안에 탑승해 있다.</span> <span>투명한 벽 너머로 창밖의 한강과 바닥에 드리운 햇살이 보인다. 평소와 같은 거실이지만 모든 것이 한층 맑고 선명하게 표현된다.</span></p>
+    <p><span>이어서 전면에 홀로그램 UI가 나타나 출발 전 마지막 점검을 진행한다. 점검이 끝나면 화면에 YES 버튼이 남고, 이 버튼을 누르면 드림플래닛 여행이 시작된다.</span> <span>이 장면은 여행이 시작되기 직전, YES를 누르기 바로 전의 순간이다.</span></p>
+  </section>
 </template>
 <template id="acro-journal">
   <div class="planet-log" lang="ko">
@@ -1578,8 +1587,9 @@ function showWork(k){
   }
   video.src=''+(revisedFiles[work.key]||work.key+(isFinal?'-f.mp4':'-b.mp4'))
   screen.append(video)
-  if(isFinal&&work.journal==='dream'){
-   screen.append(document.getElementById('dream-planet-about').content.cloneNode(true))
+  if(isFinal){
+   const about=document.getElementById(work.journal+'-about')
+   if(about)screen.append(about.content.cloneNode(true))
   }
  }
  for(const name of [firstTab,'Breakdown','Still','Behind'])tabs.append(btn(name,()=>display(name)))
