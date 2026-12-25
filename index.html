@@ -538,6 +538,31 @@ dialog:has(.catalog) #content{height:calc(100% - var(--bar))}
 .catalog .catalog-notes .clip-link[aria-current]{font-weight:700}
 .catalog .clip-link:after{content:'▶';font-size:.75em}
 .catalog .clip-link[aria-current] img{outline:2px solid;outline-offset:2px}
+
+.catalog:has(.dbd-log){display:flex;flex-direction:column}
+.catalog:has(.dbd-log) .catalog-stage{flex:1;border:0}
+.catalog:has(.dbd-log) .catalog-info{display:block;flex:none}
+.catalog:has(.dbd-log) .catalog-notes{display:none}
+.catalog:has(.dbd-log) .screen{padding:0}
+.catalog .dbd-log ol{display:grid;grid-template-columns:1fr 1fr}
+.catalog .dbd-log ol li{padding:4%;border:0}
+.catalog .dbd-log ol li+li{border-left:1px solid}
+.catalog .dbd-log h3{margin-bottom:16px}
+.catalog .dbd-log img{display:block;max-height:55svh;object-fit:contain}
+@media(max-width:800px){
+ .catalog .dbd-log ol{display:block}
+ .catalog .dbd-log ol li+li{border:0;border-top:1px solid}
+ .catalog:has(.dbd-log) .catalog-info{order:1}
+ .catalog:has(.dbd-log) .catalog-stage{flex:none}
+}
+
+.catalog .catalog-tools{padding:9px 10px;letter-spacing:-.025em}
+@media(max-width:800px){
+ .catalog:has(.catalog-tools){--tool-height:38px;height:calc(100% - var(--foot) - var(--tool-height));margin-bottom:var(--tool-height)}
+ .catalog .catalog-tools{position:absolute;bottom:var(--foot);left:0;right:0;height:var(--tool-height);padding:0 9px;background:white;font-size:clamp(11px,3.55vw,14px);letter-spacing:-.035em}
+ .catalog .catalog-tools span{margin-right:.62em;padding-right:.62em}
+ .catalog:has(.catalog-tools) .catalog-notes:empty{padding:0}
+}
 /* Technics catalog */
 .catalog.tech-catalog{grid-template-columns:25% 50% 25%;font-family:Arial,"Malgun Gothic",sans-serif}
 .tech-catalog .catalog-info{grid-column:1}
@@ -716,7 +741,7 @@ dialog:has(.catalog) #content{height:calc(100% - var(--bar))}
     <h2>Git</h2>
     <ol>
       <li><span class="planet-date">12.23</span><div><h3>Ideation, Brush tool, codex-fbx mesh clean</h3><figure style="margin:12px 0 0;max-width:480px"><img src="dbd-git-1223.png" alt="DBD 아이디어 스케치" loading="lazy" decoding="async" style="display:block;width:100%;height:auto"></figure></div></li>
-      <li><time class="planet-date" datetime="2026-12-24">12.24</time><div>
+      <li><time class="planet-date" datetime="2026-12-24">12.24</time><div><h3>AI Modeling &amp; Layout</h3>
         <figure class="vfx-still">
           <img src="dbd-git-1224.jpg" alt="Cinema 4D 뷰포트에서 본 DBD 궁전 모델링 작업 화면" loading="lazy">
         </figure>
@@ -1840,17 +1865,18 @@ function cloudLayout(k,markup){
    acro:compTools,
    'energy-flower':compTools,
    'star-tree':compTools,
-   dbd:'Cinema 4D, After Effects',
+   dbd:'Tripo AI, Cinema 4D, After Effects',
    firework:'Midjourney, Photoshop, Claude'
  }
  const tools=toolsByProject[PROJECTS[k]?.id]
+ let toolRow
  if(tools){
    const row=el('div')
    row.className='catalog-tools'
    const label=el('span')
    label.textContent='Tool'
    row.append(label,tools)
-   notes.after(row)
+   toolRow=row
  }
  const stage=body.querySelector('.catalog-stage')
  function note(tag,value){
@@ -1867,6 +1893,10 @@ function cloudLayout(k,markup){
    const catalog=stage.parentElement
    catalog.classList.remove('empty-view')
    catalog.dataset.view=name
+   if(toolRow){
+     if(name==='About'||name==='Final')notes.after(toolRow)
+     else toolRow.remove()
+   }
    if(k!==null && ['Behind','Still','Breakdown'].includes(name)){
      const work=VFX_WORKS[k]
      const tab=n=>stage.querySelectorAll('.worktabs button')[n].click()
@@ -1889,6 +1919,12 @@ function cloudLayout(k,markup){
      if(name==='Behind'){
        const log=screen.querySelector('.planet-log')
        const rows=[...log.querySelectorAll('li')]
+       if(work.journal==='dbd'){
+         log.classList.add('dbd-log')
+         log.querySelector('h2')?.remove()
+         notes.replaceChildren()
+         return
+       }
        note('strong',log.querySelector('h2').textContent)
        log.querySelector('h2').hidden=true
        const dates=note('div','')
@@ -2019,7 +2055,8 @@ function cloudLayout(k,markup){
      const media=el('div')
      media.className='spread-media'
      for(const child of [...screen.children])if(!child.matches('.project-about'))media.append(child)
-     poster.append(line(words[0]),media,line(words[1]||name.toUpperCase()))
+     poster.append(line(words[0]),media)
+     if(PROJECTS[k].id!=='dbd')poster.append(line(words[1]||name.toUpperCase()))
      screen.prepend(poster)
    }
    const about=body.querySelector('.screen .project-about')
