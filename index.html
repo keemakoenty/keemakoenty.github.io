@@ -532,6 +532,49 @@ dialog:has(.catalog) #content{height:calc(100% - var(--bar))}
  .catalog:is([data-view="Final"],[data-view="About"],:has(.techniques)) .catalog-notes{font-size:17px;padding-top:5%}
  .catalog.empty-view .catalog-stage{border:0}
 }
+/* Technics catalog */
+.catalog.tech-catalog{grid-template-columns:25% 50% 25%;font-family:Arial,"Malgun Gothic",sans-serif}
+.tech-catalog .catalog-info{grid-column:1}
+.tech-catalog .catalog-stage{grid-column:2;border-inline:1px solid}
+.tech-details{grid-column:3;overflow:auto;padding:0 7%}
+.tech-catalog .catalog-info .catalog-notes{padding:0 7% 20px}
+.tech-catalog .catalog-info .catalog-notes h2,.tech-current,.tech-details h2{
+ display:flex;align-items:center;justify-content:center;text-align:center;
+ letter-spacing:-.02em;text-transform:none;margin:0;padding:0;border:none;
+ font:400 clamp(13px,1.1vw,17px)/1.1 Arial,sans-serif;min-height:clamp(54px,5.4vw,80px)
+}
+.tech-catalog .comp-filters{display:block;padding:0;overflow:visible}
+.tech-catalog .catalog-notes button{
+ display:block;width:100%;padding:0;border:none;text-align:left;white-space:normal;
+ font:400 clamp(19px,1.97vw,30px)/1.6 Arial,sans-serif;letter-spacing:-.046em;
+ min-height:38px
+}
+.tech-catalog .catalog-notes button[aria-pressed=true]{font-weight:700;text-decoration:none}
+.tech-catalog .technique-grid:not([hidden]){display:block}
+.tech-catalog .technique-grid video[hidden]{display:none}
+.tech-catalog video.technique-video:not([hidden]){
+ display:block;width:100%;height:auto;aspect-ratio:auto;max-height:calc(min(91svh,900px) - var(--bar) - var(--foot) - 90px);
+ background:none;object-fit:contain
+}
+.tech-details h3,.tech-details dl{border-block:1px solid;margin:0;padding:16px 0;font-size:clamp(15px,1.3vw,21px);line-height:1.35}
+.tech-details dl{border-top:none;font-size:15px}
+.tech-details dt{font-weight:bold}
+.tech-details dd{margin:0}
+.tech-details dd+dt{margin-top:20px}
+@media(max-width:800px){
+ .catalog.tech-catalog{display:flex;flex-direction:column}
+ .catalog.tech-catalog>div{flex:none;border:0}
+ .tech-catalog .catalog-info{order:-1}
+ .tech-catalog:not(.has-clips) :is(.catalog-stage,.tech-details){visibility:hidden;height:0;overflow:visible}
+ .tech-catalog .techniques nav{visibility:visible}
+ .tech-catalog .catalog-info .catalog-notes h2,.tech-current,.tech-details h2{min-height:46px}
+ .tech-catalog .catalog-notes button{font-size:22px;min-height:44px}
+ .tech-catalog.has-clips .catalog-notes{display:flex;flex-wrap:wrap;gap:0 16px;justify-content:center;padding:8px 12px}
+ .tech-catalog.has-clips .catalog-notes h2{display:none}
+ .tech-catalog.has-clips .catalog-notes button{font-size:16px;min-height:36px;width:auto}
+ .tech-catalog.has-clips .catalog-stage{border-block:1px solid}
+ .tech-catalog video.technique-video:not([hidden]){max-height:48svh}
+}
 </style><main><section id="motion"><h2>VFX CLOUD <span>(8)</span></h2></section>
 <aside>This site is a personal archive of VFX work, references, and the things I keep coming back to, a cloud for what I make and a shelf for what I love. It's meant for wandering, not scrolling past. No ads, no pop-ups, no newsletter asks. There's no order and no theme, just a space to drift through and find something by accident.</aside>
 <section id="etc"><h2>Archiving <span>(4)</span></h2></section>
@@ -1746,7 +1789,7 @@ VFX_WORKS.push({
  journal:'firework',
  stills:[],
  videos:{
-  Final:['firework-final-3.mp4','firework-final-2.mp4'],
+  Final:['firework-final-3.mp4'],
   Breakdown:['firework-breakdown.mp4']
  }
 })
@@ -1938,14 +1981,6 @@ function cloudLayout(k,markup){
      screen.prepend(poster)
    }
    const about=body.querySelector('.screen .project-about')
-   if(k===null){
-     const panel=stage.querySelector('[role=tabpanel]:not([hidden])')
-     const videos=panel.querySelectorAll('video[aria-label]')
-     if(!videos.length){catalog.classList.add('empty-view');return}
-     note('h2',name)
-     videos.forEach(v=>note('p',v.getAttribute('aria-label')))
-     return
-   }
    const project=PROJECTS[k]
    const category=['shooting-star','firework'].includes(project.id)?'AI VFX':'3D VFX'
    const heading=category+(project.id==='star-tree'?' (ING)':'')
@@ -2065,55 +2100,112 @@ function showWork(k){
  display(firstTab);info(firstTab)
 }
 initCloud()
-function showTechnics() {
- const info=cloudLayout(null, $('#technics-template').innerHTML)
- info("Roto")
- const compGrid = body.querySelector('#comp-grid')
- const compFilters = [...body.querySelectorAll('[data-comp-filter]')]
- const compWork = [...compGrid.querySelectorAll('[data-comp-category]')]
- compFilters.forEach(filter => filter.addEventListener('click', () => {
-   const selected = filter.getAttribute('aria-pressed') !== 'true'
-   const category = selected ? filter.dataset.compFilter : ''
-   compFilters.forEach(option => option.setAttribute('aria-pressed', selected && option === filter))
-   compWork.forEach(item => {
-     item.hidden = Boolean(category) && !item.dataset.compCategory.split(/\s+/).includes(category)
-     item.querySelectorAll('video').forEach(video => {
-       if (item.hidden) video.pause()
-       else video.play().catch(() => {})
-     })
-   })
- }))
- const techniqueTabs = [...body.querySelectorAll('#vfx-techniques [role="tab"]')]
- function selectTechnique(index, focus = false) {
-   techniqueTabs.forEach((tab, i) => {
-     const selected = i === index
-     tab.setAttribute('aria-selected', selected)
-     tab.tabIndex = selected ? 0 : -1
-     const panel = document.getElementById(tab.getAttribute('aria-controls'))
-     panel.hidden = !selected
-     panel.querySelectorAll('video').forEach(video => {
-       if (selected&&!video.closest('[hidden]')) video.play().catch(() => {})
-       else video.pause()
-     })
-   })
-   info(techniqueTabs[index].textContent)
-  if (focus) techniqueTabs[index].focus()
+function showTechnics(){
+ cloudLayout(null,$('#technics-template').innerHTML)
+ const catalog=body.querySelector('.catalog')
+ catalog.classList.add('tech-catalog')
+ const stage=catalog.querySelector('.catalog-stage')
+ const list=catalog.querySelector('.catalog-notes')
+ const root=stage.querySelector('#vfx-techniques')
+ const bar=root.querySelector('[role=tablist]')
+ bar.prepend(root.querySelector('#tab-light-wrap'))
+ const tabs=[...bar.querySelectorAll('[role=tab]')]
+ const filters=root.querySelector('.comp-filters')
+ const options=[...filters.querySelectorAll('button')]
+ const details=el('div')
+ details.className='tech-details'
+ catalog.append(details)
+ function add(parent,tag,text){
+   const n=el(tag)
+   n.textContent=text
+   parent.append(n)
+   return n
  }
- techniqueTabs.forEach((tab, index) => {
-   tab.addEventListener('click', () => selectTechnique(index))
-   tab.addEventListener('keydown', event => {
-     const last = techniqueTabs.length - 1
-     const targets = {
-       ArrowLeft: index === 0 ? last : index - 1,
-       ArrowRight: index === last ? 0 : index + 1,
-       Home: 0,
-       End: last
-     }
-     if (!Object.hasOwn(targets, event.key)) return
-     event.preventDefault()
-     selectTechnique(targets[event.key], true)
+ function heading(parent,text){
+   parent.replaceChildren()
+   add(parent,'h2',text)
+ }
+ function describe(video){
+   heading(details,'Information')
+   if(!video)return
+   add(details,'h3',video.getAttribute('aria-label'))
+   const meta=el('dl')
+   details.append(meta)
+   function update(){
+     if(!video.videoWidth)return
+     meta.replaceChildren()
+     add(meta,'dt','Resolution')
+     add(meta,'dd',video.videoWidth+' × '+video.videoHeight)
+     add(meta,'dt','Duration')
+     add(meta,'dd',video.duration.toFixed(1)+' s')
+   }
+   video.onloadedmetadata=update
+   update()
+ }
+ const clips=[...root.querySelectorAll('video')]
+ function focusClip(video){
+   clips.forEach(v=>{
+     v.hidden=v!==video
+     if(v.hidden)v.pause()
+     else v.play().catch(()=>{})
    })
+   describe(video)
+   stage.scrollTop=0
+ }
+ function filterComp(option){
+   const active=option?.getAttribute('aria-pressed')==='true'?null:option
+   options.forEach(b=>b.setAttribute('aria-pressed',b===active))
+   root.querySelectorAll('[data-comp-category]').forEach(item=>{
+     item.hidden=!!active&&!item.dataset.compCategory.split(/\s+/).includes(active.dataset.compFilter)
+   })
+   focusClip(root.querySelector('#comp-grid [data-comp-category]:not([hidden]) video'))
+   stage.querySelector('.tech-current').textContent=active?.textContent||'Comp'
+ }
+ options.forEach(option=>option.onclick=()=>filterComp(option))
+ function select(index,focus=false){
+   const tab=tabs[index]
+   tabs.forEach(t=>{
+     t.setAttribute('aria-selected',t===tab)
+     t.tabIndex=t===tab?0:-1
+     document.getElementById(t.getAttribute('aria-controls')).hidden=t!==tab
+   })
+   const panel=document.getElementById(tab.getAttribute('aria-controls'))
+   const title=tab.textContent
+   catalog.dataset.view=title
+   catalog.scrollTop=list.parentElement.scrollTop=0
+   heading(list,'Index')
+   stage.querySelector('.tech-current')?.remove()
+   const current=add(stage,'h2',title)
+   current.className='tech-current'
+   stage.prepend(current)
+   if(index===0){
+     list.append(filters)
+     filterComp(null)
+   }else{
+     const videos=[...panel.querySelectorAll('video')]
+     const buttons=videos.map(v=>{
+       const label=v.getAttribute('aria-label').replace(' Matchmove Breakdown','').replace(' - Hair Correction','')
+       const button=btn(label,()=>{
+         buttons.forEach(b=>b.setAttribute('aria-pressed',b===button))
+         focusClip(v)
+       })
+       list.append(button)
+       return button
+     })
+     if(buttons.length)buttons[0].click()
+     else focusClip(null)
+   }
+   catalog.classList.toggle('has-clips',!!panel.querySelector('video:not([hidden])'))
+   if(focus)tab.focus()
+ }
+ tabs.forEach((tab,i)=>{
+   tab.onclick=()=>select(i)
+   tab.onkeydown=e=>{
+     const next={ArrowLeft:(i+tabs.length-1)%tabs.length,ArrowRight:(i+1)%tabs.length,Home:0,End:tabs.length-1}[e.key]
+     if(next!==undefined){e.preventDefault();select(next,true)}
+   }
  })
+ select(0)
 }
 
 function openCloudLink(){
