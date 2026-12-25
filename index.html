@@ -1778,8 +1778,24 @@ function cloudLayout(k,markup){
  const active=links.querySelector('[aria-current]')
  if(links.scrollWidth>links.clientWidth)links.scrollLeft=active.offsetLeft-12
  const notes=body.querySelector('.catalog-notes')
- if(PROJECTS[k]?.id==='shooting-star'){
-   notes.insertAdjacentHTML('afterend','<div class="catalog-tools"><span>Tool</span>After Effects, Codex, Claude</div>')
+ const compTools='Cinema 4D, After Effects, Claude, Codex'
+ const toolsByProject={
+   'shooting-star':'After Effects, Codex, Claude',
+   'dream-planet':compTools,
+   acro:compTools,
+   'energy-flower':compTools,
+   'star-tree':compTools,
+   dbd:'Cinema 4D, After Effects',
+   firework:'Midjourney, Photoshop, Claude'
+ }
+ const tools=toolsByProject[PROJECTS[k]?.id]
+ if(tools){
+   const row=el('div')
+   row.className='catalog-tools'
+   const label=el('span')
+   label.textContent='Tool'
+   row.append(label,tools)
+   notes.after(row)
  }
  const stage=body.querySelector('.catalog-stage')
  function note(tag,value){
