@@ -488,7 +488,7 @@ dialog:has(.catalog) #content{height:calc(100% - var(--bar))}
 @media(min-width:801px){
  .catalog.shooting[data-view="Final"] .catalog-notes{font-size:clamp(15px,min(1.44vw,2.28svh),21px);line-height:1.46;padding-top:2.9%}
  .catalog.shooting[data-view="Final"] :is(h2,strong,p){margin-bottom:.92em}
- .catalog.shooting[data-view="Final"] strong{font-size:.88em}
+
 }
 @media(max-width:800px){
  .catalog[data-view="Breakdown"] :is(.project,.screen){height:auto}
@@ -513,6 +513,15 @@ dialog:has(.catalog) #content{height:calc(100% - var(--bar))}
 .catalog[data-view="Behind"] .catalog-notes{padding-inline:6%}
 .catalog .process-link+.process-link{border-top:1px solid #ccc}
 @media(max-width:800px){.catalog[data-view="Behind"] .journal-preview{display:none}}
+
+.catalog.shooting[data-view="Final"] .catalog-notes>h2{
+ display:flex;align-items:center;justify-content:center;min-height:3.4em;margin:0 0 .85em;
+ font-size:clamp(19px,1.72vw,26px);font-weight:700;letter-spacing:-.035em
+}
+@media(min-width:801px){
+ .catalog.shooting[data-view="Final"] .catalog-notes{padding-top:0}
+ .catalog.shooting[data-view="Final"] .catalog-notes>h2{min-height:4.1em;margin-bottom:.1em}
+}
 </style><main><section id="motion"><h2>VFX CLOUD <span>(8)</span></h2></section>
 <aside>This site is a personal archive of VFX work, references, and the things I keep coming back to, a cloud for what I make and a shelf for what I love. It's meant for wandering, not scrolling past. No ads, no pop-ups, no newsletter asks. There's no order and no theme, just a space to drift through and find something by accident.</aside>
 <section id="etc"><h2>Archiving <span>(4)</span></h2></section>
@@ -1928,14 +1937,15 @@ function cloudLayout(k,markup){
    }
    const about=body.querySelector('.screen .project-about')
    if(about){notes.append(about);return}
-   note('h2',title)
+   const roleHeading=name==='Final' && PROJECTS[k]?.id==='shooting-star'
+   note('h2',roleHeading ? PROJECTS[k].role : title)
    if(k===null){
      note('strong',name)
      const panel=stage.querySelector('[role=tabpanel]:not([hidden])')
      panel.querySelectorAll('video[aria-label]').forEach(v=>note('p',v.getAttribute('aria-label')))
    }else{
      const project=PROJECTS[k]
-     if(project.role)note('strong',project.role)
+     if(project.role && !roleHeading)note('strong',project.role)
      if(name==='Final'&&project.desc)project.desc.forEach(p=>note('p',p))
      if(!project.role)note('strong',name)
 
