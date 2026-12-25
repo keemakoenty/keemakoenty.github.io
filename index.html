@@ -563,7 +563,7 @@ dialog:has(.catalog) #content{height:calc(100% - var(--bar))}
 .tech-catalog .technique-grid:not([hidden]){display:block}
 .tech-catalog .technique-grid video[hidden]{display:none}
 .tech-catalog video.technique-video:not([hidden]){
- display:block;width:100%;height:auto;aspect-ratio:auto;max-height:calc(min(91svh,900px) - var(--bar) - var(--foot) - 90px);
+ display:block;width:100%;height:auto;aspect-ratio:auto;max-height:none;
  background:none;object-fit:contain
 }
 .tech-details h3,.tech-details dl{border-block:1px solid;margin:0;padding:16px 0;font-size:clamp(15px,1.3vw,21px);line-height:1.35}
@@ -583,7 +583,14 @@ dialog:has(.catalog) #content{height:calc(100% - var(--bar))}
  .tech-catalog.has-clips .catalog-notes h2{display:none}
  .tech-catalog.has-clips .catalog-notes button{font-size:16px;min-height:36px;width:auto}
  .tech-catalog.has-clips .catalog-stage{border-block:1px solid}
- .tech-catalog video.technique-video:not([hidden]){max-height:48svh}
+}
+@media(min-width:801px){
+ .tech-catalog.has-clips .catalog-stage{display:grid;grid-template-rows:minmax(0,1fr);overflow:hidden}
+ .tech-catalog.has-clips .tech-current{display:none}
+ .tech-catalog.has-clips :is(.techniques,[role=tabpanel]:not([hidden]),.technique-grid:not([hidden])){height:100%;min-height:0}
+ .tech-catalog.has-clips video.technique-video:not([hidden]){height:100%;object-fit:cover;cursor:zoom-out}
+ .tech-catalog.has-clips video.technique-video.full-frame:not([hidden]){object-fit:contain;cursor:zoom-in}
+ .tech-catalog video:focus-visible{outline-offset:-3px}
 }
 </style><main><section id="motion"><h2>VFX CLOUD <span>(8)</span></h2></section>
 <aside>This site is a personal archive of VFX work, references, and the things I keep coming back to, a cloud for what I make and a shelf for what I love. It's meant for wandering, not scrolling past. No ads, no pop-ups, no newsletter asks. There's no order and no theme, just a space to drift through and find something by accident.</aside>
@@ -599,9 +606,9 @@ dialog:has(.catalog) #content{height:calc(100% - var(--bar))}
     <button type="button" role="tab" id="tab-matchmove" aria-controls="technique-matchmove" aria-selected="false" tabindex="-1">Matchmove</button>
   </nav>
   <div class="technique-grid" role="tabpanel" id="technique-roto" aria-labelledby="tab-roto">
-    <video autoplay loop muted playsinline class="technique-slot technique-video" src="roto-1-no-word.mp4" aria-label="Roto 1" preload="metadata"></video>
-    <video autoplay loop muted playsinline class="technique-slot technique-video" src="roto-2-breakdown.mp4" aria-label="Roto 2" preload="metadata"></video>
-    <video autoplay loop muted playsinline class="technique-slot technique-video" src="roto-3-hair-correction.mp4" aria-label="Roto 3 - Hair Correction" preload="metadata"></video>
+    <video autoplay loop muted playsinline class="technique-slot technique-video" src="roto-1-no-word.mp4" aria-label="Roadside" preload="metadata"></video>
+    <video autoplay loop muted playsinline class="technique-slot technique-video" src="roto-2-breakdown.mp4" aria-label="Tunnel" preload="metadata"></video>
+    <video autoplay loop muted playsinline class="technique-slot technique-video" src="roto-3-hair-correction.mp4" aria-label="Seaside" preload="metadata"></video>
     <div class="technique-slot" aria-hidden="true"></div>
     <div class="technique-slot" aria-hidden="true"></div>
     <div class="technique-slot" aria-hidden="true"></div>
@@ -2173,6 +2180,20 @@ function showTechnics(){
    update()
  }
  const clips=[...root.querySelectorAll('video')]
+ clips.forEach(v=>{
+   v.tabIndex=0
+   v.setAttribute('role','button')
+   v.setAttribute('aria-pressed','false')
+   v.title='Show full frame'
+   v.onclick=()=>{
+     const full=v.classList.toggle('full-frame')
+     v.setAttribute('aria-pressed',String(full))
+     v.title=full?'Fill panel':'Show full frame'
+   }
+   v.onkeydown=e=>{
+     if(e.key==='Enter'||e.key===' '){e.preventDefault();v.click()}
+   }
+ })
  function focusClip(video){
    clips.forEach(v=>{
      v.hidden=v!==video
@@ -2214,7 +2235,7 @@ function showTechnics(){
    }else{
      const videos=[...panel.querySelectorAll('video')]
      const buttons=videos.map(v=>{
-       const label=v.getAttribute('aria-label').replace(' Matchmove Breakdown','').replace(' - Hair Correction','')
+       const label=v.getAttribute('aria-label').replace(' Matchmove Breakdown','')
        const button=btn(label,()=>{
          buttons.forEach(b=>b.setAttribute('aria-pressed',b===button))
          focusClip(v)
