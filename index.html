@@ -532,6 +532,8 @@ dialog:has(.catalog) #content{height:calc(100% - var(--bar))}
  .catalog:is([data-view="Final"],[data-view="About"],:has(.techniques)) .catalog-notes{font-size:17px;padding-top:5%}
  .catalog.empty-view .catalog-stage{border:0}
 }
+
+.catalog[data-view="About"] #star-tree-about-title{text-transform:none}
 /* Technics catalog */
 .catalog.tech-catalog{grid-template-columns:25% 50% 25%;font-family:Arial,"Malgun Gothic",sans-serif}
 .tech-catalog .catalog-info{grid-column:1}
@@ -1983,7 +1985,7 @@ function cloudLayout(k,markup){
    const about=body.querySelector('.screen .project-about')
    const project=PROJECTS[k]
    const category=['shooting-star','firework'].includes(project.id)?'AI VFX':'3D VFX'
-   const heading=category+(project.id==='star-tree'?' (ING)':'')
+   const heading=category+(project.id==='star-tree'?' · Matchmove (ING)':'')
    if(about){
      about.querySelector('h2').textContent=heading
      notes.append(about)
