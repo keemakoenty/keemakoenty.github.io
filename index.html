@@ -514,13 +514,25 @@ dialog:has(.catalog) #content{height:calc(100% - var(--bar))}
 .catalog .process-link+.process-link{border-top:1px solid #ccc}
 @media(max-width:800px){.catalog[data-view="Behind"] .journal-preview{display:none}}
 
-.catalog.shooting[data-view="Final"] .catalog-notes>h2{
+.catalog:is([data-view="Final"],[data-view="About"],:has(.techniques)) .catalog-notes h2{
  display:flex;align-items:center;justify-content:center;min-height:3.4em;margin:0 0 .85em;
  font-size:clamp(19px,1.72vw,26px);font-weight:700;letter-spacing:-.035em
 }
 @media(min-width:801px){
  .catalog.shooting[data-view="Final"] .catalog-notes{padding-top:0}
- .catalog.shooting[data-view="Final"] .catalog-notes>h2{min-height:4.1em;margin-bottom:.1em}
+ .catalog:is([data-view="Final"],[data-view="About"],:has(.techniques)) .catalog-notes h2{min-height:4.1em;margin-bottom:.1em}
+}
+
+
+.catalog:is([data-view="About"],:has(.techniques)) .catalog-notes{font-size:clamp(15px,min(1.44vw,2.28svh),21px);line-height:1.46;padding-top:0}
+.catalog .techniques .technique-slot:not(video){display:none}
+.catalog .dbd-cover{border:0;background:none}
+.catalog.empty-view .catalog-stage,.catalog.empty-view .catalog-notes{padding:0}
+.catalog.empty-view .screen{padding:0}
+.catalog.empty-view .catalog-tools{display:none}
+@media(max-width:800px){
+ .catalog:is([data-view="About"],:has(.techniques)) .catalog-notes{font-size:17px;padding-top:5%}
+ .catalog.empty-view .catalog-stage{border:0}
 }
 </style><main><section id="motion"><h2>VFX CLOUD <span>(8)</span></h2></section>
 <aside>This site is a personal archive of VFX work, references, and the things I keep coming back to, a cloud for what I make and a shelf for what I love. It's meant for wandering, not scrolling past. No ads, no pop-ups, no newsletter asks. There's no order and no theme, just a space to drift through and find something by accident.</aside>
@@ -1782,7 +1794,7 @@ function cloudLayout(k,markup){
    stage.parentElement.scrollTop=0
    const screen=stage.querySelector('.screen')
    const catalog=stage.parentElement
-   screen?.classList.remove('archive-screen')
+   catalog.classList.remove('empty-view')
    catalog.dataset.view=name
    catalog.classList.toggle('shooting',PROJECTS[k]?.id==='shooting-star')
    if(k!==null && ['Behind','Still','Breakdown'].includes(name)){
@@ -1852,31 +1864,8 @@ function cloudLayout(k,markup){
      }
      const frames=work.stills
      if(!frames.length){
-       const journal=document.getElementById(work.journal+'-journal').content
-       const photos=[...journal.querySelectorAll('img')]
-       const first=photos[photos.length-1]
-       note('strong',name)
-       if(!screen.querySelector('video')){
-         screen.classList.add('archive-screen')
-         label(name==='Still'?'From the archive':'Work in progress',screen,'archive-label')
-         for(const photo of photos)screen.append(photo.cloneNode())
-       }else if(first){
-         const preview=btn('',()=>tab(3))
-         preview.append(first.cloneNode())
-         preview.className='journal-preview'
-         notes.append(preview)
-         note('p',name==='Still'?'Behind에 남긴 작업 이미지입니다.':'브레이크다운 영상은 준비 중입니다. 제작 과정은 Behind에서 볼 수 있습니다.')
-       }
-       for(const item of journal.querySelectorAll('li')){
-         const link=btn([item.querySelector('.planet-date')?.textContent,item.querySelector('h3')?.textContent].filter(Boolean).join('  /  '),()=>{
-           const index=[...journal.querySelectorAll('li')].indexOf(item)
-           tab(3)
-           notes.querySelectorAll('.journal-index button')[index].click()
-         })
-         link.className='process-link'
-         notes.append(link)
-       }
-       notes.append(btn('Behind ↗',()=>tab(3)))
+       notes.replaceChildren()
+       if(!screen.querySelector('video'))catalog.classList.add('empty-view')
        return
      }
      if(name==='Still'){
@@ -1936,20 +1925,24 @@ function cloudLayout(k,markup){
      screen.prepend(poster)
    }
    const about=body.querySelector('.screen .project-about')
-   if(about){notes.append(about);return}
-   const roleHeading=name==='Final' && PROJECTS[k]?.id==='shooting-star'
-   note('h2',roleHeading ? PROJECTS[k].role : title)
    if(k===null){
-     note('strong',name)
      const panel=stage.querySelector('[role=tabpanel]:not([hidden])')
-     panel.querySelectorAll('video[aria-label]').forEach(v=>note('p',v.getAttribute('aria-label')))
+     const videos=panel.querySelectorAll('video[aria-label]')
+     if(!videos.length){catalog.classList.add('empty-view');return}
+     note('h2',name)
+     videos.forEach(v=>note('p',v.getAttribute('aria-label')))
+     return
+   }
+   const project=PROJECTS[k]
+   const heading=(project.role||'')+(project.id==='star-tree'?' (ING)':'')
+   if(about){
+     const h=about.querySelector('h2')
+     if(heading)h.textContent=heading
+     else{h.remove();about.removeAttribute('aria-labelledby');about.setAttribute('aria-label',title)}
+     notes.append(about)
    }else{
-     const project=PROJECTS[k]
-     if(project.role && !roleHeading)note('strong',project.role)
+     if(heading)note('h2',heading)
      if(name==='Final'&&project.desc)project.desc.forEach(p=>note('p',p))
-     if(!project.role)note('strong',name)
-
-     if(!project.desc)stage.querySelectorAll('video').forEach(v=>note('p',v.getAttribute('aria-label')))
    }
  }
 }
