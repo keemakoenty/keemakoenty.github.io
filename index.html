@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>keemakoen.cloud</title><meta property="og:title" content="keemakoen.cloud"><meta name="twitter:title" content="keemakoen.cloud">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>if(location.protocol==='file:'){const base=document.createElement('base');base.href='https://keemakoenty.github.io/';document.head.append(base)}</script><title>keemakoen.cloud</title><meta property="og:title" content="keemakoen.cloud"><meta name="twitter:title" content="keemakoen.cloud">
 <script>
 (() => {
   if (location.hostname !== 'keemakoenty.github.io' || location.pathname !== '/') return;
@@ -360,7 +360,160 @@ dialog:has(.camcorder-gallery){width:min(890px,94vw)}
 .journal-stills figcaption{margin-top:5px;color:#375575;font-size:11px;line-height:1.45;overflow-wrap:anywhere}
 .journal-stills+.journal-stills{margin-top:12px}
 </style>
-<main><section id="motion"><h2>VFX CLOUD <span>(8)</span></h2></section>
+<style>dialog:has(.catalog){
+ --bar:clamp(46px,4.2vw,64px);--foot:46px;
+ width:min(1420px,95vw);height:min(91svh,900px);max-height:96svh;
+ padding:0;background:white;color:#0b0b0b;box-shadow:none;overflow:hidden;
+ font:400 16px/1.45 Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+ letter-spacing:-.035em
+}
+dialog:has(.catalog)::backdrop{background:rgb(0 0 0 / .88)}
+dialog:has(.catalog)>nav{height:var(--bar);position:static;background:white;padding:0 1.4%;margin:0}
+dialog:has(.catalog) #heading svg{display:block;width:clamp(70px,7.6vw,106px)}
+dialog:has(.catalog)>nav button{border:0;width:40px;height:40px;position:relative;color:transparent;padding:0}
+dialog:has(.catalog)>nav button:before,dialog:has(.catalog)>nav button:after{content:"";position:absolute;inset:50% 12%;height:1.5px;background:black;transform:rotate(45deg)}
+dialog:has(.catalog)>nav button:after{transform:rotate(-45deg)}
+dialog:has(.catalog) #content{height:calc(100% - var(--bar))}
+.catalog{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:100%;height:calc(100% - var(--foot))}
+.catalog-stage,.catalog-info{min-width:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.catalog-stage{grid-area:1/2;border-left:1px solid;}
+.catalog-info{grid-area:1/1}
+.catalog .techniques{position:static;background:white}
+.catalog .project{font:inherit}
+.catalog .worktabs,.catalog .techniques nav{
+ display:flex;position:absolute;inset:0 16% auto;height:var(--bar);justify-content:center;align-items:center;
+ gap:clamp(14px,3vw,54px);padding:0;margin:0;background:transparent;border:0;flex-wrap:nowrap;z-index:4
+}
+.catalog .worktabs button,.catalog .techniques nav button,.catalog-links button{
+ display:block;flex:none;width:auto;border:0;background:none;color:inherit;
+ font:400 clamp(14px,1.48vw,23px)/1 Arial,sans-serif;letter-spacing:-.045em;text-transform:uppercase;padding:0;min-height:40px
+}
+.catalog .worktabs [aria-pressed=true],.catalog .techniques nav [aria-selected=true],.catalog-links button[aria-current]{
+ text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em
+}
+.catalog-links{display:flex;position:relative;align-items:center;justify-content:space-evenly;gap:24px;
+ height:var(--foot);padding:0 2%;border-top:1px solid;overflow-x:auto;scrollbar-width:thin}
+.catalog-links button{font-size:clamp(13px,1.12vw,17px);text-transform:none;letter-spacing:-.025em;white-space:nowrap}
+.catalog-notes{padding:3.5% 3.6% 7%;font-size:clamp(17px,1.67vw,25px);line-height:1.47;letter-spacing:-.048em;word-break:keep-all;overflow-wrap:anywhere}
+.catalog-notes .project-about{position:static;width:auto;margin:0;padding:0;text-align:left;font:inherit;letter-spacing:inherit;max-width:none}
+.catalog-notes h2,.catalog-notes strong{display:block;text-align:center;margin:0 0 7%;padding:0;border:0;font:400 1em/1.25 Arial,sans-serif;text-transform:uppercase;letter-spacing:-.04em}
+.catalog-notes p{margin:0 0 1em;white-space:pre-line;text-wrap:pretty}
+.catalog-notes p span{display:inline}
+.catalog-notes figcaption b{display:block;margin:0 0 1em}
+.catalog-dates{display:flex;flex-wrap:wrap;gap:12px}
+.catalog-dates button{border:none;font:inherit}
+.catalog .screen{container-type:inline-size}
+.spread-poster{display:flex;min-height:calc(min(91svh,900px) - var(--bar) - var(--foot) - 2px);flex-direction:column;justify-content:space-between;gap:3cqw;padding:4.5cqw 0}
+.spread-title{display:flex;justify-content:space-between;margin-inline:6%;font:900 10.5cqw/.95 Arial,sans-serif;color:transparent;-webkit-text-stroke:max(1px,.27cqw) black}
+.spread-title.long{font-size:9cqw}
+.spread-media{margin-block:auto}
+.catalog .project video.vfx-video{display:block;height:auto;aspect-ratio:auto;object-fit:contain;background:white;max-height:calc(91svh - var(--bar) - var(--foot) - 36cqw)}
+.catalog .project .vfx-video-stack video{max-height:none}
+.catalog .project .vfx-video-stack{gap:1px}
+.catalog .dbd-cover{width:90%;background:white;border:1px dashed #aaa}
+.catalog .screen:has(.vfx-still),.catalog .screen:has(.planet-log){padding:3.6%}
+.catalog .planet-log{margin-top:0}
+.catalog .planet-log li{grid-template-columns:minmax(52px,17%) minmax(0,1fr)}
+.catalog .planet-log .planet-date{color:inherit}
+.catalog .technique-grid:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+.catalog .technique-slot:not(video){filter:grayscale(1)}
+@media(max-width:800px){
+ dialog:has(.catalog){--bar:90px;height:94svh;width:96vw;--foot:44px}
+ dialog:has(.catalog)>nav{align-items:flex-start;padding:4px 9px}
+ dialog:has(.catalog) #heading svg{margin:6px 3px;width:76px}
+ .catalog .worktabs,.catalog .techniques nav{inset:45px 0 auto;justify-content:space-evenly;gap:0;height:44px}
+ .catalog .worktabs button,.catalog .techniques nav button{font-size:clamp(12px,3.55vw,17px)}
+ .catalog{display:block;overflow:auto}
+ .catalog-stage,.catalog-info{overflow:visible;border:none}
+ .catalog-stage:not(:has(.screen:empty)){border-bottom:1px solid}
+ .spread-poster{min-height:0;gap:4cqw}
+ .catalog .project video.vfx-video{max-height:55svh}
+ .catalog-notes{padding:5%;font-size:17px}
+ .catalog-notes h2{margin-bottom:6%}
+ .catalog-links{justify-content:flex-start;padding:0 14px}
+}
+
+.catalog-tools{display:flex;align-items:center;padding:15px 3.6%;font-size:clamp(14px,1.25vw,19px);letter-spacing:-.03em;line-height:1.25}
+.catalog-tools span{padding-right:.85em;margin-right:.85em;border-right:1px solid}
+@media(min-width:801px){
+ .catalog-info:has(.catalog-tools){display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+ .catalog-info:has(.catalog-tools) .catalog-notes{overflow:auto;scrollbar-width:thin;padding-bottom:0}
+}
+@media(max-width:800px){.catalog-tools{padding:0 5% 20px}}
+/* Process views */
+.catalog[data-view] button{font-family:inherit}
+.catalog[data-view] .catalog-notes>button,.catalog .journal-index button,.catalog .journal-film button,.catalog .frame-grid button{border:none;text-align:left}
+.catalog:not([data-view="About"]):not([data-view="Final"]) .catalog-notes{font-size:clamp(15px,1.24vw,19px);padding-bottom:18px}
+.catalog .catalog-notes>h2{font-size:clamp(18px,1.55vw,24px);margin-bottom:1.25em}
+.catalog[data-view="Behind"]{grid-template-columns:31% 69%}
+.catalog .journal-index{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid}
+.catalog .journal-index button{border-bottom:1px solid #ccc;padding:12px 0;font-size:1.12em}
+.catalog .journal-index button:after,.process-link:after{content:'↗';float:right;margin-right:12px}
+.catalog .journal-film{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:22px}
+.catalog .journal-film button{padding:0}
+.journal-film img{display:block;aspect-ratio:1;object-fit:cover}
+.catalog .planet-log{max-width:none;margin:0;font-size:clamp(15px,1.25vw,19px);line-height:1.57;letter-spacing:-.032em}
+.catalog .planet-log li{display:block;border-bottom:1px solid #111;padding:18px 0 22px}
+.catalog .planet-log li:first-child{padding-top:0}
+.catalog .planet-log li:focus{outline:none}
+.catalog .planet-log li:focus .planet-date{background:black;color:white}
+.catalog .planet-log .planet-date{display:inline-block;font-size:1.32em;font-weight:400;line-height:1.4;margin-bottom:12px}
+.catalog .planet-log h3{font-size:1.1em}
+.catalog .planet-log li:before{content:attr(data-item);float:right;font:700 2.3em/1 Arial;color:transparent;-webkit-text-stroke:1px black}
+.catalog .planet-log h2[hidden]{display:none}
+.catalog .planet-log img{background:white}
+.catalog[data-view="Still"]{grid-template-columns:38% 62%}
+.catalog .frame-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px 10px}
+.catalog .frame-grid button{padding:0;min-width:0;font-size:14px;line-height:1.4}
+.catalog .frame-grid img{display:block;aspect-ratio:16/9;object-fit:cover;margin-bottom:6px}
+.catalog .frame-grid [aria-current] img{outline:2px solid;outline-offset:2px}
+.frame-label{display:inline;margin-left:.55em}
+.catalog .vfx-still-controls{margin:12px 0;display:flex;align-items:center;justify-content:space-between;border-block:1px solid;padding:4px 0}
+.catalog .vfx-still-controls button{border:none;padding:6px 0}
+.catalog .screen figcaption{line-height:1.6;font-size:clamp(16px,1.34vw,21px)}
+.catalog .screen figcaption p{white-space:pre-line}
+.catalog[data-view="Breakdown"]{grid-template-columns:62% 38%}
+.catalog[data-view="Breakdown"] .catalog-stage{grid-column:1;border:0;border-right:1px solid}
+.catalog[data-view="Breakdown"] .catalog-info{grid-column:2}
+.catalog[data-view="Breakdown"]:has(.is-portrait,.is-three-by-four){grid-template-columns:48% 52%}
+.catalog[data-view="Breakdown"] :is(.project,.screen){height:100%}
+.catalog[data-view="Breakdown"] .screen{display:flex;flex-direction:column;justify-content:center}
+.catalog[data-view="Breakdown"] .project video.vfx-video{width:100%;height:calc(100% - 46px);max-height:none;object-fit:contain}
+.clip-meta,.archive-label,.process-heading{font:14px/1.45 Arial,sans-serif;text-transform:uppercase;letter-spacing:.025em;padding:12px 0;border-top:1px solid}
+.clip-meta,.archive-label{text-align:center}
+.catalog .catalog-notes .process-link{width:100%;display:flex;gap:12px;align-items:center;border-top:1px solid #999;padding:9px 0;letter-spacing:-.03em;white-space:pre-wrap}
+.process-link img{width:26%;aspect-ratio:16/9;object-fit:cover}
+.process-link:after{margin-left:auto}
+.catalog .screen>img{height:auto;max-height:65svh;object-fit:contain;background:white}
+@media(min-width:801px){
+ .catalog.shooting[data-view="Final"] .catalog-notes{font-size:clamp(15px,min(1.44vw,2.28svh),21px);line-height:1.46;padding-top:2.9%}
+ .catalog.shooting[data-view="Final"] :is(h2,strong,p){margin-bottom:.92em}
+ .catalog.shooting[data-view="Final"] strong{font-size:.88em}
+}
+@media(max-width:800px){
+ .catalog[data-view="Breakdown"] :is(.project,.screen){height:auto}
+ .catalog[data-view="Breakdown"] .project video.vfx-video{height:auto;max-height:58svh}
+ .catalog[data-view="Breakdown"] .catalog-stage{border-right:none;border-bottom:1px solid}
+ .catalog .journal-index button{font-size:14px}
+ .catalog .planet-log li{padding-block:16px}
+ .catalog[data-view="Behind"]{display:flex;flex-direction:column}
+ .catalog[data-view="Behind"] .catalog-info{order:-1}
+ .catalog[data-view="Behind"]>div{flex:none}
+ .catalog .journal-film{display:none}
+ .catalog[data-view="Behind"] .catalog-notes{padding-bottom:0}
+ .catalog[data-view="Behind"] .catalog-notes :is(h2,strong){margin-bottom:10px}
+ .catalog .journal-index{grid-template-columns:repeat(2,1fr)}
+ .catalog .journal-index button{padding:7px 0}
+}
+
+.catalog .catalog-notes .journal-preview{width:100%;padding:12px 0 0}
+.catalog .journal-preview img{display:block;width:100%;max-height:32svh;object-fit:contain}
+.catalog[data-view] .project .screen.archive-screen{height:auto;display:block}
+.catalog .archive-screen img{margin-bottom:8px}
+.catalog[data-view="Behind"] .catalog-notes{padding-inline:6%}
+.catalog .process-link+.process-link{border-top:1px solid #ccc}
+@media(max-width:800px){.catalog[data-view="Behind"] .journal-preview{display:none}}
+</style><main><section id="motion"><h2>VFX CLOUD <span>(8)</span></h2></section>
 <aside>This site is a personal archive of VFX work, references, and the things I keep coming back to, a cloud for what I make and a shelf for what I love. It's meant for wandering, not scrolling past. No ads, no pop-ups, no newsletter asks. There's no order and no theme, just a space to drift through and find something by accident.</aside>
 <section id="etc"><h2>Archiving <span>(4)</span></h2></section>
 <footer><h2>Contact <span>✳</span></h2><a href="https://www.instagram.com/keemakoen/" target="_blank" rel="noopener"><span class="mark">◎</span>Instagram</a><a href="mailto:keemakoen@gmail.com"><span class="mark">✉</span>Email</a></footer></main>
@@ -1579,11 +1732,223 @@ VFX_WORKS.push({
  }
 })
 VFX_WORKS.push(...upcomingProjects.map(({id})=>({journal:id,stills:[]})))
+function cloudLayout(k,markup){
+ const keys=[...order,null]
+ const title=k===null?'Technics':PROJECTS[k].title
+ openPage('VFX Cloud',`<div class="catalog">
+   <div class="catalog-stage">${markup}</div>
+   <div class="catalog-info"><div class="catalog-notes"></div></div>
+ </div><div class="catalog-links" role="group" aria-label="VFX Cloud"></div>`)
+ box.setAttribute('aria-label','VFX Cloud · '+title)
+ $('#heading').innerHTML=`<svg viewBox="0 0 108 38" role="img" aria-label="keemakoen" fill="none" stroke="currentColor" stroke-width=".82" font-family="Arial,sans-serif" font-size="20" font-weight="900">
+ <text x="1 24 39 72 91" y="16">KEEMA</text><text x="1 16 57 91" y="35">KOEN</text></svg>`
+ const links=body.querySelector('.catalog-links')
+ keys.forEach((key,i)=>{
+   const b=btn(key===null?'Technics':PROJECTS[key].title,()=>{
+     if(key===k)return
+     if(key===null)showTechnics()
+     else showWork(key)
+     body.querySelector('.catalog-links [aria-current]').focus({preventScroll:true})
+   })
+
+   if(key===k)b.setAttribute('aria-current','page')
+   links.append(b)
+ })
+ const active=links.querySelector('[aria-current]')
+ if(links.scrollWidth>links.clientWidth)links.scrollLeft=active.offsetLeft-12
+ const notes=body.querySelector('.catalog-notes')
+ if(PROJECTS[k]?.id==='shooting-star'){
+   notes.insertAdjacentHTML('afterend','<div class="catalog-tools"><span>Tool</span>After Effects, Codex, Claude</div>')
+ }
+ const stage=body.querySelector('.catalog-stage')
+ function note(tag,value){
+   const item=el(tag)
+   item.textContent=value
+   notes.append(item)
+   return item
+ }
+ return function info(name){
+   stage.scrollTop=notes.scrollTop=notes.parentElement.scrollTop=0
+   notes.replaceChildren()
+   stage.parentElement.scrollTop=0
+   const screen=stage.querySelector('.screen')
+   const catalog=stage.parentElement
+   screen?.classList.remove('archive-screen')
+   catalog.dataset.view=name
+   catalog.classList.toggle('shooting',PROJECTS[k]?.id==='shooting-star')
+   if(k!==null && ['Behind','Still','Breakdown'].includes(name)){
+     const work=VFX_WORKS[k]
+     const tab=n=>stage.querySelectorAll('.worktabs button')[n].click()
+     const num=n=>String(n).padStart(2,'0')
+     const label=(text,parent,cls)=>{
+       const b=el('div')
+       b.className=cls
+       b.textContent=text
+       parent.append(b)
+       return b
+     }
+     const stillPath=n=>work.key+'-'+num(n)+'.jpg'
+     const thumb=(parent,src,alt='')=>{
+       const img=el('img')
+       img.alt=alt
+       img.src=src
+       parent.prepend(img)
+     }
+     note('h2',title)
+     if(name==='Behind'){
+       const log=screen.querySelector('.planet-log')
+       const rows=[...log.querySelectorAll('li')]
+       note('strong',log.querySelector('h2').textContent)
+       log.querySelector('h2').hidden=true
+       const dates=note('div','')
+       dates.className='journal-index'
+       rows.forEach((li,i)=>{
+         const date=li.querySelector('.planet-date').textContent
+         const link=btn(date,()=>{
+           li.scrollIntoView({block:'start'})
+           li.focus({preventScroll:true})
+         })
+         li.tabIndex=-1
+         li.dataset.item=num(i+1)
+         dates.append(link)
+       })
+       if(work.stills.length){
+         const film=note('div','')
+         film.className='journal-film'
+         const count=Math.min(work.stills.length,6)
+         const picks=Array.from({length:count},(_,i)=>Math.round(i*(work.stills.length-1)/(count-1)))
+         for(const i of picks){
+           const [number,caption]=work.stills[i]
+           const link=btn('',()=>openFrame(i))
+           thumb(link,stillPath(number),caption)
+           film.append(link)
+         }
+       }
+       else{
+         for(const photo of stage.querySelectorAll('.planet-log img')){
+           const preview=btn('',()=>photo.scrollIntoView({block:'center'}))
+           preview.className='journal-preview'
+           preview.append(photo.cloneNode())
+           notes.append(preview)
+         }
+       }
+       return
+     }
+     function openFrame(i){
+       tab(2)
+       const target=notes.querySelectorAll('.frame-grid button')[i]
+       target.click()
+       target.focus({preventScroll:true})
+       if(matchMedia('(min-width:801px)').matches)target.scrollIntoView({block:'nearest'})
+     }
+     const frames=work.stills
+     if(!frames.length){
+       const journal=document.getElementById(work.journal+'-journal').content
+       const photos=[...journal.querySelectorAll('img')]
+       const first=photos[photos.length-1]
+       note('strong',name)
+       if(!screen.querySelector('video')){
+         screen.classList.add('archive-screen')
+         label(name==='Still'?'From the archive':'Work in progress',screen,'archive-label')
+         for(const photo of photos)screen.append(photo.cloneNode())
+       }else if(first){
+         const preview=btn('',()=>tab(3))
+         preview.append(first.cloneNode())
+         preview.className='journal-preview'
+         notes.append(preview)
+         note('p',name==='Still'?'Behind에 남긴 작업 이미지입니다.':'브레이크다운 영상은 준비 중입니다. 제작 과정은 Behind에서 볼 수 있습니다.')
+       }
+       for(const item of journal.querySelectorAll('li')){
+         const link=btn([item.querySelector('.planet-date')?.textContent,item.querySelector('h3')?.textContent].filter(Boolean).join('  /  '),()=>{
+           const index=[...journal.querySelectorAll('li')].indexOf(item)
+           tab(3)
+           notes.querySelectorAll('.journal-index button')[index].click()
+         })
+         link.className='process-link'
+         notes.append(link)
+       }
+       notes.append(btn('Behind ↗',()=>tab(3)))
+       return
+     }
+     if(name==='Still'){
+       const strip=screen.querySelector('.vfx-still-strip')
+       strip.className='frame-grid'
+       notes.append(strip)
+       for(const [i,button] of [...strip.children].entries()){
+         const [n,caption]=frames[i]
+         thumb(button,stillPath(n))
+         label(caption,button,'frame-label')
+         button.addEventListener('click',()=>{catalog.scrollTop=stage.scrollTop=0})
+       }
+       const caption=screen.querySelector('figcaption')
+       screen.append(caption)
+       return
+     }
+     label('Breakdown  /  '+num(frames.length)+' stages',notes,'process-heading')
+     frames.forEach(([n,caption,detail,step],i)=>{
+       const link=btn(num(step??i+1)+'   '+caption,()=>openFrame(i))
+       link.className='process-link'
+       thumb(link,stillPath(n))
+       notes.append(link)
+     })
+     const video=screen.querySelector('video')
+     if(video){
+       const meta=label('Breakdown',screen,'clip-meta')
+       function updateMeta(){
+         if(video.videoWidth)meta.textContent=video.videoWidth+' × '+video.videoHeight+'   /   '+video.duration.toFixed(1)+' s   /   Loop ↻'
+       }
+       video.addEventListener('loadedmetadata',updateMeta)
+       updateMeta()
+     }
+     return
+   }
+
+   if(screen && (name==='About'||name==='Final') && screen.childElementCount){
+     const poster=el('div')
+     poster.className='spread-poster'
+     const words=title.toUpperCase().split(' ')
+     function line(text){
+       const row=el('div')
+       row.className='spread-title'
+       row.setAttribute('aria-hidden','true')
+       const groups={DREAM:['D','REA','M'],PLANET:['PL','AN','E','T'],SHOOTING:['SH','OO','T','ING'],FLOWER:['F','LO','WE','R'],ENERGY:['EN','E','RG','Y'],HOUSE:['H','OU','SE'],FIREWORK:['FI','RE','W','ORK'],BREAKDOWN:['BR','EAK','DO','WN']}
+       if(text.length>7)row.classList.add('long')
+       for(const group of groups[text]||text){
+         const part=el('span')
+         part.textContent=group
+         row.append(part)
+       }
+       return row
+     }
+     const media=el('div')
+     media.className='spread-media'
+     for(const child of [...screen.children])if(!child.matches('.project-about'))media.append(child)
+     poster.append(line(words[0]),media,line(words[1]||name.toUpperCase()))
+     screen.prepend(poster)
+   }
+   const about=body.querySelector('.screen .project-about')
+   if(about){notes.append(about);return}
+   note('h2',title)
+   if(k===null){
+     note('strong',name)
+     const panel=stage.querySelector('[role=tabpanel]:not([hidden])')
+     panel.querySelectorAll('video[aria-label]').forEach(v=>note('p',v.getAttribute('aria-label')))
+   }else{
+     const project=PROJECTS[k]
+     if(project.role)note('strong',project.role)
+     if(name==='Final'&&project.desc)project.desc.forEach(p=>note('p',p))
+     if(!project.role)note('strong',name)
+
+     if(!project.desc)stage.querySelectorAll('video').forEach(v=>note('p',v.getAttribute('aria-label')))
+   }
+ }
+}
+
 function showWork(k){
  const project=PROJECTS[k]
  const work=VFX_WORKS[k]
  const position=order.indexOf(k)
- openPage('0'+(position+1)+' / '+project.title,'<div class="project"><div class="tabs worktabs" role="group"></div><div class="screen"></div></div>')
+ const info=cloudLayout(k,'<div class="project"><div class="tabs worktabs" role="group"></div><div class="screen"></div></div>')
  const tabs=body.querySelector('.worktabs')
  const screen=body.querySelector('.screen')
  tabs.setAttribute('aria-label',project.title)
@@ -1681,12 +2046,13 @@ function showWork(k){
    if(about)screen.append(about.content.cloneNode(true))
   }
  }
- for(const name of [firstTab,'Breakdown','Still','Behind'])tabs.append(btn(name,()=>display(name)))
- display(firstTab)
+ for(const name of [firstTab,'Breakdown','Still','Behind'])tabs.append(btn(name,()=>{display(name);info(name)}))
+ display(firstTab);info(firstTab)
 }
 initCloud()
 function showTechnics() {
- openPage('Technics', $('#technics-template').innerHTML)
+ const info=cloudLayout(null, $('#technics-template').innerHTML)
+ info("Roto")
  const compGrid = body.querySelector('#comp-grid')
  const compFilters = [...body.querySelectorAll('[data-comp-filter]')]
  const compWork = [...compGrid.querySelectorAll('[data-comp-category]')]
@@ -1715,7 +2081,8 @@ function showTechnics() {
        else video.pause()
      })
    })
-   if (focus) techniqueTabs[index].focus()
+   info(techniqueTabs[index].textContent)
+  if (focus) techniqueTabs[index].focus()
  }
  techniqueTabs.forEach((tab, index) => {
    tab.addEventListener('click', () => selectTechnique(index))
