@@ -486,8 +486,7 @@ dialog:has(.catalog) #content{height:calc(100% - var(--bar))}
 .process-link:after{margin-left:auto}
 .catalog .screen>img{height:auto;max-height:65svh;object-fit:contain;background:white}
 @media(min-width:801px){
- .catalog.shooting[data-view="Final"] .catalog-notes{font-size:clamp(15px,min(1.44vw,2.28svh),21px);line-height:1.46;padding-top:2.9%}
- .catalog.shooting[data-view="Final"] :is(h2,strong,p){margin-bottom:.92em}
+ .catalog:is([data-view="Final"],[data-view="About"]) .catalog-notes p{margin-bottom:.92em}
 
 }
 @media(max-width:800px){
@@ -519,19 +518,18 @@ dialog:has(.catalog) #content{height:calc(100% - var(--bar))}
  font-size:clamp(19px,1.72vw,26px);font-weight:700;letter-spacing:-.035em
 }
 @media(min-width:801px){
- .catalog.shooting[data-view="Final"] .catalog-notes{padding-top:0}
  .catalog:is([data-view="Final"],[data-view="About"],:has(.techniques)) .catalog-notes h2{min-height:4.1em;margin-bottom:.1em}
 }
 
 
-.catalog:is([data-view="About"],:has(.techniques)) .catalog-notes{font-size:clamp(15px,min(1.44vw,2.28svh),21px);line-height:1.46;padding-top:0}
+.catalog:is([data-view="Final"],[data-view="About"],:has(.techniques)) .catalog-notes{font-size:clamp(15px,min(1.44vw,2.28svh),21px);line-height:1.46;padding-top:0}
 .catalog .techniques .technique-slot:not(video){display:none}
 .catalog .dbd-cover{border:0;background:none}
 .catalog.empty-view .catalog-stage,.catalog.empty-view .catalog-notes{padding:0}
 .catalog.empty-view .screen{padding:0}
 .catalog.empty-view .catalog-tools{display:none}
 @media(max-width:800px){
- .catalog:is([data-view="About"],:has(.techniques)) .catalog-notes{font-size:17px;padding-top:5%}
+ .catalog:is([data-view="Final"],[data-view="About"],:has(.techniques)) .catalog-notes{font-size:17px;padding-top:5%}
  .catalog.empty-view .catalog-stage{border:0}
 }
 </style><main><section id="motion"><h2>VFX CLOUD <span>(8)</span></h2></section>
@@ -1812,7 +1810,6 @@ function cloudLayout(k,markup){
    const catalog=stage.parentElement
    catalog.classList.remove('empty-view')
    catalog.dataset.view=name
-   catalog.classList.toggle('shooting',PROJECTS[k]?.id==='shooting-star')
    if(k!==null && ['Behind','Still','Breakdown'].includes(name)){
      const work=VFX_WORKS[k]
      const tab=n=>stage.querySelectorAll('.worktabs button')[n].click()
@@ -1950,14 +1947,13 @@ function cloudLayout(k,markup){
      return
    }
    const project=PROJECTS[k]
-   const heading=(project.role||'')+(project.id==='star-tree'?' (ING)':'')
+   const category=['shooting-star','firework'].includes(project.id)?'AI VFX':'3D VFX'
+   const heading=category+(project.id==='star-tree'?' (ING)':'')
    if(about){
-     const h=about.querySelector('h2')
-     if(heading)h.textContent=heading
-     else{h.remove();about.removeAttribute('aria-labelledby');about.setAttribute('aria-label',title)}
+     about.querySelector('h2').textContent=heading
      notes.append(about)
    }else{
-     if(heading)note('h2',heading)
+     note('h2',heading)
      if(name==='Final'&&project.desc)project.desc.forEach(p=>note('p',p))
    }
  }
