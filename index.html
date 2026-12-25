@@ -448,7 +448,7 @@ dialog:has(.catalog) #content{height:calc(100% - var(--bar))}
 .process-link:after{content:'↗';float:right;margin-right:12px}
 .catalog .planet-log{max-width:none;margin:0;font-size:clamp(15px,1.25vw,19px);line-height:1.57;letter-spacing:-.032em}
 .catalog .planet-log li{display:block;border-bottom:1px solid #111;padding:18px 0 22px}
-
+.catalog .planet-log li:first-child{padding-top:0}
 .catalog .planet-log .planet-date{display:inline-block;font-size:1.32em;font-weight:400;line-height:1.4;margin-bottom:12px}
 .catalog .planet-log h3{font-size:1.1em}
 .catalog .planet-log h2[hidden]{display:none}
@@ -527,40 +527,27 @@ dialog:has(.catalog) #content{height:calc(100% - var(--bar))}
 .catalog[data-view="Behind"]{display:block;overflow:auto}
 .catalog[data-view="Behind"] .catalog-info{display:none}
 .catalog[data-view="Behind"] .catalog-stage{border:0;overflow:visible}
-.catalog[data-view="Behind"] .screen{padding:0 3.6%}
-.catalog .journal{max-width:1320px;margin:auto;font:400 clamp(15px,1.2vw,18px)/1.55 Arial,"Malgun Gothic",sans-serif;letter-spacing:-.015em;word-break:normal}
-.catalog .journal ol>li{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:5%;padding:clamp(28px,3vw,48px) 0;border-color:#aaa}
-.catalog .journal ol>li:last-child{border:0}
-.journal-meta{display:flex;align-items:center;gap:18px;margin-bottom:17px;min-height:24px}
-.catalog .journal .planet-date{font:500 12px/1.5 "Courier New",monospace;letter-spacing:.065em;text-transform:uppercase;margin:0;padding:0;display:flex;align-items:center;gap:10px}
-.catalog .journal .planet-date:before{content:"";display:block;width:22px;height:1px;background:currentColor}
-.catalog .journal-lang{padding:3px 0;border:none;font-size:12px;color:#555;text-decoration:underline;text-underline-offset:3px}
-.catalog .journal .journal-copy>h3{font:500 clamp(28px,2.75vw,44px)/1.06 Arial,"Malgun Gothic",sans-serif;letter-spacing:-.055em;margin:0;overflow-wrap:anywhere;text-wrap:balance}
-.catalog .journal-body{color:#333;overflow-wrap:anywhere}
-.catalog .journal-copy .journal-body:not(:empty){margin-top:20px}
-.catalog .journal-body p{margin:0 0 .9em}
-.catalog .journal-body p:last-child{margin-bottom:0}
-.journal-media{display:grid;grid-template-columns:1fr;gap:12px;align-content:start}
-.catalog .journal-media figure{margin:0;min-width:0}
-.catalog .journal-media img,.catalog .journal-media video.vfx-video{width:100%;height:auto;max-height:54svh;object-fit:contain;background:white}
-.catalog .journal-media figure figcaption{font:12px/1.4 Arial,sans-serif;margin-top:7px;letter-spacing:0;color:#555}
-.journal-media:has(figure:nth-child(2)){grid-template-columns:1fr 1fr;align-items:center}
-.journal-media:has(figure:nth-child(3)) figure:first-child{grid-column:1/-1}
-.catalog .journal-media:has(figure:nth-child(3)) figure:first-child img{max-height:32svh}
-@media(max-width:720px){
- .catalog[data-view="Behind"] .screen{padding:0 5%}
- .catalog .journal ol>li{grid-template-columns:1fr;gap:18px;padding:24px 0}
- .journal-meta{justify-content:space-between;margin-bottom:10px}
- .catalog .journal-copy .journal-body:not(:empty){margin-top:13px}
- .journal-media{gap:7px}
- .catalog .journal-media figure figcaption{font-size:11px}
+.catalog[data-view="Behind"] .screen{padding:0 4% 40px}
+.catalog .planet-log{max-width:960px;margin:auto}
+.catalog .planet-log>h2{display:block;text-align:center;font:bold clamp(19px,1.72vw,26px)/1.25 Arial,sans-serif;text-transform:uppercase;letter-spacing:-.035em;padding:1.25em 0;margin:0}
+.catalog .planet-log ol>li{display:grid;grid-template-columns:minmax(110px,17%) minmax(0,1fr);gap:16px;padding:24px 0;border-color:#aaa}
+.catalog .planet-log ol>li:first-child{padding-top:0}
+.catalog .planet-log ol>li:last-child{border-bottom:0}
+.catalog .planet-log .planet-date{font-size:1.12em;line-height:1.45;margin:0;padding:0}
+.catalog .planet-log h3{margin-bottom:10px}
+.catalog .planet-log .log-frame{max-width:560px;margin-bottom:12px;height:auto;max-height:42svh;object-position:left}
+.catalog .planet-log .journal-stills{max-width:100%}
+.catalog .planet-log figure figcaption{font-size:14px}
+@media(max-width:680px){
+ .catalog .planet-log ol>li{grid-template-columns:1fr;gap:8px;padding:18px 0}
+ .catalog .planet-log .planet-date{font-weight:700}
 }
 /* Technics catalog */
 .catalog.tech-catalog{grid-template-columns:25% 50% 25%;font-family:Arial,"Malgun Gothic",sans-serif}
 .tech-catalog .catalog-info{grid-column:1}
 .tech-catalog .catalog-stage{grid-column:2;border-inline:1px solid}
 .tech-details{grid-column:3;overflow:auto;padding:0 7%}
-.tech-catalog .catalog-info .catalog-notes{padding:0 7% 20px}
+.tech-catalog .catalog-info .catalog-notes{padding:18px 7% 20px}
 .tech-catalog .catalog-info .catalog-notes h2,.tech-current,.tech-details h2{
  display:flex;align-items:center;justify-content:center;text-align:center;
  letter-spacing:-.02em;text-transform:none;margin:0;padding:0;border:none;
@@ -613,7 +600,7 @@ dialog:has(.catalog) #content{height:calc(100% - var(--bar))}
   </nav>
   <div class="technique-grid" role="tabpanel" id="technique-roto" aria-labelledby="tab-roto">
     <video autoplay loop muted playsinline class="technique-slot technique-video" src="roto-1-no-word.mp4" aria-label="Roto 1" preload="metadata"></video>
-    <video autoplay loop muted playsinline class="technique-slot technique-video" src="roto-2-breakdown.mp4" aria-label="Roto 2 Breakdown" preload="metadata"></video>
+    <video autoplay loop muted playsinline class="technique-slot technique-video" src="roto-2-breakdown.mp4" aria-label="Roto 2" preload="metadata"></video>
     <video autoplay loop muted playsinline class="technique-slot technique-video" src="roto-3-hair-correction.mp4" aria-label="Roto 3 - Hair Correction" preload="metadata"></video>
     <div class="technique-slot" aria-hidden="true"></div>
     <div class="technique-slot" aria-hidden="true"></div>
@@ -1817,115 +1804,6 @@ VFX_WORKS.push({
  }
 })
 VFX_WORKS.push(...upcomingProjects.map(({id})=>({journal:id,stills:[]})))
-function renderJournal(log,work){
- const breakdown=['Breakdown Edit','I connected Claude to After Effects and cut the original plate and final shot into a breakdown.']
- const notes=['Production Notes','I documented the problems I ran into and the approaches I tried in Figma.']
- const copy={
-  dream:[
-   ['Seoul Landmarks'],
-   ['City Lights'],
-   ['Cryptomatte & Camera','After Effects couldn’t select the Cryptomatte IDs. With Claude, I separated the Octane render IDs and made black mattes for the landmarks.','The light on the M made it look washed out, so I switched it off. I placed two elements at random on either side, timed the camera to the logo, documented my render passes and rendered frames 0–22.'],
-   ['Warp Tunnel','I rendered frames 23–61, added a gradient and glow, then precomposed Dream Planet. I followed a tutorial and used Codex to write a JSX script for the tunnel and zoom transition.','After reviewing the transition, I enlarged the type and pushed the animation further in Cinema 4D.'],
-   breakdown,
-   ['Fog & Logo Motion','I used MCP to script two layers of fog between the city and the background. In Cinema 4D, I adjusted the F-curves and moved the logo out of the opening frame before rendering again.'],
-   notes,
-   ['Starlight','I added star particles behind the city and applied glow and motion blur to the logo. I used Claude to make the breakdown.'],
-   ['Night Textures','One building at the bottom of the frame stood out against the night sky. A layer of black fog softened its texture.'],
-   ['Final Upload']
-  ],
-  acro:[
-   ['Glass & Refraction','I split the front of the bear’s head into a separate object, FRONT_GLASS, and assigned a material and render layer ID. I isolated the glass with Cryptomatte and exported alpha and reflection passes. The environment stayed visible in reflections only.',
-    'In Octane, I set transmission to 1.0, roughness to 0–0.02 and IOR to 1.2–1.33. I enabled Affect Alpha and Fake Shadows, then used Thin Wall on the Universal material to reduce distortion.',
-    'In After Effects, I layered reflections over DeMain, masked the hologram to the glass and added a blurred duplicate. The refraction pass gave it a slight ripple. I also tested edge falloff and cyan reflections.',
-    'The glass turned white where the EXR highlights clipped. Switching from 16 to 32 bpc brought the detail back.'],
-   ['Selective Grading','I isolated the glass and the bear’s skin with Cryptomatte, graded them separately and added refraction to the front panel.'],
-   ['The Bear & the Room','I finished the bear model and used ChatGPT to explore a living room overlooking the Han River.'],
-   breakdown,notes
-  ],
-  'energy-flower':[
-   ['Petal Studies','I filmed the plate at Nolbit Plaza by Jungnangcheon. Back in Cinema 4D, I rearranged the flowers and shaped each one by toggling three outer layers, two inner layers and a center. I alternated three material colors across the petals.',
-   'I put a Displacer under each petal. The lighting hid the movement, so I raised the noise animation speed from 0.02 to 0.2. I set up 32-bit output for Cryptomatte, Z-depth, Denoised Beauty and Reflection.'],
-   ['Energy Flow','I rendered the lost shot again and adjusted the leaves with Cryptomatte. With help from Codex, I animated a vertical stream of light in After Effects.'],
-   breakdown,notes
-  ],
-  'star-tree':[
-   ['Oak Study'],
-   ['Seoul Forest','On my second shoot at Starlight Plaza, the chair and doll were gone. I still had to frame around small objects scattered across the square.'],
-   ['Light on the Ground','I graded the sky and ground in the tilt-up shot with Lume, then isolated the trunk and leaves with Cryptomatte.','I learned Trim Paths to animate blue light along a mask. I still couldn’t get the light to hug the ground or glow quite like starlight.'],
-   breakdown,notes
-  ],
-  'shooting-star':[
-   ['Matte Painting','I generated the aurora and the two halves of the city in Midjourney. In Photoshop, I matched their colors, placed the figure on the roof and painted a contact shadow.'],
-   ['2.5D Parallax','The first and last frames stretched beyond a single image. I extended the city and sky for a four-second move at 24 fps, then separated the rooftop from the skyline so each could move at its own speed.'],
-   ['Matchmove & Matte','The figure slid across the roof and the edges looked noisy. I upscaled the figure, refined the matte and isolated the roof beneath her feet to anchor the shot. A light wrap picked up the colors of the aurora.'],
-   ['Aurora & Haze','I let the aurora sway like a curtain overhead and eased the motion near the horizon to keep the skyline steady. Haze, particles and a fine rim of light finished the shot.']
-  ],
-  firework:[
-   ['Fireworks Test','I wanted the fireworks to burst outward in every direction above the grandstand. The first Codex test revealed individual cutouts one by one instead.'],
-   ['My Dance Moves Are Getting Worse']
-  ],
-  dbd:[['Ideation & Mesh Cleanup','I explored shapes with the Brush tool and used Codex to clean up the FBX mesh.'],['AI Modeling & Layout']]
- }
- const captions={dream:['City silhouette · Frame 230','Title composite · Frame 372'],acro:['Bear wireframe','Han River view · ChatGPT','Window tracking markers'],firework:['First test']}
- const steps=copy[work.journal]
- const source=log.querySelector('ol').cloneNode(true)
- log.querySelector('h2').remove()
- log.classList.add('journal')
- const lang=btn('',()=>draw(log.lang!=='en'))
- lang.className='journal-lang'
- function draw(english){
-   log.lang=english?'en':'ko'
-   lang.textContent=english?'한국어':'English'
-   lang.setAttribute('aria-label',english?'한국어 원문 보기':'Read in English')
-   const list=source.cloneNode(true)
-   const captionsList=[...(captions[work.journal]||[])]
-   ;[...list.children].forEach((li,i)=>{
-     const [heading,...lines]=steps[i]
-     const date=li.querySelector('.planet-date')
-     const copy=li.querySelector('div')
-     const original=date.textContent.trim()
-     const top=el('div')
-     top.className='journal-meta'
-     const title=el('h3')
-     title.textContent=english?heading:copy.querySelector('h3')?.textContent||original
-     if(english){
-       date.textContent=work.key==='ss'?'Step '+String(i+1).padStart(2,'0'):original.replace('12월 19일','12.19').replace(/(\d+)\.(\d+)(?:\s+.*)?/g,(_,m,d)=>['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m-1]+' '+d.padStart(2,'0'))
-     }
-     top.append(date)
-     if(i===0)top.append(lang)
-     const text=el('div'),media=el('div')
-     text.className='journal-copy'
-     media.className='journal-media'
-     for(const asset of copy.querySelectorAll('img,video')){
-       const fig=el('figure')
-       const caption=asset.closest('figure')?.querySelector('figcaption')
-       fig.append(asset)
-       if(caption){
-         if(english)caption.textContent=captionsList.shift()||caption.textContent
-         fig.append(caption)
-       }
-       media.append(fig)
-     }
-     const bodyText=el('div')
-     bodyText.className='journal-body'
-     if(english){
-       for(const line of lines){const p=el('p');p.textContent=line;bodyText.append(p)}
-     }else{
-       copy.querySelector('h3')?.remove()
-       bodyText.append(...copy.querySelectorAll('h3,p'))
-     }
-     text.append(top)
-     if(english||title.textContent!==original)text.append(title)
-     if(media.children.length){
-       text.append(bodyText)
-       li.replaceChildren(text,media)
-     }else li.replaceChildren(text,bodyText)
-   })
-   log.replaceChildren(list)
- }
- draw(true)
-}
-
 // Thumbnail titles keyed by the original still file number.
 const stillTechniques={
  dp:{1:'Modeling',8:'Tower Matte',9:'Skyline Comp',2:'Lighting',10:'Emission Pass',6:'Sky Comp',3:'Pass Review',11:'Glass Shading',12:'Title CC',4:'Camera Timing',5:'Zoom Transition',13:'Logo Animation',7:'Final Comp'},
@@ -2018,6 +1896,7 @@ function cloudLayout(k,markup){
      }
      if(name==='Behind'){
        const log=screen.querySelector('.planet-log')
+       log.querySelector('h2').textContent=title
        const illustrations={ss:[1,5,6,9],ef:[1,6],dh:[6,8]}[work.key]
        if(illustrations)illustrations.forEach((n,i)=>{
          const entry=log.querySelectorAll('ol > li')[i]?.querySelector('div')
@@ -2029,7 +1908,6 @@ function cloudLayout(k,markup){
          img.className='log-frame'
          entry.querySelector('h3').after(img)
        })
-       renderJournal(log,work)
        return
      }
      note('h2',title)
@@ -2260,6 +2138,7 @@ function showTechnics(){
  const root=stage.querySelector('#vfx-techniques')
  const bar=root.querySelector('[role=tablist]')
  bar.prepend(root.querySelector('#tab-light-wrap'))
+ bar.append(root.querySelector('#tab-cleanup'))
  const tabs=[...bar.querySelectorAll('[role=tab]')]
  const filters=root.querySelector('.comp-filters')
  const options=[...filters.querySelectorAll('button')]
@@ -2286,7 +2165,7 @@ function showTechnics(){
      if(!video.videoWidth)return
      meta.replaceChildren()
      add(meta,'dt','Resolution')
-     add(meta,'dd',video.videoWidth+' × '+video.videoHeight)
+     add(meta,'dd',video.videoWidth+' 횞 '+video.videoHeight)
      add(meta,'dt','Duration')
      add(meta,'dd',video.duration.toFixed(1)+' s')
    }
@@ -2324,7 +2203,7 @@ function showTechnics(){
    const title=tab.textContent
    catalog.dataset.view=title
    catalog.scrollTop=list.parentElement.scrollTop=0
-   heading(list,'Index')
+   list.replaceChildren()
    stage.querySelector('.tech-current')?.remove()
    const current=add(stage,'h2',title)
    current.className='tech-current'
