@@ -1847,7 +1847,7 @@ function projectStills(work){
  if(work.key==='dp')frames=frames.filter(([asset])=>asset!==5)
  if(work.key==='ss'){
    const [land,sky,color,character,extension,roto,matchmove,...later]=frames
-   frames=[land,sky,color,character,matchmove,roto,extension,...later]
+   frames=[land,sky,color,extension,character,matchmove,roto,...later]
  }
  const lastNumber=frames.reduce((highest,frame,index)=>Math.max(highest,frame[3]??index+1),0)
  return [...frames,[null,'Breakdown',video?'':'Breakdown 영상 준비 중',lastNumber+1,video]]
