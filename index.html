@@ -1802,7 +1802,7 @@ const VFX_WORKS=[
    ],
    [
     8,
-    "Aurora AI VFX & Atmosphere FX",
+    "Haze, Particle FX",
     "작업, 헤이즈와 파티클 합성 (Ae x Claude)",
     9
    ],
@@ -1830,7 +1830,7 @@ const stillTechniques={
  dh:{1:'Original Plate',2:'Tracking Markers',3:'Window Matte',4:'BG Replace',5:'CG Comp',6:'Refraction',7:'Lighting',8:'Color Matching',9:'Hologram UI',10:'Portal Transition'},
  st:{1:'Plate CC',2:'Matchmove',3:'Shadow & AO',4:'Energy Trails',5:'Final Grade'},
  ef:{1:'Modeling',2:'Plate Prep',3:'EXR Comp',4:'Petal CC',5:'Edge Glow',6:'Light Beams',7:'Final Grade',8:'Breakdown'},
- ss:{1:'Matte Painting',2:'Sky Comp',4:'BG CC',10:'Character Gen',5:'BG Extension',6:'Rotoscoping',7:'Matchmove',8:'Aurora AI VFX & Atmosphere FX',9:'Final Comp'}
+ ss:{1:'Matte Painting',2:'Sky Comp',4:'BG CC',10:'Character Gen',5:'BG Extension',6:'Rotoscoping',7:'Matchmove',8:'Haze, Particle FX',9:'Final Comp'}
 }
 function cloudProjectTitle(project){
  return project.id==='star-tree'?'Star Tree(ing)':project.title
@@ -1846,8 +1846,8 @@ function projectStills(work){
  let frames=work.stills
  if(work.key==='dp')frames=frames.filter(([asset])=>asset!==5)
  if(work.key==='ss'){
-   const [land,sky,color,character,extension,roto,...later]=frames
-   frames=[land,sky,color,character,roto,extension,...later]
+   const [land,sky,color,character,extension,roto,matchmove,...later]=frames
+   frames=[land,sky,color,character,matchmove,roto,extension,...later]
  }
  const lastNumber=frames.reduce((highest,frame,index)=>Math.max(highest,frame[3]??index+1),0)
  return [...frames,[null,'Breakdown',video?'':'Breakdown 영상 준비 중',lastNumber+1,video]]
