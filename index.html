@@ -1787,12 +1787,12 @@ const VFX_WORKS=[
    ],
    [
     5,
-    "BG Expansion VFX",
+    "BG Extension",
     "레퍼런스 카메라 무빙 파악 후 하늘 배경 확장. 카메라 무빙 정보로 추론해서 배경을 확장한 96F EXR 생성\n(ref: NCT DREAM - Rains In Heaven 03:29–03:33)"
    ],
    [
     6,
-    "Matte",
+    "Rotoscoping",
     "카메라 무빙에 따라 인물 자세와 몸 방향 변형을 달리한 플레이트 생성 후 로토 작업\n클로드로 로토 따기를 시도했는데, 원래 긴 웨이브 머리였던 인물에 작업이 누적되면서 인물과 배경 사이의 노이즈가 심해짐. 게다가 초점 거리도 멀어 머리카락이 뭉게져서 로토퀄리티 떨어짐 일반적인 작업 루트라면 로토 따 놓고 나서 배경 만드니 이 둘 사이 노이즈를 따질 필요가 없는데 AI로 합성한 이미지에서 만들다 보니 이런 현상이 발생함"
    ],
    [
@@ -1830,7 +1830,7 @@ const stillTechniques={
  dh:{1:'Original Plate',2:'Tracking Markers',3:'Window Matte',4:'BG Replace',5:'CG Comp',6:'Refraction',7:'Lighting',8:'Color Matching',9:'Hologram UI',10:'Portal Transition'},
  st:{1:'Plate CC',2:'Matchmove',3:'Shadow & AO',4:'Energy Trails',5:'Final Grade'},
  ef:{1:'Modeling',2:'Plate Prep',3:'EXR Comp',4:'Petal CC',5:'Edge Glow',6:'Light Beams',7:'Final Grade',8:'Breakdown'},
- ss:{1:'Matte Painting',2:'Sky Comp',4:'BG CC',10:'Character Gen',5:'BG Expansion',6:'Rotoscoping',7:'Matchmove',8:'Aurora AI VFX & Atmosphere FX',9:'Final Comp'}
+ ss:{1:'Matte Painting',2:'Sky Comp',4:'BG CC',10:'Character Gen',5:'BG Extension',6:'Rotoscoping',7:'Matchmove',8:'Aurora AI VFX & Atmosphere FX',9:'Final Comp'}
 }
 function cloudProjectTitle(project){
  return project.id==='star-tree'?'Star Tree(ing)':project.title
@@ -1843,7 +1843,12 @@ function projectStills(work){
  }
  const video=work.videos?.Breakdown?.[0] ??
    (work.key ? revisedBreakdowns[work.key] || work.key+'-b.mp4' : null)
- const frames=work.key==='dp' ? work.stills.filter(([asset])=>asset!==5) : work.stills
+ let frames=work.stills
+ if(work.key==='dp')frames=frames.filter(([asset])=>asset!==5)
+ if(work.key==='ss'){
+   const [land,sky,color,character,extension,roto,...later]=frames
+   frames=[land,sky,color,character,roto,extension,...later]
+ }
  const lastNumber=frames.reduce((highest,frame,index)=>Math.max(highest,frame[3]??index+1),0)
  return [...frames,[null,'Breakdown',video?'':'Breakdown 영상 준비 중',lastNumber+1,video]]
 }
@@ -2021,7 +2026,7 @@ function cloudLayout(k,markup){
      if(name==='Final'&&project.desc){
        project.desc.forEach(p=>note('p',p))
        if(project.id==='shooting-star'){
-         note('p','인물 생성부터 카메라 무빙, 매치무브까지 AI로 푸티지를 제작하다 보니 머리카락과 치맛자락의 움직임을 자연스럽게 구현하는 데 한계가 있었다. 움직임을 다듬어 가는 과정에서 실사 인물이 담긴 원본 플레이트의 중요성을 다시금 느끼게 된 작업이었다.')
+         note('p','인물 생성부터 카메라 무빙, 매치무브까지 AI로 푸티지를 제작하다 보니 머리카락과 치맛자락의 움직임을 자연스럽게 구현하는 데 한계가 있었다. 움직임을 다듬어 가는 과정에서 실사 인물이 담긴 원본 플레이트의 중요성을 느끼게 된 작업이었다.')
        }
      }
    }
@@ -2043,8 +2048,8 @@ function showWork(k){
   let stillVideo
   const shootingStarVideos={
    6:'shooting-star-still-matte.mp4',
-   9:'shooting-star-still-aurora.mp4',
-   10:'shooting-star-final-4k.mp4'
+   8:'shooting-star-still-aurora.mp4',
+   9:'shooting-star-final-4k.mp4'
   }
   const title=screen.querySelector('figcaption b')
   const description=screen.querySelector('figcaption p')
@@ -2060,7 +2065,7 @@ function showWork(k){
   function select(nextIndex){
    index=nextIndex
    const [number,label,detail,,source]=stills[index]
-   const videoFile=source || (work.key==='ss'&&shootingStarVideos[stageNumber(index)])
+   const videoFile=source || (work.key==='ss'&&shootingStarVideos[number])
    if(videoFile){
     if(!stillVideo){
      stillVideo=createLoopingVideo()
