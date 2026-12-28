@@ -535,6 +535,9 @@ dialog:has(.catalog) #content{height:calc(100% - var(--bar))}
 .catalog .planet-log h3{margin-bottom:10px}
 .catalog .planet-log .log-frame{max-width:560px;margin-bottom:12px;height:auto;max-height:42svh;object-position:left}
 .catalog .planet-log .journal-stills{max-width:100%}
+.firework-camera-tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.firework-camera-tests figure{min-width:0;margin:0}
+.catalog .project .firework-camera-tests .vfx-video{width:100%;aspect-ratio:16/9;max-height:none}
 .catalog .planet-log figure figcaption{font-size:14px}
 @media(max-width:680px){
  .catalog .planet-log ol>li{grid-template-columns:1fr;gap:8px;padding:18px 0}
@@ -760,16 +763,12 @@ dialog:has(.catalog) #content{height:calc(100% - var(--bar))}
         </figure>
       </div></li>
       <li><time class="planet-date" datetime="2026-12-22">12.22</time><div>
-        <h3>슬퍼지는 춤실력</h3>
-        <figure class="vfx-still">
-          <video autoplay loop muted playsinline class="vfx-video" src="firework-1222-dance.mp4" preload="metadata" aria-label="슬퍼지는 춤실력"></video>
-        </figure>
-        <figure class="vfx-still">
-          <img src="firework-1222-dance.jpg" alt="검은 배경 위에 서로 다른 색으로 합성한 여섯 인물의 춤 동작" loading="lazy">
-        </figure>
-        <figure class="vfx-still">
-          <video autoplay loop muted playsinline class="vfx-video" src="firework-1222-preview.mp4" preload="metadata" aria-label="슬퍼지는 춤실력 프리뷰"></video>
-        </figure>
+        <h3>클로드 제어 카메라 무빙 테스트</h3>
+        <div class="firework-camera-tests"><figure class="vfx-still">
+          <video autoplay loop muted playsinline class="vfx-video" src="firework-1222-dance.mp4" preload="metadata" aria-label="클로드 제어 카메라 무빙 테스트"></video>
+        </figure><figure class="vfx-still">
+          <video autoplay loop muted playsinline class="vfx-video" src="firework-1222-preview.mp4" preload="metadata" aria-label="클로드 제어 카메라 무빙 테스트 프리뷰"></video>
+        </figure></div>
       </div></li>
     </ol>
   </div>
@@ -1215,7 +1214,7 @@ function showMemoGallery(title,items){
 function initCloud(){
  for(let k of order){
   const project=PROJECTS[k]
-  const b=btn(project.title,()=>showWork(k))
+  const b=btn(cloudProjectTitle(project),()=>showWork(k))
   b.dataset.work=k
   if(k>=4){
    const mark=el('span')
@@ -1830,6 +1829,9 @@ const stillTechniques={
  ef:{1:'Modeling',2:'Plate Prep',3:'EXR Comp',4:'Petal CC',5:'Edge Glow',6:'Light Beams',7:'Final Grade'},
  ss:{1:'Matte Painting',2:'Sky Comp',4:'BG CC',10:'Character Gen',5:'BG Expansion',6:'Rotoscoping',7:'Matchmove',8:'Atmosphere FX',9:'Final Comp'}
 }
+function cloudProjectTitle(project){
+ return project.id==='star-tree'?'Star Tree(ing)':project.title
+}
 function cloudLayout(k,markup){
  const keys=[...order,null]
  const title=k===null?'Technics':PROJECTS[k].title
@@ -1842,7 +1844,7 @@ function cloudLayout(k,markup){
  <text x="1 24 39 72 91" y="16">KEEMA</text><text x="1 16 57 91" y="35">KOEN</text></svg>`
  const links=body.querySelector('.catalog-links')
  keys.forEach((key,i)=>{
-   const b=btn(key===null?'Technics':PROJECTS[key].title,()=>{
+   const b=btn(key===null?'Technics':cloudProjectTitle(PROJECTS[key]),()=>{
      if(key===k)return
      if(key===null)showTechnics()
      else showWork(key)
