@@ -542,6 +542,11 @@ dialog:has(.catalog) #content{height:calc(100% - var(--bar))}
  .catalog .planet-log ol>li{grid-template-columns:1fr;gap:8px;padding:18px 0}
  .catalog .planet-log .planet-date{font-weight:700}
 }
+
+.catalog .shooting-log{padding-top:24px}
+@media(min-width:681px){
+ .catalog .shooting-log ol>li>div:only-child{grid-column:2}
+}
 /* Technics catalog */
 .catalog.tech-catalog{grid-template-columns:25% 50% 25%;font-family:Arial,"Malgun Gothic",sans-serif}
 .tech-catalog .catalog-info{grid-column:1}
@@ -1909,7 +1914,11 @@ function cloudLayout(k,markup){
      }
      if(name==='Behind'){
        const log=screen.querySelector('.planet-log')
-       log.querySelector('h2').textContent=title
+       if(work.key==='ss'){
+         log.classList.add('shooting-log')
+         log.querySelector('h2').remove()
+         log.querySelectorAll('ol > li:nth-child(-n+2) > .planet-date, ol > li:nth-child(2) h3').forEach(node=>node.remove())
+       }else log.querySelector('h2').textContent=title
        const illustrations={ss:[1,5,6,9],ef:[1,6],dh:[6,8]}[work.key]
        if(illustrations)illustrations.forEach((n,i)=>{
          const entry=log.querySelectorAll('ol > li')[i]?.querySelector('div')
@@ -1919,7 +1928,9 @@ function cloudLayout(k,markup){
          img.alt=stillTechniques[work.key][n]
          img.loading='lazy'
          img.className='log-frame'
-         entry.querySelector('h3').after(img)
+         const heading=entry.querySelector('h3')
+         if(heading)heading.after(img)
+         else entry.prepend(img)
        })
        return
      }
