@@ -2026,7 +2026,12 @@ function cloudLayout(k,markup){
      notes.append(about)
    }else{
      note('h2',heading)
-     if(name==='Final'&&project.desc)project.desc.forEach(p=>note('p',p))
+     if(name==='Final'&&project.desc){
+       project.desc.forEach(p=>note('p',p))
+       if(project.id==='shooting-star'){
+         note('p','인물 생성부터 카메라 무빙, 매치무브까지 AI로 푸티지를 제작하다 보니 머리카락과 치맛자락의 움직임을 구현하는 데 한계가 있었다. 이 과정에서 실사 인물이 담긴 원본 푸티지의 중요성을 느꼈다.')
+       }
+     }
    }
  }
 }
