@@ -2132,7 +2132,7 @@ function showWork(k){
    if(about)screen.append(about.content.cloneNode(true))
   }
  }
- for(const name of [firstTab,'Breakdown','Still','Behind'])tabs.append(btn(name,()=>{display(name);info(name)}))
+ for(const name of [firstTab,'Breakdown',...(work.key==='ss'?[]:['Still']),'Behind'])tabs.append(btn(name,()=>{display(name);info(name)}))
  display(firstTab);info(firstTab)
 }
 initCloud()
