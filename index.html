@@ -2046,8 +2046,8 @@ function showWork(k){
   const count=stills.length
   const stageNumber=index=>stills[index][3]??index+1
   let index=0
-  const previous=btn('← 이전',()=>select(index-1))
-  const next=btn('다음 →',()=>select(index+1))
+  const previous=btn('before',()=>select(index-1))
+  const next=btn('after',()=>select(index+1))
   const positionLabel=el('span')
   controls.append(previous,positionLabel,next)
   function select(nextIndex){
