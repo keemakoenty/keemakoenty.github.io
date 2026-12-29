@@ -1237,9 +1237,9 @@ function showMemoGallery(title,items){
  },{passive:false})
 }
 function initCloud(){
- for(let k of order){
+ for(let k of [4,6,0,1,3,2,5]){
   const project=PROJECTS[k]
-  const b=btn(cloudProjectTitle(project),()=>showWork(k))
+  const b=btn(project.id==='dbd'?'DBD(ing)':cloudProjectTitle(project),()=>showWork(k))
   b.dataset.work=k
   if(k>=4){
    const mark=el('span')
