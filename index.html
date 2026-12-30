@@ -545,6 +545,9 @@ dialog:has(.catalog) #content{height:calc(100% - var(--bar))}
 .dbd-lighting-pair figure{min-width:0;margin:0}
 .dbd-lighting-pair img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
 .catalog .project .dbd-camera-animation .vfx-video{width:100%;height:auto;max-height:none}
+.dbd-still-breakdown{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain}
+.dbd-still-photo-space{width:100%;aspect-ratio:16/9;border:1px solid #ddd}
+.catalog .screen:has(.dbd-still-photo-space){padding:3.6%}
 .catalog .planet-log figure figcaption{font-size:14px}
 @media(max-width:680px){
  .catalog .planet-log ol>li{grid-template-columns:1fr;gap:8px;padding:18px 0}
@@ -1246,7 +1249,7 @@ function showMemoGallery(title,items){
 function initCloud(){
  for(let k of [4,6,0,1,3,2,5]){
   const project=PROJECTS[k]
-  const b=btn(project.id==='dbd'?'DBD(ing)':cloudProjectTitle(project),()=>showWork(k))
+  const b=btn(cloudProjectTitle(project),()=>showWork(k))
   b.dataset.work=k
   if(k>=4){
    const mark=el('span')
@@ -1865,6 +1868,7 @@ function cloudProjectTitle(project){
  return project.id==='star-tree'?'Star Tree(ing)':project.title
 }
 function projectStills(work){
+ if(work.journal==='dbd')return work.stills
  const revisedBreakdowns={
    dh:'dream-house-breakdown-3x4.mp4',
    ef:'energy-breakdown-portrait.mp4',
@@ -1985,6 +1989,15 @@ function cloudLayout(k,markup){
          if(heading)heading.after(img)
          else entry.prepend(img)
        })
+       return
+     }
+     if(work.journal==='dbd'){
+       const video=createLoopingVideo()
+       video.className='dbd-still-breakdown'
+       video.src='dbd-still-breakdown.mp4'
+       video.setAttribute('aria-label','DBD Breakdown')
+       notes.append(video)
+       screen.innerHTML='<div class="dbd-still-photo-space" role="img" aria-label="사진 자리"></div><div class="vfx-still-controls"><button type="button" disabled>before</button><button type="button" disabled>after</button></div>'
        return
      }
      note('h2',title)
