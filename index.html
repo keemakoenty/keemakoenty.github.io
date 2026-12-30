@@ -2280,10 +2280,11 @@ function showTechnics(){
 }
 
 function openCloudLink(){
+ if(location.hash==='#shooting-star'){const k=PROJECTS.findIndex(project=>project.id==='shooting-star');if(k>=0)showWork(k)}
  if(location.hash==='#deskmates')showDeskmates()
  if(location.hash==='#vfx-techniques')showTechnics()
 }
 window.addEventListener('hashchange',openCloudLink)
-box.addEventListener('close',()=>{if(['#deskmates','#vfx-techniques'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)})
+box.addEventListener('close',()=>{if(['#deskmates','#vfx-techniques','#shooting-star'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)})
 openCloudLink()
 </script></html>
