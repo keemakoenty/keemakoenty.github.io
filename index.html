@@ -736,6 +736,7 @@ dialog:has(.catalog) #content{height:calc(100% - var(--bar))}
     <p>현실의 한계를 넘어 더 높은 곳에 도달하려는 열망은 하나의 에너지가 되고, 매일의 노력과 인내는 그 에너지를 견고한 구조물로 변화시킨다.</p>
     <p>붉은빛은 꿈을 향한 뜨거운 야망을, 푸른빛은 그 야망을 현실로 만들기 위한 냉철한 의지와 인내를 상징한다.</p>
     <p>수많은 실패와 도전의 순간들은 사라지지 않고 결정화되어 궁전의 층을 이룬다. 궁전의 뒤편으로 뻗어 나가는 유기적인 줄기는 현재에 만족하지 않고 더 높은 이상을 향해 확장되는 포부를 의미한다.</p>
+    <p>꿈에 닿기까지의 시간은 길고 고됐다. 하루하루 마주한 어려움을 이겨 낸 끝에 오래 바라던 꿈이 현실이 되었다. 메탈의 반짝임은 그렇게 이뤄 낸 눈부신 결과를, 그 단단함은 그 빛에 닿기까지 매일 쌓아 온 노력과 인내를 나타낸다.</p>
     <p>공중에 떠 있는 이 거대한 궁전은 누군가가 선물한 왕국이 아니다. 스스로의 열망과 노력으로 현실의 한계를 초월하여 건설한 자신만의 왕국이다.</p>
   </section>
 </template>
@@ -1590,7 +1591,7 @@ const PROJECTS = [
 PROJECTS.push({"id":"shooting-star","title":"Shooting Star","ko":"Shooting Star","role":"VFX · Compositing","year":"2026","video":"shooting-star-final-hd.mp4","poster":"shooting-star-thumb.jpg","breakdown":"shooting-star-breakdown.mp4","desc":["먼저 미드저니로 오로라 배경이랑 디스토피아 상단·하단 배경을 각각 뽑아서 포토샵에서 합쳤다. 색보정까지 끝내고 카메라 무빙을 주려고 보니 첫 프레임과 끝 프레임이 한 화면에 다 안 들어와서, 4초 24fps 기준으로 움직임을 예측해 가며 프레임을 하나씩 확장 렌더했다.","그다음엔 건물 모서리 쪽에 인물을 합성해서 매치무브를 걸었는데, 처음부터 인물이 있는 플레이트가 아니라 영상 위에 따로 얹는 방식이다 보니 노이즈가 계속 껴서 애를 좀 먹었다. 테스트를 여러 번 해봤지만 로토는 생각만큼 깔끔하게 따지지 않았다는..","오로라는 처음엔 “봄바람에 커튼이 일렁이듯”이라고만 줬더니 움직임이 너무 약해서 티가 잘 안 났다. 그래서 “역동적으로 휘날리는 커튼처럼 아랫자락은 크게 흔들리다가 지평선 쪽으로 갈수록 잦아들게”로 바꿔서 다시 뽑았다. 마지막에 헤이즈랑 빛 입자, 오로라 림라이트까지 얹어서 마무리 ⋆ ‧"],"specs":[["FINAL","3840 × 2160 · 24 fps · 4 s"],["BREAKDOWN","1080 × 1920 · 15.5 s"],["TOOLS","Midjourney · Photoshop · After Effects"]],"original":"shooting-star-final.mp4"})
 PROJECTS.push({id:'firework',title:'Firework'})
 const upcomingProjects=[
- {id:'dbd',title:'DBD',mark:'♾️'}
+ {id:'dbd',title:'DAY BY DAY',mark:'♾️'}
 ]
 PROJECTS.push(...upcomingProjects)
 const VFX_WORKS=[
@@ -1995,7 +1996,7 @@ function cloudLayout(k,markup){
        const video=createLoopingVideo()
        video.className='dbd-still-breakdown'
        video.src='dbd-still-breakdown.mp4'
-       video.setAttribute('aria-label','DBD Breakdown')
+       video.setAttribute('aria-label',title+' Breakdown')
        notes.append(video)
        screen.innerHTML='<div class="dbd-still-photo-space" role="img" aria-label="사진 자리"></div><div class="vfx-still-controls"><button type="button" disabled>before</button><button type="button" disabled>after</button></div>'
        return
@@ -2042,7 +2043,7 @@ function cloudLayout(k,markup){
        row.setAttribute('aria-hidden','true')
        const groups={DREAM:['D','REA','M'],PLANET:['PL','AN','E','T'],SHOOTING:['SH','OO','T','ING'],FLOWER:['F','LO','WE','R'],ENERGY:['EN','E','RG','Y'],HOUSE:['H','OU','SE'],FIREWORK:['FI','RE','W','ORK'],BREAKDOWN:['BR','EAK','DO','WN']}
        if(text.length>7)row.classList.add('long')
-       for(const group of groups[text]||text){
+       for(const group of groups[text]||(text.includes(' ')?text.split(' '):text)){
          const part=el('span')
          part.textContent=group
          row.append(part)
@@ -2052,7 +2053,7 @@ function cloudLayout(k,markup){
      const media=el('div')
      media.className='spread-media'
      for(const child of [...screen.children])if(!child.matches('.project-about'))media.append(child)
-     poster.append(line(words[0]),media)
+     poster.append(line(PROJECTS[k].id==='dbd'?title:words[0]),media)
      if(PROJECTS[k].id!=='dbd')poster.append(line(words[1]||name.toUpperCase()))
      screen.prepend(poster)
    }
