@@ -564,12 +564,11 @@ dialog:has(.catalog) #content{height:calc(100% - var(--bar))}
  .catalog .shooting-log ol>li>div:only-child{grid-column:2}
 }
 /* Technics catalog */
-.catalog.tech-catalog{grid-template-columns:25% 50% 25%;font-family:Arial,"Malgun Gothic",sans-serif}
+.catalog.tech-catalog{grid-template-columns:25% 75%;font-family:Arial,"Malgun Gothic",sans-serif}
 .tech-catalog .catalog-info{grid-column:1}
 .tech-catalog .catalog-stage{grid-column:2;border-inline:1px solid}
-.tech-details{grid-column:3;overflow:auto;padding:0 7%}
 .tech-catalog .catalog-info .catalog-notes{padding:18px 7% 20px}
-.tech-catalog .catalog-info .catalog-notes h2,.tech-current,.tech-details h2{
+.tech-catalog .catalog-info .catalog-notes h2,.tech-current{
  display:flex;align-items:center;justify-content:center;text-align:center;
  letter-spacing:-.02em;text-transform:none;margin:0;padding:0;border:none;
  font:400 clamp(13px,1.1vw,17px)/1.1 Arial,sans-serif;min-height:clamp(54px,5.4vw,80px)
@@ -587,18 +586,13 @@ dialog:has(.catalog) #content{height:calc(100% - var(--bar))}
  display:block;width:100%;height:auto;aspect-ratio:auto;max-height:none;
  background:none;object-fit:contain
 }
-.tech-details h3,.tech-details dl{border-block:1px solid;margin:0;padding:16px 0;font-size:clamp(15px,1.3vw,21px);line-height:1.35}
-.tech-details dl{border-top:none;font-size:15px}
-.tech-details dt{font-weight:bold}
-.tech-details dd{margin:0}
-.tech-details dd+dt{margin-top:20px}
 @media(max-width:800px){
  .catalog.tech-catalog{display:flex;flex-direction:column}
  .catalog.tech-catalog>div{flex:none;border:0}
  .tech-catalog .catalog-info{order:-1}
- .tech-catalog:not(.has-clips) :is(.catalog-stage,.tech-details){visibility:hidden;height:0;overflow:visible}
+ .tech-catalog:not(.has-clips) .catalog-stage{visibility:hidden;height:0;overflow:visible}
  .tech-catalog .techniques nav{visibility:visible}
- .tech-catalog .catalog-info .catalog-notes h2,.tech-current,.tech-details h2{min-height:46px}
+ .tech-catalog .catalog-info .catalog-notes h2,.tech-current{min-height:46px}
  .tech-catalog .catalog-notes button{font-size:22px;min-height:44px}
  .tech-catalog.has-clips .catalog-notes{display:flex;flex-wrap:wrap;gap:0 16px;justify-content:center;padding:8px 12px}
  .tech-catalog.has-clips .catalog-notes h2{display:none}
@@ -739,7 +733,6 @@ dialog:has(.catalog) #content{height:calc(100% - var(--bar))}
     <p>붉은빛은 꿈을 향한 뜨거운 야망을, 푸른빛은 그 야망을 현실로 만들기 위한 냉철한 의지와 인내를 상징한다.</p>
     <p>수많은 실패와 도전의 순간들은 사라지지 않고 결정화되어 궁전의 층을 이룬다. 궁전의 뒤편으로 뻗어 나가는 유기적인 줄기는 현재에 만족하지 않고 더 높은 이상을 향해 확장되는 포부를 의미한다.</p>
     <p>꿈에 닿기까지의 시간은 길고 고됐다. 하루하루 마주한 어려움을 이겨 낸 끝에 오래 바라던 꿈이 현실이 되었다. 메탈의 반짝임은 그렇게 이뤄 낸 눈부신 결과를, 그 단단함은 그 빛에 닿기까지 매일 쌓아 온 노력과 인내를 나타낸다.</p>
-    <p>공중에 떠 있는 이 거대한 궁전은 누군가가 선물한 왕국이 아니다. 스스로의 열망과 노력으로 현실의 한계를 초월하여 건설한 자신만의 왕국이다.</p>
   </section>
 </template>
 <template id="dbd-journal">
@@ -2064,7 +2057,7 @@ function cloudLayout(k,markup){
    const about=body.querySelector('.screen .project-about')
    const project=PROJECTS[k]
    const category=['shooting-star','firework'].includes(project.id)?'AI VFX':'3D VFX'
-   const heading=category+(project.id==='star-tree'?' · Matchmove (ING)':'')
+   const heading=project.id==='dbd'?'3D SYMBOL':category+(project.id==='star-tree'?' · Matchmove (ING)':'')
    if(about){
      about.querySelector('h2').textContent=heading
      notes.append(about)
@@ -2201,35 +2194,11 @@ function showTechnics(){
  const tabs=[...bar.querySelectorAll('[role=tab]')]
  const filters=root.querySelector('.comp-filters')
  const options=[...filters.querySelectorAll('button')]
- const details=el('div')
- details.className='tech-details'
- catalog.append(details)
  function add(parent,tag,text){
    const n=el(tag)
    n.textContent=text
    parent.append(n)
    return n
- }
- function heading(parent,text){
-   parent.replaceChildren()
-   add(parent,'h2',text)
- }
- function describe(video){
-   heading(details,'Information')
-   if(!video)return
-   add(details,'h3',video.getAttribute('aria-label'))
-   const meta=el('dl')
-   details.append(meta)
-   function update(){
-     if(!video.videoWidth)return
-     meta.replaceChildren()
-     add(meta,'dt','Resolution')
-     add(meta,'dd',video.videoWidth+' 횞 '+video.videoHeight)
-     add(meta,'dt','Duration')
-     add(meta,'dd',video.duration.toFixed(1)+' s')
-   }
-   video.onloadedmetadata=update
-   update()
  }
  const clips=[...root.querySelectorAll('video')]
  clips.forEach(v=>{
@@ -2252,7 +2221,6 @@ function showTechnics(){
      if(v.hidden)v.pause()
      else v.play().catch(()=>{})
    })
-   describe(video)
    stage.scrollTop=0
  }
  function filterComp(option){
