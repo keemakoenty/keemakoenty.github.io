@@ -2048,7 +2048,7 @@ function cloudLayout(k,markup){
    if(screen && (name==='About'||name==='Final') && screen.childElementCount){
      const poster=el('div')
      poster.className='spread-poster'
-     const words=title.toUpperCase().split(' ')
+     const words=(PROJECTS[k].id==='toxic-heart'?title.replace(/\(ing\)$/i,''):title).toUpperCase().split(' ')
      function line(text){
        const row=el('div')
        row.className='spread-title'
